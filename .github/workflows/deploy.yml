@@ -35,10 +35,14 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24.x
-      - name: Install Jupyter Book (via myst)
-        run: npm install -g jupyter-book
+      - name: Set up uv
+        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        with:
+          version: '0.12.8'
+      - name: Install the locked book build dependencies
+        run: uv sync --locked --only-group book
       - name: Build HTML Assets
-        run: jupyter-book build --html
+        run: uv run --locked --only-group book jupyter book build --html --strict
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
