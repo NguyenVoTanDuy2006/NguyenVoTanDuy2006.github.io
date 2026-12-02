@@ -5,7 +5,7 @@
 
 Book được chia thành hai phần:
 
-- [Chuỗi thời gian](03_temporal_preprocessing.ipynb): EDA, xử lý khoảng trống, kiểm
+- [Chuỗi thời gian](time_series/temporal.ipynb): EDA, xử lý khoảng trống, kiểm
   định tính dừng, phân rã, phát hiện dị thường và tạo đặc trưng dự báo.
 - [Văn bản](06_text_preprocessing.ipynb): EDA, chuẩn hóa, tokenization, vector hóa
   và đánh giá biểu diễn văn bản.

@@ -56,7 +56,7 @@ BY-NC-SA 4.0.
 ├── pyproject.toml, uv.lock           # Cấu hình và khóa phụ thuộc Python
 ├── book/
 │   ├── index.md                      # Trang mở đầu
-│   ├── 03_temporal_preprocessing.ipynb # Phần chuỗi thời gian
+│   ├── time_series/temporal.ipynb  # Phần chuỗi thời gian
 │   ├── 06_text_preprocessing.ipynb   # Phần văn bản
 │   └── report.md                     # Tổng hợp và thảo luận kết quả
 ├── src/individualproject/

@@ -7,7 +7,7 @@ project:
   github: https://github.com/NguyenVoTanDuy2006/NguyenVoTanDuy2006.github.io
   toc:
     - file: book/index.md
-    - file: book/03_temporal_preprocessing.ipynb
+    - file: book/time_series/temporal.ipynb
     - file: book/06_text_preprocessing.ipynb
     - file: book/report.md
 site:
