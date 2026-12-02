@@ -12,6 +12,15 @@ wheels/
 # MyST build outputs
 _build
 
+# Local Jupyter state
+.jupyter-agent-bridge/
+.ipynb_checkpoints/
+
+# Local credentials
+/.aws/
+/.env
+/kaggle.json
+
 # Local datasets (keep folder placeholders)
 /data/*
 !/data/raw/
