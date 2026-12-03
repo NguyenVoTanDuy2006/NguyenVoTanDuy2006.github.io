@@ -1,0 +1,121 @@
+{
+  "checked_at_utc": "2026-12-03T13:06:26.392471+00:00",
+  "release_commit": "876f2f85b975810faba793981d0822f55b3f2331",
+  "deployment_run_id": 47108109748,
+  "deployment_run_url": "https://github.com/NguyenVoTanDuy2006/NguyenVoTanDuy2006.github.io/actions/runs/47108109748",
+  "browser": "Orca built-in browser; desktop only",
+  "device_scale_factor": 1,
+  "pages": {
+    "/": {
+      "http_status": 200,
+      "final_url": "https://nguyenvotanduy2006.github.io/",
+      "title": "Tiền xử lý dữ liệu — Chuỗi thời gian và văn bản",
+      "h1": "Tiền xử lý dữ liệu",
+      "viewport": [
+        1440,
+        1100
+      ],
+      "document_width": 1428,
+      "tables": 0,
+      "svg": 20,
+      "katex": 0,
+      "broken_images": 0,
+      "internal_anchors": 18,
+      "missing_internal_anchors": 0,
+      "links": 41,
+      "html_bytes": 72871,
+      "workstation_path_found": false,
+      "screenshot": "home-desktop.png",
+      "screenshot_sha256": "1bd1f3cf53c09e841e2757630d9929374465343a5c9dd62918716bdcc08c6731"
+    },
+    "/temporal/": {
+      "http_status": 200,
+      "final_url": "https://nguyenvotanduy2006.github.io/temporal/",
+      "title": "Tiền xử lý chuỗi thời gian - Tiền xử lý dữ liệu — Chuỗi thời gian và văn bản",
+      "h1": "Tiền xử lý chuỗi thời gian",
+      "viewport": [
+        1440,
+        1100
+      ],
+      "document_width": 1428,
+      "tables": 40,
+      "svg": 63,
+      "katex": 76,
+      "broken_images": 0,
+      "internal_anchors": 102,
+      "missing_internal_anchors": 0,
+      "links": 133,
+      "html_bytes": 986537,
+      "workstation_path_found": false,
+      "screenshot": "temporal-desktop.png",
+      "screenshot_sha256": "f9c9cd3dafacd8e39c37a28db679f175ba2fec390a0a4f8292ea90bb8764e3b6"
+    },
+    "/text-preprocessing/": {
+      "http_status": 200,
+      "final_url": "https://nguyenvotanduy2006.github.io/text-preprocessing/",
+      "title": "Tiền xử lý văn bản - Tiền xử lý dữ liệu — Chuỗi thời gian và văn bản",
+      "h1": "Tiền xử lý văn bản",
+      "viewport": [
+        1440,
+        1100
+      ],
+      "document_width": 1428,
+      "tables": 74,
+      "svg": 60,
+      "katex": 39,
+      "broken_images": 0,
+      "internal_anchors": 68,
+      "missing_internal_anchors": 0,
+      "links": 85,
+      "html_bytes": 1049855,
+      "workstation_path_found": false,
+      "screenshot": "text-desktop.png",
+      "screenshot_sha256": "22302b6d83929dcbd6649f80ead4e7250bd8554d59f395ac24f3cdbc11c8a287"
+    },
+    "/report/": {
+      "http_status": 200,
+      "final_url": "https://nguyenvotanduy2006.github.io/report/",
+      "title": "Báo cáo tổng hợp - Tiền xử lý dữ liệu — Chuỗi thời gian và văn bản",
+      "h1": "Báo cáo tổng hợp",
+      "viewport": [
+        1440,
+        1100
+      ],
+      "document_width": 1428,
+      "tables": 16,
+      "svg": 41,
+      "katex": 0,
+      "broken_images": 0,
+      "internal_anchors": 33,
+      "missing_internal_anchors": 0,
+      "links": 86,
+      "html_bytes": 388341,
+      "workstation_path_found": false,
+      "screenshot": "report-desktop.png",
+      "screenshot_sha256": "2c32facee77e0468149ae0ab1218c134b1afd4eb5d09a37d69e6fcc3cbcfde7f"
+    }
+  },
+  "scope_limits": [
+    "No incognito session was used.",
+    "External-link audit is in C6 evidence; some providers block automated reads.",
+    "Mobile viewport was not checked, per user direction."
+  ],
+  "browser_checks": {
+    "direct_open_and_reload": true,
+    "anonymous_http_check": true,
+    "internal_anchors_missing": 0,
+    "unrendered_katex_errors": 0,
+    "uncontained_wide_tables": 0,
+    "broken_images": 0,
+    "resource_http_4xx": 0,
+    "desktop_document_width_exceeds_viewport": false,
+    "table_overflow_behavior": "wide notebook tables are inside horizontally scrollable output containers; a wide Temporal table was visually checked with its horizontal scrollbar"
+  },
+  "external_link_audit": {
+    "evidence": "docs/agent_runs/quality_assurance/C6_external_link_browser_audit_20261203.json",
+    "loaded": 33,
+    "cloudflare_access_denied": 5,
+    "secondary_browser_verified": 1,
+    "note": "All distinct external links were inspected; the five Ministry of Defence URLs were blocked by automated access controls."
+  }
+}

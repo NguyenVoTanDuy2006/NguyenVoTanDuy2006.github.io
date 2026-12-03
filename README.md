@@ -20,14 +20,20 @@ lập, gán biến hoặc kiểm tra điều kiện. Cả hai notebook không c�
 QA đã hoàn tất C.1–C.6 trên ứng viên đã push: C.1 96/96, C.2 113/113, C.3
 87/87, C.4 103/103, C.5 277/277 và C.6 151/151 tiêu chí. Các output notebook
 được tạo trong kernel mới bằng lượt build `--execute`, sau đó kiểm tra trong
-build render-only và đối chiếu với báo cáo. Kết quả nghiệm thu cùng các giới hạn
-đã ghi trong [Final QA Report](docs/agent_runs/quality_assurance/final_qa_report.md).
+build render-only và đối chiếu với báo cáo. Sau lượt đó, ô Text in đường dẫn cache
+được sửa để không hiện đường dẫn máy cá nhân. Source Text hiện tại chưa được chạy
+lại từ kernel sạch; xem [biên nhận lượt execute](agent_runs/qa/c6-execute-final-20261203/receipt.json).
+Kết quả nghiệm thu cùng các giới hạn đã ghi trong
+[Final QA Report](docs/agent_runs/quality_assurance/final_qa_report.md).
+Phần ôn tập và câu hỏi vấn đáp nằm trong [tài liệu chuẩn bị D.5](docs/oral_exam_prep.md).
 
-GitHub Actions đã build và deploy commit `74041adf718dee18bb4cfca67514437363178f8f`
-thành công. Trang chủ và ba chương công khai đã được kiểm tra trên browser ở
-desktop. Jupyter Book hiện có tại <https://nguyenvotanduy2006.github.io/>; xem
-[log triển khai](https://github.com/NguyenVoTanDuy2006/NguyenVoTanDuy2006.github.io/actions/runs/47091931526)
-và [bằng chứng kiểm tra các route](docs/agent_runs/quality_assurance/D3_public_routes_browser_audit_20261203.json).
+GitHub Actions build book từ output đã lưu bằng chế độ render-only rồi deploy lên
+GitHub Pages. Trang chủ và ba chương đã được mở, tải lại và kiểm tra trên browser
+desktop. [Lịch sử workflow](https://github.com/NguyenVoTanDuy2006/NguyenVoTanDuy2006.github.io/actions/workflows/deploy.yml)
+cho biết commit và trạng thái của từng lần deploy. Bằng chứng kiểm tra hiện tại
+gồm [biên nhận các route công khai](agent_runs/qa/d3-production-20261203/receipt.json)
+và ảnh chụp desktop trong cùng thư mục. Book có tại
+<https://nguyenvotanduy2006.github.io/>.
 
 ## Phạm vi thực hiện
 
@@ -110,6 +116,7 @@ Cây dưới đây nêu các file và thư mục chính, không liệt kê từn
 │   ├── text_checklist.md            # Checklist Part B
 │   ├── Quality&Book.md              # Checklist Part C
 │   ├── finalization_checklist.md    # Checklist Part D
+│   ├── oral_exam_prep.md            # Câu hỏi và đáp án gợi ý cho phần vấn đáp
 │   └── agent_runs/
 │       ├── quality_assurance/       # Báo cáo gate và Execution Requests
 │       ├── qa/

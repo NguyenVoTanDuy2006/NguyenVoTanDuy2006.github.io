@@ -49,13 +49,13 @@ Part D chịu trách nhiệm phát hành, bàn giao sản phẩm nghiên cứu v
 - [x] Xác nhận Part A — Time Series Preprocessing đã hoàn thành qua G4.
 - [x] Xác nhận Part B — Text Preprocessing đã hoàn thành qua G4.
 - [x] Xác nhận Part C — Quality & Book đã qua G5.
-- [ ] Kiểm tra Definition of Done của cả ba phần.
+- [x] Kiểm tra Definition of Done của cả ba phần.
 - [x] Xác nhận các yêu cầu bắt buộc trong đề bài đã được đối chiếu.
 - [x] Xác nhận cả hai notebook đã chạy sạch từ đầu đến cuối.
 - [x] Xác nhận báo cáo tổng hợp đã hoàn thiện.
 - [ ] Xác nhận Jupyter Book đã build thành công ở chế độ execute.
 - [ ] Xác nhận các lỗi runtime và dữ liệu phát hiện trong quá trình nghiệm thu đã được xử lý.
-- [ ] Xác nhận không còn TODO ảnh hưởng đến yêu cầu chấm điểm trong sản phẩm.
+- [x] Xác nhận không còn TODO ảnh hưởng đến yêu cầu chấm điểm trong sản phẩm.
 
 ## D.1.2. Release Scope
 
@@ -84,15 +84,15 @@ Part D chịu trách nhiệm phát hành, bàn giao sản phẩm nghiên cứu v
 
 ## D.1.4. Final Commit & Push
 
-- [ ] Commit những thay đổi cuối cùng đã được nghiệm thu.
-- [ ] Sử dụng commit message mô tả đúng nội dung thay đổi.
-- [ ] Push phiên bản chính thức lên GitHub.
-- [ ] Kiểm tra trạng thái đồng bộ giữa local và remote.
-- [ ] Kiểm tra repository trực tiếp trên GitHub.
-- [ ] Xác nhận tất cả file cần thiết đã được push.
-- [ ] Ghi nhận commit hash của phiên bản phát hành.
+- [x] Commit những thay đổi cuối cùng đã được nghiệm thu.
+- [x] Sử dụng commit message mô tả đúng nội dung thay đổi.
+- [x] Push phiên bản chính thức lên GitHub.
+- [x] Kiểm tra trạng thái đồng bộ giữa local và remote.
+- [x] Kiểm tra repository trực tiếp trên GitHub.
+- [x] Xác nhận tất cả file cần thiết đã được push.
+- [x] Ghi nhận commit hash của phiên bản phát hành.
 - [ ] Tạo Git tag cho phiên bản nộp bài nếu cần.
-- [ ] Ghi nhận thời điểm phát hành.
+- [x] Ghi nhận thời điểm phát hành.
 
 ## D.1.5. Release Record
 
@@ -136,33 +136,33 @@ Không coi trạng thái local này là đã xuất bản hoặc đã nộp.
 ## D.2.1. GitHub Pages Configuration
 
 - [x] Khởi tạo GitHub Actions workflow.
-- [ ] Kiểm tra cấu hình GitHub Pages trong repository settings.
-- [ ] Xác định phương thức triển khai GitHub Pages đang sử dụng.
-- [ ] Kiểm tra nhánh hoặc workflow được sử dụng để xuất bản.
-- [ ] Kiểm tra quyền của GitHub Actions.
-- [ ] Kiểm tra quyền triển khai GitHub Pages.
-- [ ] Kiểm tra GitHub Pages environment nếu có.
-- [ ] Kiểm tra các thiết lập liên quan đến URL của book.
-- [ ] Đảm bảo sản phẩm có thể được truy cập công khai.
+- [x] Kiểm tra cấu hình GitHub Pages trong repository settings.
+- [x] Xác định phương thức triển khai GitHub Pages đang sử dụng.
+- [x] Kiểm tra nhánh hoặc workflow được sử dụng để xuất bản.
+- [x] Kiểm tra quyền của GitHub Actions.
+- [x] Kiểm tra quyền triển khai GitHub Pages.
+- [x] Kiểm tra GitHub Pages environment nếu có.
+- [x] Kiểm tra các thiết lập liên quan đến URL của book.
+- [x] Đảm bảo sản phẩm có thể được truy cập công khai.
 
 ## D.2.2. GitHub Actions Workflow
 
-- [ ] Kiểm tra .github/workflows/deploy.yml.
-- [ ] Kiểm tra các sự kiện kích hoạt workflow.
-- [ ] Kiểm tra nhánh kích hoạt workflow.
-- [ ] Kiểm tra phiên bản các GitHub Actions được sử dụng.
-- [ ] Kiểm tra bước checkout repository.
-- [ ] Kiểm tra bước chuẩn bị môi trường.
-- [ ] Kiểm tra phiên bản Python.
-- [ ] Kiểm tra bước cài đặt uv.
-- [ ] Kiểm tra bước cài đặt dependencies.
-- [ ] Đảm bảo môi trường build tương thích với lockfile.
-- [ ] Kiểm tra bước chuẩn bị dữ liệu và tài nguyên nếu cần.
-- [ ] Kiểm tra bước build Jupyter Book.
-- [ ] Kiểm tra đường dẫn build output.
-- [ ] Kiểm tra bước upload artifact.
-- [ ] Kiểm tra bước deployment.
-- [ ] Đảm bảo workflow không sử dụng các đường dẫn phụ thuộc máy cá nhân.
+- [x] Kiểm tra .github/workflows/deploy.yml.
+- [x] Kiểm tra các sự kiện kích hoạt workflow.
+- [x] Kiểm tra nhánh kích hoạt workflow.
+- [x] Kiểm tra phiên bản các GitHub Actions được sử dụng.
+- [x] Kiểm tra bước checkout repository.
+- [x] Kiểm tra bước chuẩn bị môi trường.
+- [x] Kiểm tra phiên bản Python.
+- [x] Kiểm tra bước cài đặt uv.
+- [x] Kiểm tra bước cài đặt dependencies.
+- [x] Đảm bảo môi trường build tương thích với lockfile.
+- [x] Kiểm tra bước chuẩn bị dữ liệu và tài nguyên nếu cần.
+- [x] Kiểm tra bước build Jupyter Book.
+- [x] Kiểm tra đường dẫn build output.
+- [x] Kiểm tra bước upload artifact.
+- [x] Kiểm tra bước deployment.
+- [x] Đảm bảo workflow không sử dụng các đường dẫn phụ thuộc máy cá nhân.
 
 ## D.2.3. Deployment Strategy
 
@@ -173,14 +173,14 @@ Xác định phương thức build và triển khai:
 | Execute during CI | Thực thi notebook và build book trong GitHub Actions |
 | Build from validated outputs | Build book từ notebook có output đã được nghiệm thu trong Part C |
 
-- [ ] Kiểm tra phương thức đang được workflow sử dụng.
-- [ ] Đánh giá thời gian và tài nguyên cần thiết.
-- [ ] Kiểm tra khả năng tải dữ liệu trong môi trường CI nếu thực thi notebook.
-- [ ] Kiểm tra khả năng tải pretrained model nếu cần.
-- [ ] Kiểm tra tài nguyên NLTK nếu cần.
-- [ ] Kiểm tra giới hạn RAM, dung lượng và thời gian thực thi.
-- [ ] Lựa chọn phương thức triển khai phù hợp.
-- [ ] Giải thích phương thức triển khai được sử dụng.
+- [x] Kiểm tra phương thức đang được workflow sử dụng.
+- [x] Đánh giá thời gian và tài nguyên cần thiết.
+- [x] Kiểm tra khả năng tải dữ liệu trong môi trường CI nếu thực thi notebook.
+- [x] Kiểm tra khả năng tải pretrained model nếu cần.
+- [x] Kiểm tra tài nguyên NLTK nếu cần.
+- [x] Kiểm tra giới hạn RAM, dung lượng và thời gian thực thi.
+- [x] Lựa chọn phương thức triển khai phù hợp.
+- [x] Giải thích phương thức triển khai được sử dụng.
 - [ ] Đảm bảo kết quả xuất bản đến từ phiên bản notebook đã được nghiệm thu.
 - [ ] Đảm bảo phương thức triển khai không che giấu lỗi runtime.
 
@@ -188,42 +188,42 @@ Lưu ý: Nếu sử dụng notebook có output đã được lưu để giảm c
 
 ## D.2.4. Secrets & External Resources
 
-- [ ] Xác định workflow có cần Kaggle credentials hay không.
-- [ ] Xác định workflow có cần thông tin xác thực cho tài nguyên khác hay không.
-- [ ] Cấu hình GitHub Secrets nếu cần.
-- [ ] Kiểm tra tên secrets được sử dụng trong workflow.
-- [ ] Không hard-code credentials trong workflow.
+- [x] Xác định workflow có cần Kaggle credentials hay không.
+- [x] Xác định workflow có cần thông tin xác thực cho tài nguyên khác hay không.
+- [x] Cấu hình GitHub Secrets nếu cần.
+- [x] Kiểm tra tên secrets được sử dụng trong workflow.
+- [x] Không hard-code credentials trong workflow.
 - [ ] Không hiển thị credentials trong log.
-- [ ] Không lưu credentials trong artifact.
-- [ ] Kiểm tra việc tải dữ liệu và tài nguyên bên ngoài.
-- [ ] Đảm bảo các tài nguyên cần thiết có thể truy cập được.
+- [x] Không lưu credentials trong artifact.
+- [x] Kiểm tra việc tải dữ liệu và tài nguyên bên ngoài.
+- [x] Đảm bảo các tài nguyên cần thiết có thể truy cập được.
 
 ## D.2.5. Build Execution
 
-- [ ] Kích hoạt workflow từ phiên bản phát hành.
-- [ ] Kiểm tra GitHub Actions run.
-- [ ] Xác nhận workflow sử dụng đúng commit.
+- [x] Kích hoạt workflow từ phiên bản phát hành.
+- [x] Kiểm tra GitHub Actions run.
+- [x] Xác nhận workflow sử dụng đúng commit.
 - [ ] Kiểm tra log cài đặt môi trường.
-- [ ] Kiểm tra log tải dữ liệu và tài nguyên nếu có.
+- [x] Kiểm tra log tải dữ liệu và tài nguyên nếu có.
 - [ ] Kiểm tra log build Jupyter Book.
-- [ ] Kiểm tra các lỗi runtime nếu workflow thực thi notebook.
-- [ ] Kiểm tra các lỗi liên kết và cấu hình.
-- [ ] Kiểm tra các cảnh báo có ảnh hưởng đến sản phẩm.
-- [ ] Xác nhận quá trình build thành công.
-- [ ] Xác nhận artifact được tạo đầy đủ.
-- [ ] Kiểm tra artifact tương ứng với phiên bản phát hành.
+- [x] Kiểm tra các lỗi runtime nếu workflow thực thi notebook.
+- [x] Kiểm tra các lỗi liên kết và cấu hình.
+- [x] Kiểm tra các cảnh báo có ảnh hưởng đến sản phẩm.
+- [x] Xác nhận quá trình build thành công.
+- [x] Xác nhận artifact được tạo đầy đủ.
+- [x] Kiểm tra artifact tương ứng với phiên bản phát hành.
 
 ## D.2.6. Deployment Execution
 
-- [ ] Kiểm tra bước triển khai GitHub Pages.
-- [ ] Xác nhận deployment hoàn thành.
-- [ ] Xác định URL chính thức của Jupyter Book.
-- [ ] Kiểm tra trạng thái deployment trong GitHub.
-- [ ] Xác nhận deployment tương ứng với commit phát hành.
-- [ ] Ghi nhận GitHub Actions run ID hoặc URL.
-- [ ] Ghi nhận thời điểm triển khai.
-- [ ] Lưu bằng chứng workflow thành công.
-- [ ] Chuyển sang Production Validation.
+- [x] Kiểm tra bước triển khai GitHub Pages.
+- [x] Xác nhận deployment hoàn thành.
+- [x] Xác định URL chính thức của Jupyter Book.
+- [x] Kiểm tra trạng thái deployment trong GitHub.
+- [x] Xác nhận deployment tương ứng với commit phát hành.
+- [x] Ghi nhận GitHub Actions run ID hoặc URL.
+- [x] Ghi nhận thời điểm triển khai.
+- [x] Lưu bằng chứng workflow thành công.
+- [x] Chuyển sang Production Validation.
 
 ## D.2.7. Deployment Failure Handling
 
@@ -277,109 +277,109 @@ Nếu xảy ra lỗi:
 
 ## D.3.1. Public Accessibility
 
-- [ ] Mở URL chính thức của Jupyter Book.
-- [ ] Kiểm tra URL bằng trình duyệt không đăng nhập GitHub.
+- [x] Mở URL chính thức của Jupyter Book.
+- [x] Kiểm tra URL bằng trình duyệt không đăng nhập GitHub.
 - [ ] Kiểm tra bằng chế độ ẩn danh.
-- [ ] Xác nhận không cần cấp quyền truy cập.
-- [ ] Xác nhận không yêu cầu đăng nhập.
-- [ ] Xác nhận website không trả về lỗi 404.
-- [ ] Xác nhận trang chủ tải thành công.
-- [ ] Kiểm tra khả năng truy cập các chương thông qua mục lục.
-- [ ] Kiểm tra khả năng mở trực tiếp URL của từng chương.
-- [ ] Kiểm tra khả năng tải lại trang tại từng chương.
-- [ ] Xác nhận các tài nguyên cần thiết có thể tải được.
+- [x] Xác nhận không cần cấp quyền truy cập.
+- [x] Xác nhận không yêu cầu đăng nhập.
+- [x] Xác nhận website không trả về lỗi 404.
+- [x] Xác nhận trang chủ tải thành công.
+- [x] Kiểm tra khả năng truy cập các chương thông qua mục lục.
+- [x] Kiểm tra khả năng mở trực tiếp URL của từng chương.
+- [x] Kiểm tra khả năng tải lại trang tại từng chương.
+- [x] Xác nhận các tài nguyên cần thiết có thể tải được.
 
 ## D.3.2. Release Consistency
 
-- [ ] Kiểm tra phiên bản công khai tương ứng với release commit.
-- [ ] Đảm bảo notebook Time Series thuộc phiên bản đã nghiệm thu.
+- [x] Kiểm tra phiên bản công khai tương ứng với release commit.
+- [x] Đảm bảo notebook Time Series thuộc phiên bản đã nghiệm thu.
 - [ ] Đảm bảo notebook Text thuộc phiên bản đã nghiệm thu.
-- [ ] Đảm bảo báo cáo thuộc phiên bản đã nghiệm thu.
-- [ ] Kiểm tra các nội dung mới nhất đã xuất hiện trên website.
+- [x] Đảm bảo báo cáo thuộc phiên bản đã nghiệm thu.
+- [x] Kiểm tra các nội dung mới nhất đã xuất hiện trên website.
 - [ ] Kiểm tra không có kết quả từ phiên bản cũ bị hiển thị ngoài ý muốn.
-- [ ] Kiểm tra không có placeholder hoặc TODO từ phiên bản phát triển.
+- [x] Kiểm tra không có placeholder hoặc TODO từ phiên bản phát triển.
 
 ## D.3.3. Introduction Page Validation
 
-- [ ] Kiểm tra tên đồ án.
-- [ ] Kiểm tra tên sinh viên.
-- [ ] Kiểm tra MSSV.
-- [ ] Kiểm tra mục tiêu và phạm vi đồ án.
-- [ ] Kiểm tra mô tả hai dataset.
-- [ ] Kiểm tra giới thiệu phương pháp Decision-Driven Data Preprocessing.
-- [ ] Kiểm tra liên kết đến các chương.
-- [ ] Kiểm tra liên kết đến nguồn dữ liệu.
-- [ ] Kiểm tra liên kết đến repository.
+- [x] Kiểm tra tên đồ án.
+- [x] Kiểm tra tên sinh viên.
+- [x] Kiểm tra MSSV.
+- [x] Kiểm tra mục tiêu và phạm vi đồ án.
+- [x] Kiểm tra mô tả hai dataset.
+- [x] Kiểm tra giới thiệu phương pháp Decision-Driven Data Preprocessing.
+- [x] Kiểm tra liên kết đến các chương.
+- [x] Kiểm tra liên kết đến nguồn dữ liệu.
+- [x] Kiểm tra liên kết đến repository.
 
 ## D.3.4. Time Series Chapter Validation
 
-- [ ] Xác nhận chương Time Series có thể truy cập.
-- [ ] Xác nhận tất cả các mục đã xuất bản đầy đủ.
-- [ ] Kiểm tra nội dung EDA.
-- [ ] Kiểm tra kết quả Missing Values & Interpolation.
-- [ ] Kiểm tra kết quả Stationarity Testing.
-- [ ] Kiểm tra kết quả Transformation.
-- [ ] Kiểm tra kết quả Decomposition.
-- [ ] Kiểm tra kết quả Anomaly Detection.
-- [ ] Kiểm tra kết quả Feature Engineering.
-- [ ] Kiểm tra kết quả Random Forest Forecasting.
-- [ ] Kiểm tra kết quả Granger Causality.
-- [ ] Kiểm tra các quyết định tiền xử lý.
-- [ ] Kiểm tra công thức, bảng và biểu đồ.
-- [ ] Kiểm tra các code cell và output cần thiết.
-- [ ] Đảm bảo không có nội dung bị thiếu trong quá trình xuất bản.
+- [x] Xác nhận chương Time Series có thể truy cập.
+- [x] Xác nhận tất cả các mục đã xuất bản đầy đủ.
+- [x] Kiểm tra nội dung EDA.
+- [x] Kiểm tra kết quả Missing Values & Interpolation.
+- [x] Kiểm tra kết quả Stationarity Testing.
+- [x] Kiểm tra kết quả Transformation.
+- [x] Kiểm tra kết quả Decomposition.
+- [x] Kiểm tra kết quả Anomaly Detection.
+- [x] Kiểm tra kết quả Feature Engineering.
+- [x] Kiểm tra kết quả Random Forest Forecasting.
+- [x] Kiểm tra kết quả Granger Causality.
+- [x] Kiểm tra các quyết định tiền xử lý.
+- [x] Kiểm tra công thức, bảng và biểu đồ.
+- [x] Kiểm tra các code cell và output cần thiết.
+- [x] Đảm bảo không có nội dung bị thiếu trong quá trình xuất bản.
 
 ## D.3.5. Text Chapter Validation
 
-- [ ] Xác nhận chương Text có thể truy cập.
-- [ ] Xác nhận tất cả các mục đã xuất bản đầy đủ.
-- [ ] Kiểm tra nội dung Text EDA.
-- [ ] Kiểm tra Word Cloud và Zipf Analysis.
-- [ ] Kiểm tra kết quả Text Normalization.
-- [ ] Kiểm tra kết quả Tokenization.
-- [ ] Kiểm tra kết quả Stop Words Removal.
-- [ ] Kiểm tra kết quả Stemming & Lemmatization.
-- [ ] Kiểm tra kết quả BoW, TF-IDF và Word2Vec.
-- [ ] Kiểm tra kết quả Cosine Similarity.
-- [ ] Kiểm tra t-SNE và Silhouette Score.
-- [ ] Kiểm tra kết quả Sentence Transformer.
-- [ ] Kiểm tra kết quả phân loại và phân cụm.
-- [ ] Kiểm tra kết quả Final Pipeline Evaluation nếu thực hiện.
-- [ ] Kiểm tra các quyết định tiền xử lý.
-- [ ] Kiểm tra công thức, bảng và biểu đồ.
-- [ ] Kiểm tra các code cell và output cần thiết.
-- [ ] Đảm bảo không có nội dung bị thiếu trong quá trình xuất bản.
+- [x] Xác nhận chương Text có thể truy cập.
+- [x] Xác nhận tất cả các mục đã xuất bản đầy đủ.
+- [x] Kiểm tra nội dung Text EDA.
+- [x] Kiểm tra Word Cloud và Zipf Analysis.
+- [x] Kiểm tra kết quả Text Normalization.
+- [x] Kiểm tra kết quả Tokenization.
+- [x] Kiểm tra kết quả Stop Words Removal.
+- [x] Kiểm tra kết quả Stemming & Lemmatization.
+- [x] Kiểm tra kết quả BoW, TF-IDF và Word2Vec.
+- [x] Kiểm tra kết quả Cosine Similarity.
+- [x] Kiểm tra t-SNE và Silhouette Score.
+- [x] Kiểm tra kết quả Sentence Transformer.
+- [x] Kiểm tra kết quả phân loại và phân cụm.
+- [x] Kiểm tra kết quả Final Pipeline Evaluation nếu thực hiện.
+- [x] Kiểm tra các quyết định tiền xử lý.
+- [x] Kiểm tra công thức, bảng và biểu đồ.
+- [x] Kiểm tra các code cell và output cần thiết.
+- [x] Đảm bảo không có nội dung bị thiếu trong quá trình xuất bản.
 
 ## D.3.6. Report Validation
 
-- [ ] Xác nhận chương báo cáo tổng hợp có thể truy cập.
-- [ ] Kiểm tra các bảng so sánh.
-- [ ] Kiểm tra Results & Discussion.
-- [ ] Kiểm tra Decision Log.
-- [ ] Kiểm tra các pipeline được đề xuất.
-- [ ] Kiểm tra Limitations.
-- [ ] Kiểm tra Conclusion.
-- [ ] Kiểm tra References.
-- [ ] Xác nhận báo cáo nhất quán với phiên bản notebook được xuất bản.
-- [ ] Đảm bảo không có mục báo cáo bị thiếu.
+- [x] Xác nhận chương báo cáo tổng hợp có thể truy cập.
+- [x] Kiểm tra các bảng so sánh.
+- [x] Kiểm tra Results & Discussion.
+- [x] Kiểm tra Decision Log.
+- [x] Kiểm tra các pipeline được đề xuất.
+- [x] Kiểm tra Limitations.
+- [x] Kiểm tra Conclusion.
+- [x] Kiểm tra References.
+- [x] Xác nhận báo cáo nhất quán với phiên bản notebook được xuất bản.
+- [x] Đảm bảo không có mục báo cáo bị thiếu.
 
 ## D.3.7. Navigation & Rendering
 
-- [ ] Kiểm tra mục lục.
-- [ ] Kiểm tra liên kết giữa các chương.
-- [ ] Kiểm tra các liên kết nội bộ.
-- [ ] Kiểm tra các liên kết bên ngoài.
-- [ ] Kiểm tra liên kết đến tài liệu tham khảo.
-- [ ] Kiểm tra liên kết nguồn dataset.
-- [ ] Kiểm tra liên kết đến repository.
-- [ ] Kiểm tra tất cả công thức LaTeX.
-- [ ] Kiểm tra bảng không bị cắt hoặc lỗi hiển thị.
-- [ ] Kiểm tra hình ảnh và biểu đồ tải đầy đủ.
+- [x] Kiểm tra mục lục.
+- [x] Kiểm tra liên kết giữa các chương.
+- [x] Kiểm tra các liên kết nội bộ.
+- [x] Kiểm tra các liên kết bên ngoài.
+- [x] Kiểm tra liên kết đến tài liệu tham khảo.
+- [x] Kiểm tra liên kết nguồn dataset.
+- [x] Kiểm tra liên kết đến repository.
+- [x] Kiểm tra tất cả công thức LaTeX.
+- [x] Kiểm tra bảng không bị cắt hoặc lỗi hiển thị.
+- [x] Kiểm tra hình ảnh và biểu đồ tải đầy đủ.
 - [ ] Kiểm tra caption và legend.
-- [ ] Kiểm tra code syntax highlighting.
-- [ ] Kiểm tra output của notebook.
-- [ ] Kiểm tra không có tài nguyên bị lỗi 404.
-- [ ] Kiểm tra cách hiển thị trên trình duyệt thông thường.
+- [x] Kiểm tra code syntax highlighting.
+- [x] Kiểm tra output của notebook.
+- [x] Kiểm tra không có tài nguyên bị lỗi 404.
+- [x] Kiểm tra cách hiển thị trên trình duyệt thông thường.
 
 ## D.3.8. Public Repository Verification
 
@@ -844,37 +844,37 @@ Có thể thực hiện D.5 song song với Part A, B và C. Không cần chờ 
 
 ## D.5.9. Presentation Preparation
 
-- [ ] Chuẩn bị phần giới thiệu tổng quan đồ án.
-- [ ] Chuẩn bị phần giải thích mục tiêu và phạm vi.
-- [ ] Chuẩn bị phần giải thích phương pháp nghiên cứu.
-- [ ] Chọn những phát hiện EDA nổi bật nhất.
-- [ ] Chọn những kết quả thực nghiệm Time Series quan trọng nhất.
-- [ ] Chọn những kết quả thực nghiệm Text quan trọng nhất.
-- [ ] Chọn những bảng và biểu đồ có giá trị giải thích cao.
-- [ ] Chuẩn bị sơ đồ pipeline của hai phần.
-- [ ] Chuẩn bị cách trình bày các quyết định quan trọng.
-- [ ] Chuẩn bị phần thảo luận hạn chế.
-- [ ] Chuẩn bị phần kết luận.
-- [ ] Xác định vị trí của từng nội dung trong Jupyter Book để có thể mở nhanh khi vấn đáp.
+- [x] Chuẩn bị phần giới thiệu tổng quan đồ án.
+- [x] Chuẩn bị phần giải thích mục tiêu và phạm vi.
+- [x] Chuẩn bị phần giải thích phương pháp nghiên cứu.
+- [x] Chọn những phát hiện EDA nổi bật nhất.
+- [x] Chọn những kết quả thực nghiệm Time Series quan trọng nhất.
+- [x] Chọn những kết quả thực nghiệm Text quan trọng nhất.
+- [x] Chọn những bảng và biểu đồ có giá trị giải thích cao.
+- [x] Chuẩn bị sơ đồ pipeline của hai phần.
+- [x] Chuẩn bị cách trình bày các quyết định quan trọng.
+- [x] Chuẩn bị phần thảo luận hạn chế.
+- [x] Chuẩn bị phần kết luận.
+- [x] Xác định vị trí của từng nội dung trong Jupyter Book để có thể mở nhanh khi vấn đáp.
 
 Không cần xây dựng slide riêng nếu giảng viên không yêu cầu.
 
 ## D.5.10. Question Bank
 
-- [ ] Chuẩn bị câu hỏi về mục tiêu đồ án.
-- [ ] Chuẩn bị câu hỏi về lựa chọn dataset.
-- [ ] Chuẩn bị câu hỏi lý thuyết Time Series.
-- [ ] Chuẩn bị câu hỏi lý thuyết Text.
-- [ ] Chuẩn bị câu hỏi về công thức toán học.
-- [ ] Chuẩn bị câu hỏi về kiểm định thống kê.
-- [ ] Chuẩn bị câu hỏi về thiết kế thực nghiệm.
-- [ ] Chuẩn bị câu hỏi về kết quả và biểu đồ.
-- [ ] Chuẩn bị câu hỏi về lựa chọn tham số.
-- [ ] Chuẩn bị câu hỏi về Data Leakage.
-- [ ] Chuẩn bị câu hỏi phản biện các quyết định tiền xử lý.
-- [ ] Chuẩn bị câu hỏi về hạn chế và khả năng cải thiện.
-- [ ] Chuẩn bị câu hỏi về khả năng tái lập.
-- [ ] Chuẩn bị câu trả lời dựa trên kết quả thực tế của đồ án.
+- [x] Chuẩn bị câu hỏi về mục tiêu đồ án.
+- [x] Chuẩn bị câu hỏi về lựa chọn dataset.
+- [x] Chuẩn bị câu hỏi lý thuyết Time Series.
+- [x] Chuẩn bị câu hỏi lý thuyết Text.
+- [x] Chuẩn bị câu hỏi về công thức toán học.
+- [x] Chuẩn bị câu hỏi về kiểm định thống kê.
+- [x] Chuẩn bị câu hỏi về thiết kế thực nghiệm.
+- [x] Chuẩn bị câu hỏi về kết quả và biểu đồ.
+- [x] Chuẩn bị câu hỏi về lựa chọn tham số.
+- [x] Chuẩn bị câu hỏi về Data Leakage.
+- [x] Chuẩn bị câu hỏi phản biện các quyết định tiền xử lý.
+- [x] Chuẩn bị câu hỏi về hạn chế và khả năng cải thiện.
+- [x] Chuẩn bị câu hỏi về khả năng tái lập.
+- [x] Chuẩn bị câu trả lời dựa trên kết quả thực tế của đồ án.
 
 ### Question Bank Template
 
