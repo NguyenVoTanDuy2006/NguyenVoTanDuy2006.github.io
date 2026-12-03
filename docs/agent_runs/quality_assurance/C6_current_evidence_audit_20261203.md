@@ -250,7 +250,7 @@ The user ran and saved all 43 current Text code cells in order. MCP observed the
 
 QA checked the loader output (45,000 train and 15,000 validation rows), the pinned MiniLM revision and cache status, both tokenizer OOV tables, and the held-out F1 comparison. The OOV counts match the report. Held-out Macro F1 is 0.6893 for E0, 0.7606 for E1 and 0.6819 for E2; the per-class E1 gains match the report. There are no cell errors. The four cells without output are imports or audit-data assignments.
 
-One `tqdm` warning frame exposed the machine-specific `.venv` path. QA replaced only that path with `[local path omitted]`; the warning and other output remain. The original output text hash and redaction scope are in the run receipt. The warnings about missing IProgress and unauthenticated Hub requests are non-blocking. A final render-only build and public route check remain after this saved-output update.
+One `tqdm` warning frame exposed the machine-specific `.venv` path. QA replaced only that path with `[local path omitted]`; the warning and other output remain. The original output text hash and redaction scope are in the run receipt. The warnings about missing IProgress and unauthenticated Hub requests are non-blocking. Render-only workflow run [47128381945](https://github.com/NguyenVoTanDuy2006/NguyenVoTanDuy2006.github.io/actions/runs/47128381945) succeeded on commit `7708a5b`. All four public routes returned HTTP 200. The 15 Temporal and 14 Text PNGs match the saved notebook images in order and SHA-256; the Text route includes the current F1 values and path-redaction marker, with no personal absolute path.
 
 ## C.7 source and report follow-through
 

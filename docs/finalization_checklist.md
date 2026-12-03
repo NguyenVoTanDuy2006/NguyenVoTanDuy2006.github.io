@@ -53,8 +53,8 @@ Part D chịu trách nhiệm phát hành, bàn giao sản phẩm nghiên cứu v
 - [x] Xác nhận các yêu cầu bắt buộc trong đề bài đã được đối chiếu.
 - [x] Xác nhận cả hai notebook đã chạy sạch từ đầu đến cuối.
 - [x] Xác nhận báo cáo tổng hợp đã hoàn thiện.
-- [ ] Xác nhận Jupyter Book đã build thành công ở chế độ execute.
-- [ ] Xác nhận các lỗi runtime và dữ liệu phát hiện trong quá trình nghiệm thu đã được xử lý.
+- [x] Xác nhận Jupyter Book đã build thành công ở chế độ execute.
+- [x] Xác nhận các lỗi runtime và dữ liệu phát hiện trong quá trình nghiệm thu đã được xử lý.
 - [x] Xác nhận không còn TODO ảnh hưởng đến yêu cầu chấm điểm trong sản phẩm.
 
 ## D.1.2. Release Scope
@@ -181,8 +181,8 @@ Xác định phương thức build và triển khai:
 - [x] Kiểm tra giới hạn RAM, dung lượng và thời gian thực thi.
 - [x] Lựa chọn phương thức triển khai phù hợp.
 - [x] Giải thích phương thức triển khai được sử dụng.
-- [ ] Đảm bảo kết quả xuất bản đến từ phiên bản notebook đã được nghiệm thu.
-- [ ] Đảm bảo phương thức triển khai không che giấu lỗi runtime.
+- [x] Đảm bảo kết quả xuất bản đến từ phiên bản notebook đã được nghiệm thu.
+- [x] Đảm bảo phương thức triển khai không che giấu lỗi runtime.
 
 Lưu ý: Nếu sử dụng notebook có output đã được lưu để giảm chi phí build trên GitHub Actions, vẫn phải hoàn thành clean execution và build execute tại Part C. Phương thức triển khai không thay thế yêu cầu kiểm thử khả năng thực thi.
 
@@ -293,10 +293,10 @@ Nếu xảy ra lỗi:
 
 - [x] Kiểm tra phiên bản công khai tương ứng với release commit.
 - [x] Đảm bảo notebook Time Series thuộc phiên bản đã nghiệm thu.
-- [ ] Đảm bảo notebook Text thuộc phiên bản đã nghiệm thu.
+- [x] Đảm bảo notebook Text thuộc phiên bản đã nghiệm thu.
 - [x] Đảm bảo báo cáo thuộc phiên bản đã nghiệm thu.
 - [x] Kiểm tra các nội dung mới nhất đã xuất hiện trên website.
-- [ ] Kiểm tra không có kết quả từ phiên bản cũ bị hiển thị ngoài ý muốn.
+- [x] Kiểm tra không có kết quả từ phiên bản cũ bị hiển thị ngoài ý muốn.
 - [x] Kiểm tra không có placeholder hoặc TODO từ phiên bản phát triển.
 
 ## D.3.3. Introduction Page Validation

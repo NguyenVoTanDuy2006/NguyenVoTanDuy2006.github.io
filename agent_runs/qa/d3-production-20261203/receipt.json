@@ -154,9 +154,9 @@
     "note": "All four routes rendered in an isolated profile with an empty cookie jar and no sign-in prompt; profile and tab were deleted afterward."
   },
   "latest_verified_deployment": {
-    "release_commit": "298ef2ef40519dee2726362540031202d89d8865",
-    "run_id": 47122378168,
-    "run_url": "https://github.com/NguyenVoTanDuy2006/NguyenVoTanDuy2006.github.io/actions/runs/47122378168",
+    "release_commit": "7708a5b169767bd99787569dd2baa1cb6cdf1090",
+    "run_id": 47128381945,
+    "run_url": "https://github.com/NguyenVoTanDuy2006/NguyenVoTanDuy2006.github.io/actions/runs/47128381945",
     "conclusion": "success",
     "mode": "render-only; notebooks not executed",
     "routes_http_200": [
@@ -200,5 +200,38 @@
       "agent_runs/qa/d3-production-20261203/text-figures-contact.png"
     ],
     "scope": "Desktop review; mobile remains excluded by user instruction."
+  },
+  "public_output_recheck_after_text_run": {
+    "checked_at_utc": "2026-12-03T14:39:49+00:00",
+    "method": "Fetch public HTML and image assets after deployment; compare PNG SHA-256 with saved notebook outputs; inspect contact sheets.",
+    "routes_http_200": [
+      "/",
+      "/temporal/",
+      "/text-preprocessing/",
+      "/report/"
+    ],
+    "images": {
+      "temporal": {
+        "public_count": 15,
+        "notebook_count": 15,
+        "ordered_sha256_match": true,
+        "contact_sheet_sha256": "219fa28b40ee1cb9f6784deff91f77239f392346ffa6bcf906338dd0ffc2807e"
+      },
+      "text": {
+        "public_count": 14,
+        "notebook_count": 14,
+        "ordered_sha256_match": true,
+        "contact_sheet_sha256": "1ed5688e97aa7fdc3904313142c82c3b607d86d63268075ae4373587899c8d66"
+      }
+    },
+    "text_route": {
+      "current_heldout_f1_values_present": [
+        "0.7606",
+        "0.6819"
+      ],
+      "local_path_redaction_marker_present": true,
+      "personal_absolute_path_patterns_absent": true
+    },
+    "review_scope": "Desktop; mobile remains excluded by user instruction."
   }
 }
