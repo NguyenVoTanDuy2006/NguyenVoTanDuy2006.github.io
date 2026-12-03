@@ -4,15 +4,15 @@ Review date 2026-12-03. Fresh-kernel integration is still open. Each notebook al
 
 | Artifact | SHA-256 |
 |---|---|
-| [Temporal](../../../book/time_series/temporal.ipynb) | b2871c79dce2bfe3a5983bfe5ce494a81a8a5ba545fefefeb5ca5d80f1f12762 |
-| [Text](../../../book/text/text_preprocessing.ipynb) | d9d9d24170a709c248eececf5315d043b9389e3b9860ec1101f975ab525c719e |
+| [Temporal](../../../book/time_series/temporal.ipynb) | 99f709b9716cf8c35231cbb7676f395c78b172b8703a62ab0871b55f26be468c |
+| [Text](../../../book/text/text_preprocessing.ipynb) | c7d35b6e6f2af4de52e8a4693ddc06b529d42718d1816fd58117b33885386eb2 |
 | [Report](../../../book/report.md) | 4315ec3ec82b7bce697930fcf1a058d4941a8a92c6d245fd67c4dd9f2503962e |
 | [README](../../../README.md) | 7a1b28561acf80243d65399c95bc77362c8f8db7bc5283dfc615b8a11cb1b265 |
 | [MyST configuration](../../../myst.yml) | 7e953b5fc29f7bba453d9ed5b50dafedf732d3049691cd7767c80cd4dbca2ba2 |
 | [Lockfile](../../../uv.lock) | 5f87bebc47ead8b80919bda0fe831606934f1116700d42c34556e78f7d0fad44 |
 | [Current build log](../../../agent_runs/qa/c5-report-render-20261203.log) | 51655e9b09ea0b863dfefee6d855f8444ec2e723b74b221490767699eaaf2008 |
 
-The latest generated JSON identifies exact current source for all four pages. Temporal has 31 code cells and 30 cells with output. The full run was saved as counts 32–62; the split display in cf1f4ad8 was rerun at 63. Text has 43 code cells and 39 cells with output, starts at 2 and repeats count 3. Neither notebook has error output. The Temporal assertion-only cell and four Text setup/assignment/assertion cells are silent by design. Counts and current outputs verify that result cells executed. They do not establish a new kernel or prove all state was recreated at the start of the current integration run.
+The current saved Temporal notebook has 31 code cells with counts 1–31 and no error output. The current saved Text notebook has 43 code cells with sequential counts 10–52, 39 cells with output and no error output. The Text run covered every code cell in order, but the first count of 10 shows that the kernel had prior executions; this run alone does not prove fresh-kernel independence. The earlier authorized clean execute build completed successfully on a Text source whose only difference from this revision is the HF cache-path display cell. The current outputs, source comparison and path redaction are recorded in the [Text run receipt](../../../agent_runs/qa/c6-execute-final-20261203/text-user-run-20261203.receipt.json).
 
 ## Remaining user execution
 
@@ -243,6 +243,14 @@ Read-only git status and history on submission-staging show a dirty worktree and
 ## Outcome
 
 133 of 151 criteria have passing evidence. The G5 link closed rows 1131, 1151 and 1176. The verified clean-render receipt closed row 1212 for this saved candidate. The empty-destination restore closed row 1185. The ledger names remaining user execution, documentation, external scope and handoff individually. The updated saved outputs and desktop render evidence do not need to be repeated merely to decide the already supported checks.
+
+## Latest user-saved Text run — 03/12/2026
+
+The user ran and saved all 43 current Text code cells in order. MCP observed the `IndividualProject (3.12.x)` kernel idle with a clean notebook buffer and no error cells. Execution counts run from 10 through 52, so this was a complete ordered run in an existing kernel, not a fresh-kernel run. Cell source, IDs and Markdown match HEAD; the file changes contain refreshed execution metadata and outputs. The prior clean execute build also passed; its saved Text source differs only in the cell that prints cache paths.
+
+QA checked the loader output (45,000 train and 15,000 validation rows), the pinned MiniLM revision and cache status, both tokenizer OOV tables, and the held-out F1 comparison. The OOV counts match the report. Held-out Macro F1 is 0.6893 for E0, 0.7606 for E1 and 0.6819 for E2; the per-class E1 gains match the report. There are no cell errors. The four cells without output are imports or audit-data assignments.
+
+One `tqdm` warning frame exposed the machine-specific `.venv` path. QA replaced only that path with `[local path omitted]`; the warning and other output remain. The original output text hash and redaction scope are in the run receipt. The warnings about missing IProgress and unauthenticated Hub requests are non-blocking. A final render-only build and public route check remain after this saved-output update.
 
 ## C.7 source and report follow-through
 
