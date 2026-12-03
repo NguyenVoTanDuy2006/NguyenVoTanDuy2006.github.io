@@ -1,0 +1,12 @@
+Dataset URL: https://www.kaggle.com/datasets/imoore/60k-stack-overflow-questions-with-quality-rate/versions/13
+License(s): copyright-authors
+Downloading 60k-stack-overflow-questions-with-quality-rate.zip to /tmp/text-snapshot-ito1znv_
+  0%|          | 0.00/21.0M [00:00<?, ?B/s]  5%|▍         | 1.00M/21.0M [00:01<00:29, 707kB/s] 10%|▉         | 2.00M/21.0M [00:02<00:18, 1.06MB/s] 14%|█▍        | 3.00M/21.0M [00:02<00:14, 1.30MB/s] 19%|█▉        | 4.00M/21.0M [00:03<00:13, 1.37MB/s] 24%|██▍       | 5.00M/21.0M [00:03<00:10, 1.53MB/s] 29%|██▊       | 6.00M/21.0M [00:04<00:10, 1.47MB/s] 33%|███▎      | 7.00M/21.0M [00:05<00:10, 1.39MB/s] 38%|███▊      | 8.00M/21.0M [00:06<00:08, 1.55MB/s] 43%|████▎     | 9.00M/21.0M [00:06<00:07, 1.66MB/s] 48%|████▊     | 10.0M/21.0M [00:07<00:06, 1.73MB/s] 52%|█████▏    | 11.0M/21.0M [00:07<00:06, 1.62MB/s] 57%|█████▋    | 12.0M/21.0M [00:08<00:05, 1.75MB/s] 62%|██████▏   | 13.0M/21.0M [00:08<00:04, 1.88MB/s] 67%|██████▋   | 14.0M/21.0M [00:09<00:03, 1.86MB/s] 71%|███████▏  | 15.0M/21.0M [00:10<00:03, 1.74MB/s] 76%|███████▌  | 16.0M/21.0M [00:10<00:02, 1.78MB/s] 81%|████████  | 17.0M/21.0M [00:11<00:02, 1.85MB/s] 86%|████████▌ | 18.0M/21.0M [00:11<00:01, 1.96MB/s] 90%|█████████ | 19.0M/21.0M [00:12<00:01, 2.12MB/s] 95%|█████████▌| 20.0M/21.0M [00:12<00:00, 2.20MB/s]100%|█████████▉| 21.0M/21.0M [00:12<00:00, 2.19MB/s]100%|██████████| 21.0M/21.0M [00:12<00:00, 1.70MB/s]
+
+Verified russia_losses_equipment.csv: fdef321678dc5240c077a7547d1d71467cdf142dda617df7eb5ea4ce70ce263c
+Verified russia_losses_equipment_correction.csv: 9c97a5e7c5b638cddcf272cf2d573ff3573dc9643b0da9f97e4c46d2e2fb9368
+Verified russia_losses_personnel.csv: a49a5b54807a6521511bba4c48b907a9e1c0fa6ca40ad8587e6ec8ec8a4c37ec
+Restored 3 Ukraine file(s) from commit cc985b81dd7abf2e2a38b3740e5495019ffa6270.
+Verified train.csv: 0a9cd30676d7fb4f8bbe6178b3a0bd5008a94498857ad15f981fff60c5fb9a34
+Verified valid.csv: c4c8e4b83eb4ed778c768173739792560a73136a78d7d18267f5393a221e3745
+Restored the Stack Overflow CSV files from Kaggle version 13.

@@ -1,0 +1,43 @@
+building myst-cli session with API URL: https://api.mystmd.org
+(node:323600) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+🌎 Building Jupyter Book (via myst) site
+Building the base site.
+To set a baseurl (e.g. GitHub pages) use "BASE_URL" environment variable.
+📖 Built book/time_series/temporal.ipynb in 160 ms.
+📖 Built book/index.md in 169 ms.
+📖 Built book/text/text_preprocessing.ipynb in 189 ms.
+🪄  Linked 5 DOIs from doi.org in 8.2 ms for book/report.md
+📖 Built book/report.md in 338 ms.
+📚 Built 4 pages for project in 513 ms.
+
+
+	✨✨✨  Starting Book Theme  ✨✨✨
+
+
+npm notice run @myst-theme/book@1.4.1 start
+
+npm notice run node ./server.js
+
+
+🔌 Server started on port 3000!  🥳 🎉
+
+
+	👉  http://localhost:3000  👈
+
+
+(node:323703) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+
+💌 GET  /index.json 200 - - 179.899 ms
+GET / 200 - - 200.217 ms
+GET /report 200 - - 173.108 ms
+💌 GET  /temporal 200 - - 112.759 ms
+💌 GET  /text-preprocessing 200 - - 164.064 ms
+💌 GET  /robots.txt 200 - - 1.478 ms
+GET /report.json 200 - - 27.165 ms
+GET /temporal.json 200 - - 21.433 ms
+💌 GET  /text-preprocessing.json 200 - - 26.247 ms
+💌 GET  /myst-theme.css 200 - - 9.632 ms
+GET /sitemap.xml 200 - - 3.836 ms
+GET /sitemap_style.xsl 200 - - 0.981 ms
+💌 GET  /favicon.ico 200 - - 2536.488 ms

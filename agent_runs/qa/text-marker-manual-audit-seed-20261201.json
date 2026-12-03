@@ -1,0 +1,2337 @@
+{
+  "title": "Manual operational audit of literal @ and # markers in parsed prose",
+  "reviewed_on": "2026-12-01",
+  "reviewer": "Single AI-agent reviewer; no second reviewer or inter-rater agreement assessment.",
+  "operational_definitions": {
+    "mention": "A literal @handle/account reference used to refer to or address a user/account in human-readable prose. Emails, code/package/route/annotation syntax, placeholders, and quoted test strings are not mentions.",
+    "hashtag": "A literal #token used as a topical tag in human-readable prose. Programming language tokens, code/comments/directives, selectors/IDs, color literals, fragments, issue/question/table numbers, grid symbols, and quoted regex/test inputs are not topical hashtags.",
+    "absent": "No literal marker of that type remains in the operational text after preprocessing; treated as absent under this literal-marker definition.",
+    "negative": "One or more literal markers are present, but all were manually classified as non-social/non-topical using the attached reason codes.",
+    "ambiguous": "A marker's intended use could not be resolved from available parsed context. Ambiguous cases remain separate and are not counted positive."
+  },
+  "sample_design": {
+    "dataset_path": "data/raw/stack_overflow_60k/train.csv",
+    "dataset_sha256": "0a9cd30676d7fb4f8bbe6178b3a0bd5008a94498857ad15f981fff60c5fb9a34",
+    "population": "Train split only; no validation rows used.",
+    "train_rows": 45000,
+    "strata": {
+      "HQ": {
+        "population_n": 15000,
+        "sample_n": 300
+      },
+      "LQ_CLOSE": {
+        "population_n": 15000,
+        "sample_n": 300
+      },
+      "LQ_EDIT": {
+        "population_n": 15000,
+        "sample_n": 300
+      }
+    },
+    "sample_n": 900,
+    "seed": 20261201,
+    "method": "For each sorted label, select 300 row indices without replacement using numpy.random.default_rng(20261201).choice; sort selected indices and concatenate/sort as in Text code cell 56ce34a6.",
+    "sampled_train_ids_sha256": "12f32917ff1a80b7610055226386af3d162cf005deb3b937de3ceaf2525d2216"
+  },
+  "text_screen": {
+    "source": "For each sampled row, form raw_text(Title, parse_body(Body).text(keep_code=False)); then remove URLs with the notebook's URL regex. Inspect every remaining literal @ and # occurrence, not just detector matches.",
+    "broad_marker_documents": 105,
+    "literal_at_occurrences": 180,
+    "literal_hash_occurrences": 230,
+    "total_literal_occurrences": 410,
+    "documents_with_both_marker_types": 7,
+    "documents_without_either_literal_marker": 795,
+    "raw_text_excerpts_saved": false
+  },
+  "detector_comparison": {
+    "mention_candidate_docs": 29,
+    "hashtag_candidate_docs": 16,
+    "documents_flagged_by_either_detector": 42,
+    "marker_bearing_documents_with_no_detector_flag": 63,
+    "missed_marker_documents": {
+      "at": 8,
+      "hash": 59
+    },
+    "note": "Detector misses are defined relative to a literal-marker screen in the same parsed prose; they do not imply those documents contain genuine social uses."
+  },
+  "results": {
+    "mention_by_stratum": {
+      "HQ": {
+        "sample_documents": 300,
+        "literal_marker_documents": 4,
+        "current_detector_candidate_documents": 4,
+        "literal_marker_documents_not_flagged": 0,
+        "confirmed_social_documents": 0,
+        "ambiguous_documents": 0,
+        "marker_bearing_non_social_documents": 4,
+        "marker_absent_documents": 296,
+        "observed_sample_rate": 0,
+        "observed_sample_rate_percent": 0,
+        "wilson_95_percent": [
+          0,
+          1.264
+        ]
+      },
+      "LQ_CLOSE": {
+        "sample_documents": 300,
+        "literal_marker_documents": 5,
+        "current_detector_candidate_documents": 2,
+        "literal_marker_documents_not_flagged": 3,
+        "confirmed_social_documents": 0,
+        "ambiguous_documents": 0,
+        "marker_bearing_non_social_documents": 5,
+        "marker_absent_documents": 295,
+        "observed_sample_rate": 0,
+        "observed_sample_rate_percent": 0,
+        "wilson_95_percent": [
+          0,
+          1.264
+        ]
+      },
+      "LQ_EDIT": {
+        "sample_documents": 300,
+        "literal_marker_documents": 28,
+        "current_detector_candidate_documents": 23,
+        "literal_marker_documents_not_flagged": 5,
+        "confirmed_social_documents": 0,
+        "ambiguous_documents": 0,
+        "marker_bearing_non_social_documents": 28,
+        "marker_absent_documents": 272,
+        "observed_sample_rate": 0,
+        "observed_sample_rate_percent": 0,
+        "wilson_95_percent": [
+          0,
+          1.264
+        ]
+      },
+      "OVERALL": {
+        "sample_documents": 900,
+        "literal_marker_documents": 37,
+        "current_detector_candidate_documents": 29,
+        "literal_marker_documents_not_flagged": 8,
+        "confirmed_social_documents": 0,
+        "ambiguous_documents": 0,
+        "marker_bearing_non_social_documents": 37,
+        "marker_absent_documents": 863,
+        "observed_sample_rate": 0,
+        "observed_sample_rate_percent": 0,
+        "wilson_95_percent": [
+          0,
+          0.425
+        ]
+      }
+    },
+    "hashtag_by_stratum": {
+      "HQ": {
+        "sample_documents": 300,
+        "literal_marker_documents": 10,
+        "current_detector_candidate_documents": 0,
+        "literal_marker_documents_not_flagged": 10,
+        "confirmed_social_documents": 0,
+        "ambiguous_documents": 0,
+        "marker_bearing_non_social_documents": 10,
+        "marker_absent_documents": 290,
+        "observed_sample_rate": 0,
+        "observed_sample_rate_percent": 0,
+        "wilson_95_percent": [
+          0,
+          1.264
+        ]
+      },
+      "LQ_CLOSE": {
+        "sample_documents": 300,
+        "literal_marker_documents": 13,
+        "current_detector_candidate_documents": 0,
+        "literal_marker_documents_not_flagged": 13,
+        "confirmed_social_documents": 0,
+        "ambiguous_documents": 0,
+        "marker_bearing_non_social_documents": 13,
+        "marker_absent_documents": 287,
+        "observed_sample_rate": 0,
+        "observed_sample_rate_percent": 0,
+        "wilson_95_percent": [
+          0,
+          1.264
+        ]
+      },
+      "LQ_EDIT": {
+        "sample_documents": 300,
+        "literal_marker_documents": 52,
+        "current_detector_candidate_documents": 16,
+        "literal_marker_documents_not_flagged": 36,
+        "confirmed_social_documents": 0,
+        "ambiguous_documents": 0,
+        "marker_bearing_non_social_documents": 52,
+        "marker_absent_documents": 248,
+        "observed_sample_rate": 0,
+        "observed_sample_rate_percent": 0,
+        "wilson_95_percent": [
+          0,
+          1.264
+        ]
+      },
+      "OVERALL": {
+        "sample_documents": 900,
+        "literal_marker_documents": 75,
+        "current_detector_candidate_documents": 16,
+        "literal_marker_documents_not_flagged": 59,
+        "confirmed_social_documents": 0,
+        "ambiguous_documents": 0,
+        "marker_bearing_non_social_documents": 75,
+        "marker_absent_documents": 825,
+        "observed_sample_rate": 0,
+        "observed_sample_rate_percent": 0,
+        "wilson_95_percent": [
+          0,
+          0.425
+        ]
+      }
+    },
+    "prevalence_interpretation": "Observed manual sample rate is 0/300 within each class and 0/900 overall for both operational definitions. Wilson intervals describe approximate uncertainty when generalizing from the stratified random sample to this train split; no finite-population correction is applied. This is not ground-truth corpus prevalence and does not cover mentions/hashtags lacking literal markers or alternate encodings.",
+    "interval_method": "Two-sided 95% Wilson score interval with z=1.959963984540054; intervals are percentages.",
+    "ambiguous_cases": [],
+    "rechecked_prior_ambiguous_candidate": "Document 44819896 (@Mervin) was reviewed again in full marker context. It is a quoted test string, not a user/account reference; coded negative and not counted ambiguous or positive."
+  },
+  "limitations": [
+    "Single-agent annotation; no independent second reviewer or inter-rater agreement.",
+    "Operational scope is literal @/# in the parser's keep_code=False text after URL removal. It cannot detect mentions or tags represented without those literal markers.",
+    "The parser's HTML/code-region detection is imperfect; every surviving marker was manually inspected, but undiscovered marker-like constructs outside this operational screen remain out of scope.",
+    "The sample estimates the fixed train split under this operational definition; it does not establish universal or ground-truth corpus prevalence."
+  ],
+  "notebook_evidence": {
+    "path": "book/text/text_preprocessing.ipynb",
+    "sha256": "5cf35bec7173d3f92b6d9e9069678ed204c0e699518fe0dcfb6c1959f8eb3f66",
+    "ordered_code_id_source_sha256": "8069fcfeae1f317e705954fab6a0b4e3ac48233a697ac9ef44feb6ceffe22f0c",
+    "sample_cell_id": "56ce34a6",
+    "sample_cell_source_sha256": "86c1c4827b397a9e695674272c36c44e49e41967e1f85e226d3494abe2026782",
+    "sample_cell_execution_count": 11,
+    "sample_cell_saved_output_count": 3
+  },
+  "annotation": {
+    "per_document_fields": "Each of the 105 marker-bearing documents has ID, label stratum, counts of every literal marker, candidate-detector flags, per-type status, and reason-code occurrence counts. The other 795 sampled documents had neither literal marker and are represented in denominators as absent by definition.",
+    "reason_code_note": "Reason codes are short syntax/context categories; their counts sum to the literal marker occurrences per document and no raw excerpts are stored.",
+    "documents": [
+      {
+        "id": 39781115,
+        "stratum": "HQ",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "QUESTION_NUMBER": 1
+          }
+        }
+      },
+      {
+        "id": 41117421,
+        "stratum": "HQ",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 2,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_LANGUAGE_TOKEN": 2
+          }
+        }
+      },
+      {
+        "id": 41364078,
+        "stratum": "HQ",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "QUESTION_NUMBER": 1
+          }
+        }
+      },
+      {
+        "id": 42166758,
+        "stratum": "HQ",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 2,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_LANGUAGE_TOKEN": 2
+          }
+        }
+      },
+      {
+        "id": 42349063,
+        "stratum": "HQ",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_LANGUAGE_TOKEN": 1
+          }
+        }
+      },
+      {
+        "id": 42466954,
+        "stratum": "HQ",
+        "literal_at_occurrences": 2,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": true,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "SPRING_ANNOTATION": 2
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 43071785,
+        "stratum": "HQ",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 2,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_LANGUAGE_TOKEN": 2
+          }
+        }
+      },
+      {
+        "id": 44819896,
+        "stratum": "HQ",
+        "literal_at_occurrences": 1,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": true,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "QUOTED_TEST_STRING": 1
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 50065731,
+        "stratum": "HQ",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 4,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_DOTNET_LANGUAGE_OR_FRAMEWORK": 4
+          }
+        }
+      },
+      {
+        "id": 50188560,
+        "stratum": "HQ",
+        "literal_at_occurrences": 1,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": true,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "NPM_SCOPED_PACKAGE": 1
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 50839139,
+        "stratum": "HQ",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "F_SHARP_LANGUAGE_TOKEN": 1
+          }
+        }
+      },
+      {
+        "id": 55397432,
+        "stratum": "HQ",
+        "literal_at_occurrences": 1,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": true,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "CSS_AT_RULE": 1
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 57421421,
+        "stratum": "HQ",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 2,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "F_SHARP_LANGUAGE_TOKEN": 2
+          }
+        }
+      },
+      {
+        "id": 57691320,
+        "stratum": "HQ",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_LANGUAGE_TOKEN": 1
+          }
+        }
+      },
+      {
+        "id": 34624174,
+        "stratum": "LQ_CLOSE",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 2,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "NUMBERED_REFERENCE": 2
+          }
+        }
+      },
+      {
+        "id": 35522423,
+        "stratum": "LQ_CLOSE",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 2,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_LANGUAGE_TOKEN": 2
+          }
+        }
+      },
+      {
+        "id": 35670302,
+        "stratum": "LQ_CLOSE",
+        "literal_at_occurrences": 1,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "EMAIL_REGEX_SYNTAX": 1
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 36926275,
+        "stratum": "LQ_CLOSE",
+        "literal_at_occurrences": 16,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": true,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "TEMPLATE_PLACEHOLDER": 16
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 37211313,
+        "stratum": "LQ_CLOSE",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 2,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_LANGUAGE_TOKEN": 2
+          }
+        }
+      },
+      {
+        "id": 41272525,
+        "stratum": "LQ_CLOSE",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 2,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_LANGUAGE_TOKEN": 2
+          }
+        }
+      },
+      {
+        "id": 45393347,
+        "stratum": "LQ_CLOSE",
+        "literal_at_occurrences": 2,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": true,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "PHP_ERROR_SUPPRESSION_OR_CODE": 2
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 45586145,
+        "stratum": "LQ_CLOSE",
+        "literal_at_occurrences": 1,
+        "literal_hash_occurrences": 2,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "CONNECTION_STRING_PLACEHOLDER": 1
+          }
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_LANGUAGE_TOKEN": 2
+          }
+        }
+      },
+      {
+        "id": 46390275,
+        "stratum": "LQ_CLOSE",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_LANGUAGE_TOKEN": 1
+          }
+        }
+      },
+      {
+        "id": 48553392,
+        "stratum": "LQ_CLOSE",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 2,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_LANGUAGE_TOKEN": 2
+          }
+        }
+      },
+      {
+        "id": 48902085,
+        "stratum": "LQ_CLOSE",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 2,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "COMMENT_REFERENCE": 2
+          }
+        }
+      },
+      {
+        "id": 49624383,
+        "stratum": "LQ_CLOSE",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "GRID_SYMBOL": 1
+          }
+        }
+      },
+      {
+        "id": 50096317,
+        "stratum": "LQ_CLOSE",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_LANGUAGE_TOKEN": 1
+          }
+        }
+      },
+      {
+        "id": 51294098,
+        "stratum": "LQ_CLOSE",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 2,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_LANGUAGE_TOKEN": 2
+          }
+        }
+      },
+      {
+        "id": 51862153,
+        "stratum": "LQ_CLOSE",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 2,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "TABLE_NUMBER_REFERENCE": 2
+          }
+        }
+      },
+      {
+        "id": 56878301,
+        "stratum": "LQ_CLOSE",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_LANGUAGE_TOKEN": 1
+          }
+        }
+      },
+      {
+        "id": 57169775,
+        "stratum": "LQ_CLOSE",
+        "literal_at_occurrences": 1,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "EMAIL_ADDRESS": 1
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 34737089,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": true
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "CSS_SELECTOR": 1
+          }
+        }
+      },
+      {
+        "id": 34849492,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 12,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": true,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "OBJC_CODE_SYNTAX": 12
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 35221676,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 7,
+        "current_detector": {
+          "mention": false,
+          "hashtag": true
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "CSS_SELECTOR": 4,
+            "HEX_COLOR": 3
+          }
+        }
+      },
+      {
+        "id": 35343083,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 2,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "OBJC_CODE_SYNTAX": 2
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 35473145,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 1,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": true,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "JAVA_ANNOTATION": 1
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 36048977,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 3,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "CPP_DIRECTIVE": 3
+          }
+        }
+      },
+      {
+        "id": 36111594,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_LANGUAGE_TOKEN": 1
+          }
+        }
+      },
+      {
+        "id": 36138937,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 2,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "RUBY_INTERPOLATION": 2
+          }
+        }
+      },
+      {
+        "id": 36353298,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 2,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": true,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "CODE_PARAMETER": 2
+          }
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_LANGUAGE_TOKEN": 1
+          }
+        }
+      },
+      {
+        "id": 37859563,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 2,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": true,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "JAVA_ANNOTATION": 2
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 38360689,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 3,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "DEBUG_OUTPUT_OR_COMMENT": 3
+          }
+        }
+      },
+      {
+        "id": 38909381,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_LANGUAGE_TOKEN": 1
+          }
+        }
+      },
+      {
+        "id": 39016905,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 4,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": true,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "SQL_PARAMETER": 4
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 39075958,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "PROGRAMMING_LANGUAGE_TOKEN": 1
+          }
+        }
+      },
+      {
+        "id": 39130984,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 3,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "CPP_DIRECTIVE": 3
+          }
+        }
+      },
+      {
+        "id": 39517961,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 2,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "EMAIL_ADDRESS": 2
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 39585130,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 2,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "PROGRAM_INPUT_SENTINEL": 2
+          }
+        }
+      },
+      {
+        "id": 39693629,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 4,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": true,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "JAVADOC_TAG": 4
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 39987121,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 6,
+        "current_detector": {
+          "mention": false,
+          "hashtag": true
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "CSS_SELECTOR": 3,
+            "HEX_COLOR": 3
+          }
+        }
+      },
+      {
+        "id": 40459712,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 2,
+        "current_detector": {
+          "mention": false,
+          "hashtag": true
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "CODE_COMMENT": 2
+          }
+        }
+      },
+      {
+        "id": 40503674,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 11,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": true,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "JAVA_ANNOTATION": 11
+          }
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "HEX_COLOR": 1
+          }
+        }
+      },
+      {
+        "id": 41374860,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 2,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": true,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "OBJC_SELECTOR_SYNTAX": 2
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 41429827,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "HTML_ANCHOR_FRAGMENT": 1
+          }
+        }
+      },
+      {
+        "id": 42314033,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 21,
+        "literal_hash_occurrences": 8,
+        "current_detector": {
+          "mention": true,
+          "hashtag": true
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "ANDROID_XML_MARKUP": 15,
+            "JAVA_ANNOTATION": 6
+          }
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "HEX_COLOR": 8
+          }
+        }
+      },
+      {
+        "id": 42357219,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 3,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_LANGUAGE_TOKEN": 3
+          }
+        }
+      },
+      {
+        "id": 43308528,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 2,
+        "current_detector": {
+          "mention": false,
+          "hashtag": true
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "SHELL_COMMENT": 1,
+            "SHELL_SHEBANG": 1
+          }
+        }
+      },
+      {
+        "id": 43960756,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "CPP_DIRECTIVE": 1
+          }
+        }
+      },
+      {
+        "id": 43984319,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_LANGUAGE_TOKEN": 1
+          }
+        }
+      },
+      {
+        "id": 44082324,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 8,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "DATABASE_ATTRIBUTE_SUFFIX": 8
+          }
+        }
+      },
+      {
+        "id": 44780752,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_LANGUAGE_TOKEN": 1
+          }
+        }
+      },
+      {
+        "id": 44846229,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 7,
+        "current_detector": {
+          "mention": false,
+          "hashtag": true
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "REGEX_EXAMPLE_TAGS": 7
+          }
+        }
+      },
+      {
+        "id": 44878246,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 5,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": true,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "XPATH_ATTRIBUTE_SYNTAX": 5
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 45040710,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 3,
+        "current_detector": {
+          "mention": false,
+          "hashtag": true
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "JQUERY_SELECTOR": 3
+          }
+        }
+      },
+      {
+        "id": 45046698,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 5,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": true,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "ANDROID_XML_RESOURCE": 5
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 45365378,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 2,
+        "current_detector": {
+          "mention": false,
+          "hashtag": true
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "CSS_SELECTOR": 1,
+            "PHP_COMMENT": 1
+          }
+        }
+      },
+      {
+        "id": 45973987,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 3,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": true,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "JAVA_ANNOTATION": 3
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 46902791,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 54,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "MAZE_WALL_SYMBOL": 54
+          }
+        }
+      },
+      {
+        "id": 47339345,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 9,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": true,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "JAVA_ANNOTATION": 9
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 47415070,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 23,
+        "literal_hash_occurrences": 4,
+        "current_detector": {
+          "mention": true,
+          "hashtag": true
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "PERL_SIGIL": 23
+          }
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "PERL_COMMENT": 4
+          }
+        }
+      },
+      {
+        "id": 47466729,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 3,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": true,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "JAVA_ANNOTATION": 3
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 47749733,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 19,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": true,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "JAVA_ANNOTATION": 19
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 48004520,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 3,
+        "literal_hash_occurrences": 7,
+        "current_detector": {
+          "mention": true,
+          "hashtag": true
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "BOT_COMMAND_ARGUMENT": 1,
+            "PYTHON_DECORATOR": 2
+          }
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "BOT_COMMAND_LABEL": 7
+          }
+        }
+      },
+      {
+        "id": 48576493,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 2,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_LANGUAGE_TOKEN": 2
+          }
+        }
+      },
+      {
+        "id": 48590069,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 3,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": true,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "SQL_PARAMETER": 3
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 49030302,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 1,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "COLUMN_NAME_SYMBOL": 1
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 49497046,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 2,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "CPP_DIRECTIVE": 2
+          }
+        }
+      },
+      {
+        "id": 50932079,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "JQUERY_SELECTOR": 1
+          }
+        }
+      },
+      {
+        "id": 51243657,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "HEX_COLOR": 1
+          }
+        }
+      },
+      {
+        "id": 51452702,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 2,
+        "current_detector": {
+          "mention": false,
+          "hashtag": true
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "JQUERY_SELECTOR": 2
+          }
+        }
+      },
+      {
+        "id": 51476963,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_LANGUAGE_TOKEN": 1
+          }
+        }
+      },
+      {
+        "id": 51845854,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 5,
+        "current_detector": {
+          "mention": false,
+          "hashtag": true
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "PYTHON_COMMENT": 5
+          }
+        }
+      },
+      {
+        "id": 51858101,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 4,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": true,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "JAVA_ANNOTATION": 4
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 51914592,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_LANGUAGE_TOKEN": 1
+          }
+        }
+      },
+      {
+        "id": 52101902,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "PYTHON_COMMENT": 1
+          }
+        }
+      },
+      {
+        "id": 52543084,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "CPP_DIRECTIVE": 1
+          }
+        }
+      },
+      {
+        "id": 52557565,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_LANGUAGE_TOKEN": 1
+          }
+        }
+      },
+      {
+        "id": 52900046,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 3,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "CPP_DIRECTIVE": 3
+          }
+        }
+      },
+      {
+        "id": 53868985,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 4,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": true,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "EMAIL_PATTERN_OR_ADDRESS": 4
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 53909514,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 2,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": true,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "SQL_VARIABLE": 2
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 54725826,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_LANGUAGE_TOKEN": 1
+          }
+        }
+      },
+      {
+        "id": 55009887,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 3,
+        "current_detector": {
+          "mention": false,
+          "hashtag": true
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "CSS_DOM_ID_SELECTOR": 3
+          }
+        }
+      },
+      {
+        "id": 55891135,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "HEX_COLOR": 1
+          }
+        }
+      },
+      {
+        "id": 56126442,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 1,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": true,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "JAVA_ANNOTATION": 1
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 56334263,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": true
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "JQUERY_SELECTOR": 1
+          }
+        }
+      },
+      {
+        "id": 56603169,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 12,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "R_OUTPUT_OR_MARKDOWN_HEADING": 12
+          }
+        }
+      },
+      {
+        "id": 56783231,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "CPP_DIRECTIVE": 1
+          }
+        }
+      },
+      {
+        "id": 57078329,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_LANGUAGE_TOKEN": 1
+          }
+        }
+      },
+      {
+        "id": 57688276,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 4,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": true,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "JAVA_ANNOTATION": 4
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 58328543,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 1,
+        "literal_hash_occurrences": 3,
+        "current_detector": {
+          "mention": false,
+          "hashtag": true
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "LARAVEL_ROUTE_ACTION": 1
+          }
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "JQUERY_SELECTOR": 3
+          }
+        }
+      },
+      {
+        "id": 58534671,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "C_SHARP_LANGUAGE_TOKEN": 1
+          }
+        }
+      },
+      {
+        "id": 59559083,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 1,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "CPP_DIRECTIVE": 1
+          }
+        }
+      },
+      {
+        "id": 59623878,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 1,
+        "literal_hash_occurrences": 0,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "negative",
+          "reason_code_counts": {
+            "EMAIL_ADDRESS": 1
+          }
+        },
+        "hashtag": {
+          "status": "absent",
+          "reason_code_counts": {}
+        }
+      },
+      {
+        "id": 59711298,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 4,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "CPP_DIRECTIVE": 4
+          }
+        }
+      },
+      {
+        "id": 59841779,
+        "stratum": "LQ_EDIT",
+        "literal_at_occurrences": 0,
+        "literal_hash_occurrences": 5,
+        "current_detector": {
+          "mention": false,
+          "hashtag": false
+        },
+        "mention": {
+          "status": "absent",
+          "reason_code_counts": {}
+        },
+        "hashtag": {
+          "status": "negative",
+          "reason_code_counts": {
+            "HEX_COLOR": 3,
+            "HTML_ANCHOR_FRAGMENT": 2
+          }
+        }
+      }
+    ]
+  }
+}
