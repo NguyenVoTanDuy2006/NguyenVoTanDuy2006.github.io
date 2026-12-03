@@ -193,7 +193,7 @@ Lưu ý: Nếu sử dụng notebook có output đã được lưu để giảm c
 - [x] Cấu hình GitHub Secrets nếu cần.
 - [x] Kiểm tra tên secrets được sử dụng trong workflow.
 - [x] Không hard-code credentials trong workflow.
-- [ ] Không hiển thị credentials trong log.
+- [x] Không hiển thị credentials trong log.
 - [x] Không lưu credentials trong artifact.
 - [x] Kiểm tra việc tải dữ liệu và tài nguyên bên ngoài.
 - [x] Đảm bảo các tài nguyên cần thiết có thể truy cập được.
@@ -203,9 +203,9 @@ Lưu ý: Nếu sử dụng notebook có output đã được lưu để giảm c
 - [x] Kích hoạt workflow từ phiên bản phát hành.
 - [x] Kiểm tra GitHub Actions run.
 - [x] Xác nhận workflow sử dụng đúng commit.
-- [ ] Kiểm tra log cài đặt môi trường.
+- [x] Kiểm tra log cài đặt môi trường.
 - [x] Kiểm tra log tải dữ liệu và tài nguyên nếu có.
-- [ ] Kiểm tra log build Jupyter Book.
+- [x] Kiểm tra log build Jupyter Book.
 - [x] Kiểm tra các lỗi runtime nếu workflow thực thi notebook.
 - [x] Kiểm tra các lỗi liên kết và cấu hình.
 - [x] Kiểm tra các cảnh báo có ảnh hưởng đến sản phẩm.
