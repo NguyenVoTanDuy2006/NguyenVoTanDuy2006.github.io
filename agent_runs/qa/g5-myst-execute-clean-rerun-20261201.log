@@ -1,0 +1,19 @@
+building myst-cli session with API URL: https://api.mystmd.org
+(node:200404) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+🌎 Building Jupyter Book (via myst) site
+Building the base site.
+To set a baseurl (e.g. GitHub pages) use "BASE_URL" environment variable.
+💿 Executing notebook (book/time_series/temporal.ipynb) [no execution cache found]
+🚀 Starting new Jupyter server
+💿 Executing notebook (book/text/text_preprocessing.ipynb) [no execution cache found]
+🪄  Linked 5 DOIs from doi.org in 122 ms for book/report.md
+📖 Built book/report.md in 625 ms.
+📖 Built book/index.md in 744 ms.
+🪐 Jupyter server started
+   http://localhost:35723/?token=[REDACTED]
+Starting WebSocket: ws://localhost:35723/api/kernels/dc85ba02-7f19-4f02-ae63-30f45718b5d9
+Starting WebSocket: ws://localhost:35723/api/kernels/4f840196-6b76-485a-8e3b-d2530756ab33
+📖 Built book/time_series/temporal.ipynb in 30 s.
+
+CANCELLED_BY_USER: Full clean Jupyter Book build was stopped during Text execution to defer rendering; this log is incomplete and is not G5 evidence.

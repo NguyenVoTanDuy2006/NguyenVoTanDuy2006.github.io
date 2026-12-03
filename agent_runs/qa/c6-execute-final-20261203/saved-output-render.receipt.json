@@ -1,0 +1,6 @@
+{
+  "command": "uv run --locked jupyter book build --html --strict",
+  "exit_code": 0,
+  "session": 20804,
+  "mode": "render-only after persisting authorized execution outputs"
+}

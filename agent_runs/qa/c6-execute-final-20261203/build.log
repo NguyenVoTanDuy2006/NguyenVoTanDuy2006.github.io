@@ -1,0 +1,56 @@
+building myst-cli session with API URL: https://api.mystmd.org
+(node:594060) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Deleting all the following paths:
+
+  - _build/cache
+  - _build/execute
+  - _build/html
+  - _build/site
+  - _build/templates
+
+🗑  Deleting: _build/cache
+🗑  Deleting: _build/execute
+🗑  Deleting: _build/html
+🗑  Deleting: _build/site
+🗑  Deleting: _build/templates
+building myst-cli session with API URL: https://api.mystmd.org
+(node:594144) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+🌎 Building Jupyter Book (via myst) site
+🔍 Querying template metadata from https://api.mystmd.org/templates/site/myst/book-theme
+🐕 Fetching template from https://github.com/myst-templates/book-theme/archive/refs/heads/main.zip
+⏳ Waiting for response from https://github.com/myst-templates/book-theme/archive/refs/heads/main.zip
+💾 Saved template to path _build/templates/site/myst/book-theme
+⚠️  myst.yml 'options.21' extra key ignored: multiple (at _build/templates/site/myst/book-theme/template.yml#template)
+Building the base site.
+To set a baseurl (e.g. GitHub pages) use "BASE_URL" environment variable.
+💿 Executing notebook (book/text/text_preprocessing.ipynb) [no execution cache found]
+🚀 Starting new Jupyter server
+📖 Built book/index.md in 207 ms.
+💿 Executing notebook (book/time_series/temporal.ipynb) [no execution cache found]
+🪐 Jupyter server started
+   http://localhost:35125/?token=[REDACTED]
+Starting WebSocket: ws://localhost:35125/api/kernels/09e47a2f-ef5a-4209-b0be-f971dc02a342
+Starting WebSocket: ws://localhost:35125/api/kernels/53009eda-5e7b-40fe-9c86-e525e1fc47f2
+⏳ Waiting to resolve up to 10 DOIs from doi.org...
+⏳ Waiting for response from https://doi.org/10.1080/01621459.1979.10482531
+⏳ Waiting for response from https://doi.org/10.1016/0304-4076(92)90104-Y
+⏳ Waiting for response from https://doi.org/10.1093/biomet/75.2.335
+⏳ Waiting for response from https://doi.org/10.1016/0304-4076(92)90104-Y
+⏳ Waiting for response from https://doi.org/10.1080/01621459.1979.10482531
+⏳ Waiting for response from https://doi.org/10.1093/biomet/75.2.335
+🪄  Linked 7 DOIs from doi.org in 14 s for book/report.md
+📖 Built book/report.md in 15 s.
+📖 Built book/time_series/temporal.ipynb in 34 s.
+📖 Built book/text/text_preprocessing.ipynb in 15 min.
+📚 Built 4 pages for project in 15 min.
+
+🔌 Content server started on port 3100!  🥳 🎉
+
+
+	👉  http://localhost:3100  👈
+
+
+(node:602418) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+

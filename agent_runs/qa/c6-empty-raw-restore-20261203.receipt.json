@@ -1,0 +1,33 @@
+{
+  "command": "uv run --locked python scripts/restore_data.py --part all --data-root /tmp/individualproject-c6-raw-20261203",
+  "exit_code": 0,
+  "session_id": 49728,
+  "destination_was_new": true,
+  "files": [
+    {
+      "file": "stack_overflow_60k/train.csv",
+      "sha256": "0a9cd30676d7fb4f8bbe6178b3a0bd5008a94498857ad15f981fff60c5fb9a34",
+      "matches_current": true
+    },
+    {
+      "file": "stack_overflow_60k/valid.csv",
+      "sha256": "c4c8e4b83eb4ed778c768173739792560a73136a78d7d18267f5393a221e3745",
+      "matches_current": true
+    },
+    {
+      "file": "ukraine_war/russia_losses_equipment.csv",
+      "sha256": "fdef321678dc5240c077a7547d1d71467cdf142dda617df7eb5ea4ce70ce263c",
+      "matches_current": true
+    },
+    {
+      "file": "ukraine_war/russia_losses_equipment_correction.csv",
+      "sha256": "9c97a5e7c5b638cddcf272cf2d573ff3573dc9643b0da9f97e4c46d2e2fb9368",
+      "matches_current": true
+    },
+    {
+      "file": "ukraine_war/russia_losses_personnel.csv",
+      "sha256": "a49a5b54807a6521511bba4c48b907a9e1c0fa6ca40ad8587e6ec8ec8a4c37ec",
+      "matches_current": true
+    }
+  ]
+}

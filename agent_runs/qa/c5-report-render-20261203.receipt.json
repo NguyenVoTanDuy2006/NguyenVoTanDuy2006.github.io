@@ -1,0 +1,10 @@
+{
+  "command": "uv run --locked --only-group book jupyter book build --html --strict",
+  "exit_code": 0,
+  "observed_session_id": 25609,
+  "mode": "render-only",
+  "log": "agent_runs/qa/c5-report-render-20261203.log",
+  "log_sha256": "51655e9b09ea0b863dfefee6d855f8444ec2e723b74b221490767699eaaf2008",
+  "report_sha256": "4315ec3ec82b7bce697930fcf1a058d4941a8a92c6d245fd67c4dd9f2503962e",
+  "evidence_note": "Exit status observed from exec session completion; no notebook execution. Latest rebuild after report diagram directions changed. Clean all-output build was earlier during C4; this final report rebuild was incremental."
+}

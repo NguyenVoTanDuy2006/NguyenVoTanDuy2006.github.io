@@ -1,0 +1,50 @@
+building myst-cli session with API URL: https://api.mystmd.org
+(node:70374) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+🌎 Building Jupyter Book (via myst) site
+Building the base site.
+To set a baseurl (e.g. GitHub pages) use "BASE_URL" environment variable.
+💿 Executing notebook (book/text/text_preprocessing.ipynb) [no execution cache found]
+🚀 Starting new Jupyter server
+💿 Executing notebook (book/time_series/temporal.ipynb) [no execution cache found]
+📖 Built book/index.md in 72 ms.
+🪐 Jupyter server started
+   http://localhost:35053/?token=REDACTED
+Starting WebSocket: ws://localhost:35053/api/kernels/4988fc6b-385d-45b7-8d39-9f3b44a2cfd9
+Starting WebSocket: ws://localhost:35053/api/kernels/d55f1275-bf16-4ce2-ba77-001794f93d2f
+🪄  Linked 5 DOIs from doi.org in 2.63 s for book/report.md
+📖 Built book/report.md in 2.89 s.
+📖 Built book/time_series/temporal.ipynb in 36 s.
+📖 Built book/text/text_preprocessing.ipynb in 12 min.
+📚 Built 4 pages for project in 12 min.
+
+
+	✨✨✨  Starting Book Theme  ✨✨✨
+
+
+npm notice run @myst-theme/book@1.4.1 start
+
+npm notice run node ./server.js
+
+
+🔌 Server started on port 3000!  🥳 🎉
+
+
+	👉  http://localhost:3000  👈
+
+
+(node:72037) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+
+💌 GET  / 200 - - 75.151 ms
+💌 GET  /index.json 200 - - 61.079 ms
+💌 GET  /temporal 200 - - 136.572 ms
+GET /report 200 - - 141.146 ms
+💌 GET  /text-preprocessing 200 - - 180.127 ms
+💌 GET  /robots.txt 200 - - 1.933 ms
+💌 GET  /myst-theme.css 200 - - 14.889 ms
+GET /report.json 200 - - 24.289 ms
+💌 GET  /sitemap.xml 200 - - 4.676 ms
+GET /temporal.json 200 - - 25.803 ms
+GET /text-preprocessing.json 200 - - 33.055 ms
+💌 GET  /sitemap_style.xsl 200 - - 1.464 ms
+💌 GET  /favicon.ico 200 - - 809.517 ms
