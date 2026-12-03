@@ -233,5 +233,25 @@
       "personal_absolute_path_patterns_absent": true
     },
     "review_scope": "Desktop; mobile remains excluded by user instruction."
+  },
+  "release_record": {
+    "repository_url": "https://github.com/NguyenVoTanDuy2006/NguyenVoTanDuy2006.github.io",
+    "release_branch": "main",
+    "release_commit": "684380caca0dea63065dd55d581ff58bfdc5c3d5",
+    "notebook_output_commit": "7708a5b169767bd99787569dd2baa1cb6cdf1090",
+    "release_tag": null,
+    "pages_url": "https://nguyenvotanduy2006.github.io/",
+    "verified_by_run_id": 47129422564,
+    "verified_by_run_url": "https://github.com/NguyenVoTanDuy2006/NguyenVoTanDuy2006.github.io/actions/runs/47129422564",
+    "build_mode": "render-only; notebook execution is recorded separately",
+    "workflow_conclusion": "success",
+    "routes_http_200": [
+      "/",
+      "/temporal/",
+      "/text-preprocessing/",
+      "/report/"
+    ],
+    "recorded_at_utc": "2026-12-03T14:47:49+00:00",
+    "scope_note": "This receipt records release evidence separately; the finalization checklist wording and release-record table were left unchanged."
   }
 }
