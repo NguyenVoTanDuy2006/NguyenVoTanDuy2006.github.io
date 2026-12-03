@@ -2,7 +2,7 @@
 $ uv sync --locked --only-group book
 exit_code=0
 Using CPython 3.12.14
-Creating virtual environment at: /run/media/fernir/Data/.codex-tmp/individualproject-clean-book-env
+Creating virtual environment at: [QA workspace]/individualproject-clean-book-env
 Resolved 152 packages in 2ms
 Downloading debugpy (3.8MiB)
 Downloading pygments (1.2MiB)

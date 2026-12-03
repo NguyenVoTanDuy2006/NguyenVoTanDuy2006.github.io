@@ -1,6 +1,7 @@
 import datetime,hashlib,json,os,subprocess,time,re
 from pathlib import Path
-root=Path('/run/media/fernir/Data/Documents/HCMUS/SEMESTER7/DataMining/IndividualProject');os.chdir(root)
+root = Path(__file__).resolve().parents[3]
+os.chdir(root)
 out=root/'agent_runs/qa/c6-execute-final-20261203';out.mkdir(exist_ok=True)
 env=os.environ.copy();env.update(PYTHONHASHSEED='42',TEXT_THREADS='2',NLTK_DATA=str(root/'data/interim/nltk_data'),HF_HOME=str(root/'data/interim/huggingface-cold-c2'))
 cmd=['uv','run','--locked','jupyter','book','build','--html','--execute','--execute-parallel','1','--strict']

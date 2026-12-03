@@ -13,7 +13,7 @@ Ngày 02/12/2026 theo giờ Việt Nam. Lượt chạy tạm dừng sau khi ô �
 
 - Notebook trên đĩa SHA-256 `0665e87699ce06a9e1f44b48eab33bba3fe3e5c7627ec843d03931892b5ca9fb`.
 - Mã nguồn các ô theo thứ tự SHA-256 `6cef4360d80af14492e7e118844d4ffe11dba832d35599e6f5660394a37aae8a`.
-- Bản chụp MCP 17 ô được giữ ở `/run/user/1000/text-final-sequential-20261202/captured-paused-17.json`, SHA-256 `ec28326f4a3ba517161d4e9fc54c0c12bd4776e1f668516445c3622d4b14d4b2`. Dữ liệu này nằm trong thư mục runtime và có thể mất khi đăng xuất.
+- Bản chụp MCP 17 ô được giữ ở `[user runtime]/text-final-sequential-20261202/captured-paused-17.json`, SHA-256 `ec28326f4a3ba517161d4e9fc54c0c12bd4776e1f668516445c3622d4b14d4b2`. Dữ liệu này nằm trong thư mục runtime và có thể mất khi đăng xuất.
 - Nhật ký `progress.log`, `frontend-stderr.log` và `pause-status.jsonl` cùng thư mục runtime. Frontend chạy với `TMPDIR` trỏ vào thư mục runtime vì `/tmp` đầy.
 
 Khi goal được người dùng tiếp tục, xác nhận lại kernel sống, idle, cùng generation và kết quả đã lưu từ 1–17 trước khi nối với ô 18. Đây là checkpoint dở dang và chưa phải bằng chứng G4 cho ứng viên mới.

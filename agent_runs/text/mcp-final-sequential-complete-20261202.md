@@ -26,7 +26,7 @@ Cell `text-silhouette-per-label`, execution count 21, tính trên đúng mẫu k
 
 ## Lệnh và nhật ký
 
-Các đường dẫn sau nằm trong thư mục runtime `/run/user/1000/text-final-sequential-20261202` và có thể mất khi đăng xuất. Đã gọi MCP `restart_kernel` một lần trước khi dùng `run_mcp.py` gửi từng ô qua `execute_cells_async`. Sau [checkpoint lượt chạy 17/25](mcp-final-sequential-pause-20261202.md), `resume_mcp.py` nối tiếp cùng kernel đến ô 22. Các script `resume_mcp_23.py`, `resume_mcp_24.py` và `resume_mcp_25.py` chỉ gửi từng ô tương ứng sau khi xác nhận trạng thái thực thi các ô trước và kiểm tra bộ nhớ.
+Các đường dẫn sau nằm trong thư mục runtime `[user runtime]/text-final-sequential-20261202` và có thể mất khi đăng xuất. Đã gọi MCP `restart_kernel` một lần trước khi dùng `run_mcp.py` gửi từng ô qua `execute_cells_async`. Sau [checkpoint lượt chạy 17/25](mcp-final-sequential-pause-20261202.md), `resume_mcp.py` nối tiếp cùng kernel đến ô 22. Các script `resume_mcp_23.py`, `resume_mcp_24.py` và `resume_mcp_25.py` chỉ gửi từng ô tương ứng sau khi xác nhận trạng thái thực thi các ô trước và kiểm tra bộ nhớ.
 
 ```bash
 run_dir="/run/user/$(id -u)/text-final-sequential-20261202"

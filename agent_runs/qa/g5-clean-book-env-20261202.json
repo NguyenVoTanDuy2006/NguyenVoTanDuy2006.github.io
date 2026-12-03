@@ -1,5 +1,5 @@
 {
-  "environment": "/run/media/fernir/Data/.codex-tmp/individualproject-clean-book-env",
+  "environment": "[QA workspace]/individualproject-clean-book-env",
   "isolated": true,
   "executed_notebooks": false,
   "steps": [

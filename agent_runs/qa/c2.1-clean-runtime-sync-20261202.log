@@ -1,5 +1,5 @@
 Using CPython 3.12.14
-Creating virtual environment at: /run/media/fernir/Data/.codex-tmp/individualproject-clean-runtime-env
+Creating virtual environment at: [QA workspace]/individualproject-clean-runtime-env
 Resolved 152 packages in 0.58ms
 warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
          If the cache and target directories are on different filesystems, hardlinking may not be supported.
@@ -35,7 +35,7 @@ Installed 114 packages in 3.86s
  + httpx2==2.17.0
  + huggingface-hub==2.5.0
  + idna==3.20
- + individualproject==0.1.0 (from file:///run/media/fernir/Data/Documents/HCMUS/SEMESTER7/DataMining/IndividualProject)
+ + individualproject==0.1.0 (from file://[project root])
  + interface-meta==2.0.1
  + ipykernel==7.4.0
  + ipython==9.17.1

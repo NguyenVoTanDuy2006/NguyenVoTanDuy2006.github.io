@@ -1,8 +1,8 @@
 Using CPython 3.12.14
 Creating virtual environment at: .venv
 Resolved 152 packages in 3ms
-   Building individualproject @ file:///run/media/fernir/Data/.codex-tmp/preview-verify-20261203
-      Built individualproject @ file:///run/media/fernir/Data/.codex-tmp/preview-verify-20261203
+   Building individualproject @ file://[QA workspace]/preview-verify-20261203
+      Built individualproject @ file://[QA workspace]/preview-verify-20261203
 Prepared 1 package in 3ms
 warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
          If the cache and target directories are on different filesystems, hardlinking may not be supported.
@@ -44,7 +44,7 @@ Installed 147 packages in 4.64s
  + httpx2==2.17.0
  + huggingface-hub==2.5.0
  + idna==3.20
- + individualproject==0.1.0 (from file:///run/media/fernir/Data/.codex-tmp/preview-verify-20261203)
+ + individualproject==0.1.0 (from file://[QA workspace]/preview-verify-20261203)
  + interface-meta==2.0.1
  + ipykernel==7.4.0
  + ipython==9.17.1

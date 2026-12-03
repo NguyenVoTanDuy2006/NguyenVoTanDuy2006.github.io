@@ -4,7 +4,7 @@
 
 ## Evidence verified
 
-The recorded fresh environment is `/run/media/fernir/Data/.codex-tmp/individualproject-clean-book-env`. Its metadata records `uv sync --locked --only-group book` exit 0 and `uv run --locked --only-group book jupyter book build --html --strict` exit 0, with `executed_notebooks: false`. The log shows CPython 3.12.14, a successful 77-package book dependency install, four pages built, and HTTP 200 responses for `/`, `/report`, `/temporal`, and `/text-preprocessing`. The only displayed warning is Node's non-blocking `url.parse()` deprecation warning.
+The recorded fresh environment is `[QA workspace]/individualproject-clean-book-env`. Its metadata records `uv sync --locked --only-group book` exit 0 and `uv run --locked --only-group book jupyter book build --html --strict` exit 0, with `executed_notebooks: false`. The log shows CPython 3.12.14, a successful 77-package book dependency install, four pages built, and HTTP 200 responses for `/`, `/report`, `/temporal`, and `/text-preprocessing`. The only displayed warning is Node's non-blocking `url.parse()` deprecation warning.
 
 The root and `docs/agent_runs/qa/` copies of the log are byte-identical (SHA-256 `b6bebb1413b21c80f5cf0a2b69933c7a00019af6c871d022da2f9c36ab8a96f1`); the JSON copies are byte-identical (SHA-256 `2a1c2bb1114572614c43c1bfd6d4fef73a9b93d1de4c818a07e6d43e0cc77bc0`). Current `_build/html/{temporal,text-preprocessing,report}.json` metadata SHA values match their source files: Temporal `cc618cbe97a7dd6601dc5b983c2ab0730a93f986201cbaa1349de9a5bcb7480e`, Text `7381fbd1f0c10e24dad0a2f8e8d918e5798b54ce1aa2d10e07f3f3b42724fd15`, and report `ffc155da9bd064e2ae34c25d663d5c1fa3e1bd5ca71151c1d1908b7804bf388b`.
 

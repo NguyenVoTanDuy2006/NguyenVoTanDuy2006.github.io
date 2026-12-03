@@ -1,6 +1,6 @@
 {
   "source_commit": "74041adf718dee18bb4cfca67514437363178f8f",
-  "worktree": "/run/media/fernir/Data/.codex-tmp/preview-verify-20261203",
+  "worktree": "[QA workspace]/preview-verify-20261203",
   "command": "./scripts/preview.sh",
   "environment_override": {
     "PORT": "3911"
@@ -14,5 +14,6 @@
   },
   "cleanup": "Preview process stopped after HTTP 200; temporary worktree removed",
   "log": "preview.log",
-  "log_sha256": "b0754ffe0e873252bcb4845afec38a15388f8392e9950d726f030c546d4e5299"
+  "log_sha256": "a44e7145d8948d50174220f2e23eb1c3f9b56b4acb01c8c1373f5dc5eebc536c",
+  "original_log_sha256": "b0754ffe0e873252bcb4845afec38a15388f8392e9950d726f030c546d4e5299"
 }
