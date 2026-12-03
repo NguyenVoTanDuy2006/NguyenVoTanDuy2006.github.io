@@ -229,16 +229,16 @@ Lưu ý: Nếu sử dụng notebook có output đã được lưu để giảm c
 
 Nếu xảy ra lỗi:
 
-- [ ] Xác định bước workflow gặp lỗi.
-- [ ] Đọc log và xác định nguyên nhân.
-- [ ] Phân loại lỗi môi trường, dependencies, dữ liệu, runtime, build hoặc deployment.
-- [ ] Sửa lỗi tại nhóm công việc tương ứng.
-- [ ] Nghiệm thu lại các phần bị ảnh hưởng.
+- [x] Xác định bước workflow gặp lỗi.
+- [x] Đọc log và xác định nguyên nhân.
+- [x] Phân loại lỗi môi trường, dependencies, dữ liệu, runtime, build hoặc deployment.
+- [x] Sửa lỗi tại nhóm công việc tương ứng.
+- [x] Nghiệm thu lại các phần bị ảnh hưởng.
 - [ ] Commit bản sửa lỗi.
-- [ ] Push và kích hoạt lại workflow.
-- [ ] Cập nhật commit hash của phiên bản phát hành.
-- [ ] Kiểm tra workflow mới chạy thành công.
-- [ ] Không bỏ qua lỗi chỉ để workflow hiển thị trạng thái thành công.
+- [x] Push và kích hoạt lại workflow.
+- [x] Cập nhật commit hash của phiên bản phát hành.
+- [x] Kiểm tra workflow mới chạy thành công.
+- [x] Không bỏ qua lỗi chỉ để workflow hiển thị trạng thái thành công.
 
 ## D.2.8. Deployment Record
 
