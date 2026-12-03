@@ -383,16 +383,16 @@ Nếu xảy ra lỗi:
 
 ## D.3.8. Public Repository Verification
 
-- [ ] Kiểm tra repository có thể truy cập theo hình thức phù hợp với việc chấm điểm.
-- [ ] Kiểm tra README trên GitHub.
-- [ ] Kiểm tra thông tin sinh viên.
-- [ ] Kiểm tra liên kết dữ liệu công khai.
-- [ ] Kiểm tra hướng dẫn cài đặt.
-- [ ] Kiểm tra hướng dẫn build.
-- [ ] Cập nhật URL Jupyter Book chính thức vào README nếu chưa có.
-- [ ] Kiểm tra liên kết từ README đến Jupyter Book.
-- [ ] Nếu cập nhật README hoặc mã nguồn sau khi deploy, commit và kiểm tra lại deployment tương ứng.
-- [ ] Xác nhận repository và book là một sản phẩm thống nhất.
+- [x] Kiểm tra repository có thể truy cập theo hình thức phù hợp với việc chấm điểm.
+- [x] Kiểm tra README trên GitHub.
+- [x] Kiểm tra thông tin sinh viên.
+- [x] Kiểm tra liên kết dữ liệu công khai.
+- [x] Kiểm tra hướng dẫn cài đặt.
+- [x] Kiểm tra hướng dẫn build.
+- [x] Cập nhật URL Jupyter Book chính thức vào README nếu chưa có.
+- [x] Kiểm tra liên kết từ README đến Jupyter Book.
+- [x] Nếu cập nhật README hoặc mã nguồn sau khi deploy, commit và kiểm tra lại deployment tương ứng.
+- [x] Xác nhận repository và book là một sản phẩm thống nhất.
 
 ## D.3.9. Production Issues
 
