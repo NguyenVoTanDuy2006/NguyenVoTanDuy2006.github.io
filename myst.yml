@@ -8,7 +8,7 @@ project:
   toc:
     - file: book/index.md
     - file: book/time_series/temporal.ipynb
-    - file: book/06_text_preprocessing.ipynb
+    - file: book/text/text_preprocessing.ipynb
     - file: book/report.md
 site:
   template: book-theme
