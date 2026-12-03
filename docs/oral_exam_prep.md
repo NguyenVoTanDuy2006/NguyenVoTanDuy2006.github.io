@@ -142,6 +142,38 @@ Các câu trả lời dưới đây bám theo flow của đồ án. Khi luyện 
 
 **Mở:** [Báo cáo, bảng kết quả pipeline](../book/report.md).
 
+## Các câu hỏi thầy đã nêu
+
+### Sentence Transformer
+
+**Hỏi:** Sentence Transformer biến câu thành vector thế nào? Đồ án có tự huấn luyện mô hình này không?
+
+**Đáp:** Luồng xử lý là văn bản → tokenizer tạo token ID và attention mask → encoder Transformer tạo vector theo token → mean pooling gộp thành vector câu 384 chiều → chuẩn hóa L2 → Linear SVM phân loại. Đồ án tải checkpoint pretrained `all-MiniLM-L6-v2` ở revision đã khóa để tạo embedding; không huấn luyện lại hoặc fine-tune encoder. Sentence Transformer dùng cùng encoder để mã hóa các câu độc lập, nhờ vậy vector có thể so sánh bằng cosine. Trong đồ án, nó là nhánh đối chứng ngữ nghĩa. Nếu cần dùng kỹ thuật truyền thống đã học trong môn, TF-IDF là phương án thay thế; E1 TF-IDF đạt Macro F1 0,7606, còn E2 MiniLM đạt 0,6819 trên `valid.csv`. Kết quả này không cho thấy embedding pretrained cải thiện phân loại trong giao thức đã thử.
+
+**Gợi sâu:** 384 chiều là số đặc trưng của mỗi câu. Việc cắt ở 256 word piece làm mất trung bình 115,15 token ở văn bản train; vì vậy embedding có thể bỏ qua nội dung nằm cuối câu hỏi. Tỷ lệ cắt ngắn là 29,34%, nên đây là giới hạn cần nêu khi diễn giải E2.
+
+**Mở:** [notebook Text, Sentence Transformer](https://nguyenvotanduy2006.github.io/text-preprocessing/), [báo cáo, so sánh embedding](../book/report.md).
+
+### Residual trong phân rã và kiểm định Ljung–Box
+
+**Hỏi:** Residual là giá trị thực hay sai số giữa giá trị thực và dự đoán? Residual của STL có giống residual của mô hình dự báo không?
+
+**Đáp:** Tên gọi phụ thuộc phép tính. Trong phân rã STL cộng, remainder là phần còn lại sau khi trừ trend và seasonality khỏi chuỗi quan sát: $R_t = y_t - T_t - S_t$. STL ở đây phân rã chuỗi, không dự đoán từng điểm. Trong thí nghiệm MCAR, sai số là giá trị nội suy trừ giá trị thật tại ngày bị che; Ljung–Box kiểm tra tự tương quan của dãy sai số này. Các p-value đều trên 0,05, nên phép thử không bác bỏ giả thuyết không có tự tương quan ở 10 độ trễ đã xét. Tuy vậy, ngày bị che cách nhau không đều; khi nén chúng thành dãy, phép thử không xác nhận phụ thuộc theo độ trễ ngày lịch. Trong VAR, residual là phần mô hình chưa giải thích được; kiểm định whiteness cho $p=4,689 \times 10^{-15}$, cho thấy phần dư còn tự tương quan. Vì vậy Granger chỉ là kết quả danh nghĩa của đặc tả đã thử, chưa đủ bằng chứng cho kết luận dự báo xác nhận.
+
+**Gợi sâu:** Nếu phần dư VAR còn tự tương quan, điều gì cho thấy mô hình chưa mô tả hết cấu trúc chuỗi, và vì sao điều đó làm kiểm định Granger kém đáng tin hơn?
+
+**Mở:** [notebook Time Series, nội suy và Ljung–Box](https://nguyenvotanduy2006.github.io/temporal/), [báo cáo, Granger](../book/report.md).
+
+### Granger và kết quả Random Forest
+
+**Hỏi:** Granger có chứng minh biến này gây ra biến kia không? Có thể dùng Granger để kết luận Random Forest nên thêm đặc trưng nào không?
+
+**Đáp:** Không. Kiểm định Granger hỏi liệu các giá trị quá khứ của X có thêm thông tin dự báo Y khi đã xét quá khứ của Y trong VAR hay không. Đây là quan hệ dự báo tuyến tính có điều kiện, không chứng minh nguyên nhân vật lý. Nó cũng không phải phép chọn đặc trưng của Random Forest. Trong kết quả đồ án, VAR bậc 6 cho p-value hai chiều sau BH là 0,000878 và 0,000258, nhưng kiểm định phần dư trắng thất bại rất mạnh ($p=4,689 \times 10^{-15}$), nên kết luận chính thức vẫn là chưa đủ bằng chứng. Với dự báo, persistence có sai số thấp hơn cả RF lag-only và RF 38 đặc trưng trong 326 ngày test. Granger và Random Forest phục vụ hai mục tiêu phân tích riêng.
+
+**Gợi sâu:** Nếu rubric dành một tỷ trọng điểm riêng cho Granger, em nên trình bày đúng phương pháp và giới hạn của kết quả; tỷ trọng chấm điểm không làm thay đổi điều kiện thống kê để diễn giải.
+
+**Mở:** [notebook Time Series, VAR và Granger](https://nguyenvotanduy2006.github.io/temporal/), [báo cáo, Granger và dự báo](../book/report.md).
+
 ## Trình bày ngắn
 
 1. Mở bằng câu hỏi nghiên cứu, hai dạng dữ liệu và mục tiêu so sánh các quyết định tiền xử lý.
