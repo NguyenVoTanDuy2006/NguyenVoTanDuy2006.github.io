@@ -1,17 +1,19 @@
 # Execution Requests
 
-## Current result — authorized execute build completed
+## Current status — ER-C2-C6-01 complete
 
-The user authorized execute builds on 03/12/2026. Clean build with `--html --execute --execute-parallel 1 --strict` exited 0 in 1,001.06 seconds. Both notebooks ran in newly created kernels without MyST execution caches. Their generated outputs are now saved into the source notebooks, preserving source, IDs and Markdown. MyST code ordinals were converted from 0-based to conventional 1-based saved counts; protocol-only `transient` fields were removed for notebook schema compliance.
+The user authorized an execute build on 03/12/2026. The clean command `uv run --locked jupyter book build --html --execute --execute-parallel 1 --strict` exited 0 after 1,001.06 seconds. Both notebooks ran in new kernels without MyST execution caches; their outputs were saved while source, IDs and Markdown were preserved. QA checked execution counts, cell errors, output values, report consistency and the follow-up render-only build.
 
-Evidence: `agent_runs/qa/c6-execute-final-20261203/receipt.json`, `saved_outputs.json` and `build.log`. Temporal finished in approximately 34 seconds with an observed peak of 330 MiB; Text took approximately 15 minutes with an observed peak of 3,977 MiB. Measurements sample `/proc` every two seconds and may miss peaks after the last sample. The receipt preserves individual process observations.
+Evidence: [execute receipt](../../../agent_runs/qa/c6-execute-final-20261203/receipt.json), [saved outputs](../../../agent_runs/qa/c6-execute-final-20261203/saved_outputs.json) and [build log](../../../agent_runs/qa/c6-execute-final-20261203/build.log). Temporal finished in approximately 34 seconds with an observed peak of 330 MiB; Text took about 15 minutes with an observed peak of 3,977 MiB. Process memory was sampled every two seconds, so the sampling may miss a later peak.
 
-No further notebook rerun is requested solely for the completed C.6 execution. Final QA, saved-output rendering and repository handoff are assessed separately. GitHub and Moodle remain deferred. Earlier requests below are retained as history.
+No notebook execution remains pending. GitHub publication is complete; Moodle submission remains deferred to Part D. The request history below is retained.
 
 ---
 
 
-## ER-C2-C6-01 — Final user-run notebooks and integrated Book
+## ER-C2-C6-01 — Original request history before authorization
+
+**Current status: COMPLETE.** The pending states below were written before the user authorized the execute build and have been superseded by the current status above and the [C.6 report](C6_integration_testing_report.md).
 
 ### Authorization update — execute build in progress
 

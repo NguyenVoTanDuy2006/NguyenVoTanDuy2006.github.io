@@ -478,8 +478,8 @@ Xem [checklist tổng thể của đồ án](master_checklist.md) để theo dõ
 - [x] Kiểm tra notebook có thể chuẩn bị dữ liệu từ nguồn tải công khai theo hướng dẫn.
 - [x] Build Jupyter Book ở chế độ execute.
 - [x] Kiểm tra nội dung chương chuỗi thời gian trong artifact local, gồm kết quả, bảng, hình và liên kết.
-- [ ] Commit và push các thay đổi cần nộp.
-- [ ] Kiểm tra bản Jupyter Book công khai trên GitHub Pages sau khi triển khai.
+- [x] Commit và push các thay đổi cần nộp.
+- [x] Kiểm tra bản Jupyter Book công khai trên GitHub Pages sau khi triển khai.
 - [ ] Nộp liên kết Jupyter Book công khai trên Moodle.
 
 **Đầu ra**
@@ -496,4 +496,4 @@ Xem [checklist tổng thể của đồ án](master_checklist.md) để theo dõ
 - [x] Hoàn thiện lý thuyết, công thức, code, kết quả và nhận xét cho từng kỹ thuật.
 - [x] Hoàn thiện báo cáo so sánh, thảo luận và hạn chế.
 - [x] Notebook chạy lại từ đầu và book build local có đủ kết quả.
-- [ ] Kiểm tra phiên bản công khai trên GitHub Pages sau khi được phép triển khai.
+- [x] Kiểm tra phiên bản công khai trên GitHub Pages sau khi được phép triển khai.

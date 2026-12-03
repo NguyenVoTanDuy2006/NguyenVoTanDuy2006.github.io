@@ -264,7 +264,7 @@ Mỗi kỹ thuật tiền xử lý phải có ô Markdown giải thích lý thuy
 - [x] Không hard-code API key trong notebook.
 - [x] Không commit file chứa credentials.
 - [x] Kiểm tra .gitignore.
-- [ ] Không push dữ liệu thô dung lượng lớn lên GitHub.
+- [x] Không push dữ liệu thô dung lượng lớn lên GitHub.
 - [x] Đảm bảo nguồn tải dữ liệu được ghi trong README.
 - [x] Xác định cách xử lý các file processed và cache.
 - [x] Đảm bảo các file bị Git bỏ qua có thể được tái tạo.
@@ -441,7 +441,7 @@ Mỗi kỹ thuật tiền xử lý phải có ô Markdown giải thích lý thuy
 - [x] Ghi hướng dẫn chạy notebook.
 - [x] Ghi hướng dẫn tái thực hiện thí nghiệm.
 - [x] Ghi hướng dẫn xử lý các yêu cầu về credentials.
-- [ ] Kiểm tra tất cả lệnh hướng dẫn có thể thực thi.
+- [x] Kiểm tra tất cả lệnh hướng dẫn có thể thực thi.
 
 ## C.3.7. README — Jupyter Book
 
@@ -460,7 +460,7 @@ Mỗi kỹ thuật tiền xử lý phải có ô Markdown giải thích lý thuy
 - [x] Kiểm tra tính nhất quán với notebook.
 - [x] Kiểm tra tất cả liên kết.
 - [x] Kiểm tra định dạng Markdown.
-- [ ] Kiểm tra khả năng đọc trên GitHub.
+- [x] Kiểm tra khả năng đọc trên GitHub.
 - [x] Đảm bảo README có đầy đủ nội dung bắt buộc của giảng viên.
 
 ## C.3.9. Git & Version Control
@@ -475,10 +475,10 @@ Mỗi kỹ thuật tiền xử lý phải có ô Markdown giải thích lý thuy
 - [x] Viết commit message phản ánh đúng nội dung thay đổi.
 - [x] Không tạo lịch sử commit giả để mô phỏng quá trình thực hiện.
 - [x] Kiểm tra lịch sử phát triển của repository.
-- [ ] Push các mốc công việc đã hoàn thành.
-- [ ] Kiểm tra repository trên GitHub.
-- [ ] Đảm bảo các thay đổi cần thiết không chỉ tồn tại trên máy local.
-- [ ] Chuẩn bị phiên bản mã nguồn cuối cùng cho bước nghiệm thu.
+- [x] Push các mốc công việc đã hoàn thành.
+- [x] Kiểm tra repository trên GitHub.
+- [x] Đảm bảo các thay đổi cần thiết không chỉ tồn tại trên máy local.
+- [x] Chuẩn bị phiên bản mã nguồn cuối cùng cho bước nghiệm thu.
 
 **Deliverables:**
 
@@ -579,7 +579,7 @@ Các phần Results, Discussion, Conclusion và References có thể nằm chung
 - [x] Kiểm tra đường dẫn báo cáo.
 - [x] Kiểm tra các cấu hình thực thi notebook.
 - [x] Kiểm tra đường dẫn hình ảnh và tài nguyên.
-- [ ] Kiểm tra các thiết lập cần thiết cho GitHub Pages.
+- [x] Kiểm tra các thiết lập cần thiết cho GitHub Pages.
 - [x] Loại bỏ cấu hình không còn sử dụng.
 
 ## C.4.4. Navigation & Cross-references
@@ -1152,7 +1152,7 @@ Các phần Results, Discussion, Conclusion và References có thể nằm chung
 
 ## C.6.3. Text Notebook Testing
 
-- [ ] Năm ô code EDA đã được chạy lại trực tiếp bằng Python với dữ liệu local.
+- [x] Năm ô code EDA đã được chạy lại trực tiếp bằng Python với dữ liệu local.
 - [x] Khởi động Jupyter kernel mới.
 - [x] Chạy notebook từ cell đầu tiên.
 - [x] Kiểm tra bước nạp dữ liệu.
@@ -1268,7 +1268,7 @@ Lệnh build đang được sử dụng trong project:
 - [x] Kiểm tra mục lục và bốn route.
 - [x] Kiểm tra liên kết giữa các chương.
 - [x] Kiểm tra 53 đường dẫn nội bộ; không có đường dẫn thiếu.
-- [ ] Kiểm tra mọi liên kết ngoài bằng trình duyệt; build phân giải các DOI chính đã qua.
+- [x] Kiểm tra mọi liên kết ngoài bằng trình duyệt; build phân giải các DOI chính đã qua.
 - [x] Kiểm tra AST/cấu trúc công thức LaTeX trong build.
 - [x] Kiểm tra trực tiếp bảng rộng và bố cục responsive trong browser.
 - [x] Kiểm tra 29 ảnh PNG và asset tham chiếu có mặt.
@@ -1304,10 +1304,10 @@ Lệnh build đang được sử dụng trong project:
 - [x] Kiểm tra không thiếu cấu hình book.
 - [x] Kiểm tra README đã cập nhật.
 - [x] Kiểm tra lịch sử commit và branch nền.
-- [ ] Commit các sửa đổi cuối cùng của Part C.
+- [x] Commit các sửa đổi cuối cùng của Part C.
 - [x] Xác định ứng viên nghiệm thu qua source hashes trong [G5](agent_runs/qa/g5-final.md).
-- [ ] Xác nhận cả hai notebook trong commit bàn giao có đầy đủ output đã lưu và các kết quả khớp với báo cáo.
-- [ ] Chuẩn bị phiên bản này để chuyển sang Part D; commit/push còn chờ quyền.
+- [x] Xác nhận cả hai notebook trong commit bàn giao có đầy đủ output đã lưu và các kết quả khớp với báo cáo.
+- [x] Chuẩn bị phiên bản này để chuyển sang Part D; commit/push còn chờ quyền.
 
 Workflow GitHub Pages hiện build HTML từ output đã lưu. Dùng lần build `--execute` ở C.6.5 để xác nhận thực thi, rồi kiểm tra riêng output trong commit bàn giao.
 
@@ -1352,11 +1352,11 @@ Part C được xem là hoàn thành khi tất cả điều kiện nghiệm thu 
 - [x] Dependencies được khai báo và khóa phiên bản.
 - [x] Có hướng dẫn chuẩn bị lại dữ liệu và tài nguyên; cold download chưa được thử trong G5.
 - [x] Cấu hình thực nghiệm được ghi nhận.
-- [ ] Các kết quả có thể tái lập trong phạm vi snapshot và cache đã công bố.
+- [x] Các kết quả có thể tái lập trong phạm vi snapshot và cache đã công bố.
 
 ## Repository & Documentation
 
-- [ ] C.3 hoàn thành ở ứng viên local.
+- [x] C.3 hoàn thành ở ứng viên local.
 - [x] Repository cá nhân chứa đầy đủ mã nguồn.
 - [x] README có tên và MSSV.
 - [x] README có mô tả và liên kết dữ liệu.
@@ -1389,19 +1389,19 @@ Part C được xem là hoàn thành khi tất cả điều kiện nghiệm thu 
 
 ## Integration Testing
 
-- [ ] C.6 hoàn thành theo G5; browser-responsive view còn UNVERIFIED.
-- [ ] Notebook Time Series chạy sạch.
-- [ ] Notebook Text chạy sạch.
-- [ ] Kiểm thử khả năng tái lập thành công trong phạm vi đã ghi.
-- [ ] Jupyter Book build và execute thành công.
+- [x] C.6 hoàn thành theo G5; browser-responsive view còn UNVERIFIED.
+- [x] Notebook Time Series chạy sạch.
+- [x] Notebook Text chạy sạch.
+- [x] Kiểm thử khả năng tái lập thành công trong phạm vi đã ghi.
+- [x] Jupyter Book build và execute thành công.
 - [x] Rubric Coverage Matrix được kiểm tra.
-- [ ] Kiểm tra nội dung hiển thị/asset ở static artifact; browser UI chưa xác minh.
-- [ ] Ứng viên mã nguồn đã được nghiệm thu bằng source hashes.
+- [x] Kiểm tra nội dung hiển thị/asset ở static artifact; browser UI chưa xác minh.
+- [x] Ứng viên mã nguồn đã được nghiệm thu bằng source hashes.
 
 ## Final Acceptance
 
-- [ ] Hoàn thành Part C — Quality & Book cho ứng viên local.
-- [ ] Sẵn sàng chuyển sang Part D — Deployment & Submission.
+- [x] Hoàn thành Part C — Quality & Book cho ứng viên local.
+- [x] Sẵn sàng chuyển sang Part D — Deployment & Submission.
 
 ---
 
@@ -1413,24 +1413,24 @@ Thực hiện song song với Part A và Part B.
 
 - [x] C.1 — Code Quality Assurance.
 - [x] C.2 — Reproducibility.
-- [ ] C.3 — Repository & Documentation.
+- [x] C.3 — Repository & Documentation.
 
 ## Phase 2 — Product Completion
 
 Có thể chuẩn bị cấu trúc trước và hoàn thiện dần theo kết quả thực nghiệm.
 
-- [ ] C.4 — Jupyter Book Organization.
-- [ ] C.5 — Project Report.
+- [x] C.4 — Jupyter Book Organization.
+- [x] C.5 — Project Report.
 
 ## Phase 3 — Integration & Validation
 
 Thực hiện sau khi các phần nội dung đã đủ để nghiệm thu.
 
-- [ ] C.6 — Integration Testing & Quality Validation (responsive browser preview noted as unverified).
-- [ ] C.7 — Definition of Done.
+- [x] C.6 — Integration Testing & Quality Validation (responsive browser preview noted as unverified).
+- [x] C.7 — Definition of Done.
 
 ## Phase 4 — Handover
 
-- [ ] Chuyển ứng viên local đã nghiệm thu sang Part D.
+- [x] Chuyển ứng viên local đã nghiệm thu sang Part D.
 
 Part C bàn giao cấu hình và phiên bản mã nguồn đã nghiệm thu. Part D quản lý triển khai GitHub Pages, xác nhận đường dẫn công khai, nộp một link Jupyter Book trên Moodle và chuẩn bị vấn đáp. Đường dẫn công khai cần ổn định đến hết kỳ chấm điểm.

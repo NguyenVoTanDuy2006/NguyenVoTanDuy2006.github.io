@@ -1,6 +1,6 @@
 # C.4 current-state reconciliation — 2026-12-03
 
-**Status: PREPARATORY / NOT ACCEPTED (updated after Iteration 42, 2026-12-03).** Quality & Book has 603/880 checked items; C.4 has 102/103. C.4.7, C.4.8 and C.4.9 passed desktop review. All eight wide tables scroll horizontally without expanding either page; all 29 figure images load, and KaTeX has no errors. The remaining C.4 item is the GitHub Pages configuration check. Temporal notebook SHA-256 is `b2871c79dce2bfe3a5983bfe5ce494a81a8a5ba545fefefeb5ca5d80f1f12762`; cell `cf1f4ad8` has saved output at execution count 63. Text is `d9d9d24170a709c248eececf5315d043b9389e3b9860ec1101f975ab525c719e`. Both notebooks still need final fresh-kernel runs and an integrated render for C.6.
+**Trạng thái cuối: PASS, 103/103 tiêu chí.** Các kiểm tra trình bày desktop vẫn đạt; QA đã xác nhận thêm cấu hình GitHub Pages bằng API và theo dõi lần deploy thành công. Những iteration bên dưới lưu lại trạng thái của các revision cũ.
 
 ## Candidate evidence at Iteration 38 (historical)
 
@@ -146,3 +146,9 @@ Kiểm tra toàn trang phát hiện các bảng rộng 1299 px và 843 px trong 
 QA đo tám bảng rộng ở hai route. Cả ba bảng Temporal và năm bảng Text có vùng `overflow-x` cuộn tới cuối; ảnh xác nhận các cột phải đọc được. Hai trang có body width bằng viewport desktop 1428 px. Tất cả 15 ảnh Temporal, 14 ảnh Text tải được; 76 và 39 công thức KaTeX không có lỗi. Người dùng xác nhận cuộn ngang là chấp nhận được. QA đóng hai marker C.4.7 và marker C.4.9 về độ đọc kết quả.
 
 Quality & Book hiện 603/880; C.4 là 102/103; C.4.7 và C.4.9 đều hoàn tất. Mobile được bỏ qua theo yêu cầu. Hai notebook vẫn cần lượt chạy sạch cuối và render tích hợp cho C.6.
+
+## Kiểm tra cấu hình Pages và artifact công khai — 03/12/2026
+
+GitHub API xác nhận Pages dùng GitHub Actions, nguồn là `main:/`, deployment đang ở trạng thái `built` và HTTPS được bật. Workflow run `47091931526` kết thúc `success` trên commit `74041adf718dee18bb4cfca67514437363178f8f`. QA mở trang chủ cùng ba route nghiên cứu trên browser ở desktop 1440 × 1100; tất cả tải đúng nội dung, trang không tràn ngang, và 29 ảnh trên hai notebook route đều tải đủ. Chi tiết route nằm trong [production audit](D3_public_routes_browser_audit_20261203.json).
+
+Tiêu chí dòng 582 về thiết lập Pages đã đạt. C.4 hiện **PASS, 103/103**. Các tiêu chí mobile tiếp tục được bỏ qua theo lựa chọn của người dùng.

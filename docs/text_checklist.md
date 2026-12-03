@@ -1209,7 +1209,7 @@ Phần Text Preprocessing được xem là hoàn thành khi đáp ứng các đi
 - [x] Notebook chạy sạch từ đầu đến cuối.
 - [x] Báo cáo tổng hợp hoàn chỉnh.
 - [x] Jupyter Book build thành công local.
-- [ ] Nội dung được xuất bản và kiểm tra trên GitHub Pages.
+- [x] Nội dung được xuất bản và kiểm tra trên GitHub Pages.
 
 ---
 

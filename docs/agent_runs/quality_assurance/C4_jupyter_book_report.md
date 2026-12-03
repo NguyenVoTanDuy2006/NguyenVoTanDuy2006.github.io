@@ -2,7 +2,7 @@
 
 **Kết quả Iteration 15 (03/12/2026): PREPARATORY / NOT ACCEPTED.** Khi kết thúc lượt đó, C.4 có 81/103 mục đã tick. Iteration 15 xác nhận tĩnh mục tránh code cell quá dài sau khi tách sáu cell theo các bước phân tích. Text có 43 ô mã, trong đó 28 chưa có output; Temporal có 31 ô mã, trong đó 13 chưa có output. C.4.2 vẫn PASS trên source.
 
-**Trạng thái hiện tại sau Iteration 42 (03/12/2026): PREPARATORY / NOT ACCEPTED.** C.4 có 102/103 mục đã tick; mục còn mở là kiểm tra cấu hình GitHub Pages. C.4.7, C.4.8 và C.4.9 đã qua kiểm tra desktop sau khi QA xác nhận bảng rộng cuộn được, hình tải đầy đủ và công thức không lỗi. Quality & Book có 603/880 mục đã tick. Cả hai notebook vẫn cần một lượt chạy sạch từ kernel mới và build tích hợp cuối theo ER-C2-C6-01. QA bỏ kiểm tra mobile theo yêu cầu người dùng.
+**Trạng thái cuối: PASS, 103/103 tiêu chí.** QA đã xác nhận Pages dùng GitHub Actions, nguồn `main:/`, trạng thái `built`, và lượt deploy thành công. Bốn route được kiểm tra trên browser ở desktop; mobile được bỏ qua theo yêu cầu. Xem [reconciliation hiện tại](C4_current_reconciliation_20261203.md). Các iteration phía dưới là lịch sử của những revision trước.
 
 ## Lượt rà soát ban đầu (lịch sử)
 

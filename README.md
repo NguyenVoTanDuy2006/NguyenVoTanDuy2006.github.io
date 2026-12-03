@@ -11,28 +11,23 @@ của chúng trên hai loại dữ liệu: **chuỗi thời gian** và **văn b�
 
 ## Trạng thái
 
-Cấu hình Text hiện được chọn trên split nội bộ của `train.csv`; OOV trên
-`valid.csv` được đo sau khi khóa cấu hình. Báo cáo giữ giới hạn của giao thức cũ
-đã xem `valid.csv` khi chọn tokenizer. Notebook Text có 43 ô mã, 39 ô có output;
-Temporal có 31 ô mã, 30 ô có output. Năm ô không in kết quả chỉ thiết lập, gán
-biến hoặc kiểm tra điều kiện. Hai notebook không có output lỗi.
+Cấu hình tokenizer được chọn trên split nội bộ của `train.csv`; OOV trên
+`valid.csv` được đo sau khi khóa cấu hình. Báo cáo vẫn nêu giới hạn của giao thức
+cũ, vốn đã dùng `valid.csv` khi lựa chọn tokenizer. Notebook Text có 43 ô mã,
+39 ô lưu output; Temporal có 31 ô mã, 30 ô lưu output. Những ô còn lại chỉ thiết
+lập, gán biến hoặc kiểm tra điều kiện. Cả hai notebook không có output lỗi.
 
-QA đã đối chiếu các kết quả đang lưu và nghiệm thu C.5 đủ 277/277 tiêu chí.
-C.2 có 112/113 tiêu chí được kiểm chứng; kiểm tra dữ liệu thô trên GitHub được
-hoãn. C.2.5 đã xác nhận tải MiniLM khi cache riêng còn trống. Lượt build C.6 có thực thi đã chạy cả hai notebook từ kernel mới thành công;
-output đã được lưu. Kiểm tra bàn giao repository vẫn còn.
+QA đã hoàn tất C.1–C.6 trên ứng viên đã push: C.1 96/96, C.2 113/113, C.3
+87/87, C.4 103/103, C.5 277/277 và C.6 151/151 tiêu chí. Các output notebook
+được tạo trong kernel mới bằng lượt build `--execute`, sau đó kiểm tra trong
+build render-only và đối chiếu với báo cáo. Kết quả nghiệm thu cùng các giới hạn
+đã ghi trong [Final QA Report](docs/agent_runs/quality_assurance/final_qa_report.md).
 
-Ngày 03/12/2026, Book được dựng thành công ở chế độ render-only từ output đang
-lưu. Trang báo cáo có 16 bảng và năm sơ đồ, đã được QA kiểm tra ở desktop.
-[Bằng chứng QA](docs/agent_runs/quality_assurance/C5_current_output_audit_20261203.md)
-và [log build](agent_runs/qa/c5-report-render-20261203.log) ghi nhận bản báo cáo đã
-nghiệm thu. Lượt clean build có `--execute` sau đó cũng đạt exit 0; xem
-[bằng chứng thực thi](agent_runs/qa/c6-execute-final-20261203/receipt.json).
-Dự án chưa sẵn sàng phát hành.
-
-Sản phẩm cuối cùng là **một Jupyter Book** chứa các notebook phân tích. Workflow
-GitHub Pages được cấu hình trong repository; phiên bản này chưa được push hoặc
-xuất bản.
+GitHub Actions đã build và deploy commit `74041adf718dee18bb4cfca67514437363178f8f`
+thành công. Trang chủ và ba chương công khai đã được kiểm tra trên browser ở
+desktop. Jupyter Book hiện có tại <https://nguyenvotanduy2006.github.io/>; xem
+[log triển khai](https://github.com/NguyenVoTanDuy2006/NguyenVoTanDuy2006.github.io/actions/runs/47091931526)
+và [bằng chứng kiểm tra các route](docs/agent_runs/quality_assurance/D3_public_routes_browser_audit_20261203.json).
 
 ## Phạm vi thực hiện
 

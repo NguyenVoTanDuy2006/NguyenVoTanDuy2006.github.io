@@ -1,6 +1,6 @@
 # C.3 Repository & Documentation
 
-**Trạng thái hiện tại: PREPARATORY / NOT ACCEPTED.** C.2 có 112/113 tiêu chí đã kiểm định; QA đã xác nhận riêng việc tải MiniLM từ cache lạnh trên revision trước. Mục GitHub về dữ liệu thô (dòng 267) do người dùng hoãn. C.3 có 81/87 tiêu chí đã tick; sáu dòng còn mở là 444, 463 và 478–481. QA xác nhận dòng 461 đạt và Main đã tick đúng marker đó. README hiện có SHA-256 `8de21c83af13903b95e1b982601593d1b304fddd57a281120b385a3b72cd1433`; Text và Temporal hiện có lần lượt 15/43 và 18/31 ô mã đã lưu output. Các iteration cũ chỉ áp dụng cho hash được ghi tại từng phần. C.3 chưa được nghiệm thu.
+**Trạng thái cuối: PASS, 87/87 tiêu chí.** QA đã kiểm tra các lệnh trong README, trang README trên GitHub ở desktop, cây remote và handoff. C.2 cũng đạt 113/113; kết quả tái kiểm và bằng chứng theo từng dòng được ghi ở phần cuối báo cáo. Các phần iteration bên dưới giữ nguyên lịch sử của từng revision.
 
 Phạm vi là C.3.1–C.3.9 của [Quality & Book](../../Quality%26Book.md), mục **Nộp bài** và rubric của [đề bài](../../preprocessing.md), và §11–12 của [hướng dẫn điều phối](../../instution.md). HEAD cục bộ `1b2305060734ac10bf1bb967f51bf4a99d80448d` trên `submission-staging`, cộng các sửa đổi worktree đã có. SHA-256 tại lượt tái kiểm dòng 457/458/460: README `dc68ea00f4a7f4ca54de80687bca3dfb58ca7b648f0604eb9e426264e34292c9`, Temporal `468faa19e7446dcf9b384925bec1d62bbbe8faf0e27d229d175b4fbecaf778a6`, Text `d4df7b3194413241405c76b7c6fbf6e40dadfe0dab723fce17d040d35ec7a29a`, checklist `04c24bf8cb2f75c833bd7d2ee8714ac316c7bead6c223d0f30704d14186f7833`. Các lần kiểm index, duplicate và Context bên dưới ghi revision riêng.
 
@@ -397,3 +397,13 @@ Cả bảy mục được giữ mở và để đến lượt cuối theo work o
 Main ticked duy nhất marker dòng 461 sau khi QA kết luận **PASS**. README có bảy liên kết cục bộ hợp lệ và 15 URL công khai được kiểm tra; kết quả của Stack Overflow được mở trực tiếp trong trình duyệt sau khi client HTTP trả 403. Dòng 444 vẫn mở vì preview/build chưa chạy sau khi người dùng lưu output mới. Dòng 463 vẫn mở vì README hiện trên GitHub là phiên bản cũ; các dòng 478–481 tiếp tục chờ giai đoạn phát hành cuối.
 
 C.3 hiện có 81/87 mục đã tick và sáu mục còn mở: 444, 463, 478–481. Quality & Book có 584/880 marker đã tick, SHA-256 `1441e1de83eaec14ee06135cfc226c78968269032719ebdab12f7ea86617650c`; normalized content hash giữ nguyên `67fe8b4bacc48e82d0f18b530fe1b2584bf2f8482f96f4902376d8bec2605512`. Chỉ marker dòng 461 đổi; nội dung checklist không đổi.
+
+## Kiểm định cuối — 03/12/2026
+
+QA kiểm tra lại C.3 trên ứng viên đã push. Sáu tiêu chí từng mở đều đạt:
+
+- **444:** các lệnh README có bằng chứng runtime hoặc helper check. QA chạy chính xác `./scripts/preview.sh` trong worktree tạm; môi trường cài từ lockfile, bốn route được dựng và preview trả HTTP 200. [Receipt](../../../agent_runs/qa/c3-preview-script-20261203/receipt.json) và [log](../../../agent_runs/qa/c3-preview-script-20261203/preview.log).
+- **463:** README hiển thị được và dễ đọc trong GitHub Preview ở desktop 1440 px. QA mở nội dung thực tế từ repository công khai, không chỉ đọc file local.
+- **478–481:** năm commit có ý nghĩa đã được push; remote `main` và nhánh mặc định `master` chứa cùng cây nguồn. QA kiểm tra repository, các file cần thiết, lịch sử và notebook/report trong commit.
+
+Remote tree không chứa dữ liệu thô. GitHub Pages dùng `main:/`, trạng thái `built`, và workflow triển khai đã thành công. Phần trạng thái README được cập nhật cùng báo cáo QA trong đợt handoff; thay đổi này không sửa code khoa học hoặc notebook output. C.3 được nghiệm thu **PASS, 87/87**.

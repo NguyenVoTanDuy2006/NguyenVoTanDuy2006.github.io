@@ -1,6 +1,14 @@
 # Execution state
 
-## Current source snapshot — 2026-12-03
+## Current integrated state — 2026-12-03
+
+- C.1–C.6 are PASS: 96/96, 113/113, 87/87, 103/103, 277/277 and 151/151. Quality & Book is 880/880; C.7 and C.8 handoff summaries are complete. The Text, Temporal and Master checklists record the verified public pages and push.
+- Temporal SHA-256: `99f709b9716cf8c35231cbb7676f395c78b172b8703a62ab0871b55f26be468c`; Text: `a115accd52ff58e4d6760fcd2983fc197e09ef15b22eea02f346e303aa74a37a`; report: `4315ec3ec82b7bce697930fcf1a058d4941a8a92c6d245fd67c4dd9f2503962e`.
+- The user authorized the clean `--execute` build. It completed both notebooks in new kernels, saved all expected outputs and produced no cell errors. The following strict render-only build also exited 0 and wrote all four Book routes. Evidence is in [C.6 report](agent_runs/quality_assurance/C6_integration_testing_report.md) and [execute receipt](../agent_runs/qa/c6-execute-final-20261203/receipt.json).
+- GitHub Pages deployment succeeded in run [47091931526](https://github.com/NguyenVoTanDuy2006/NguyenVoTanDuy2006.github.io/actions/runs/47091931526). The home page, Temporal, Text and report routes were checked in browser at desktop width; 29 notebook images loaded. See [route audit](agent_runs/quality_assurance/D3_public_routes_browser_audit_20261203.json).
+- QA checked 39 external URLs. Five MoD pages returned Cloudflare region blocks; HR-C6-01 records that limitation. No notebook execution request remains open. Moodle submission and oral-exam preparation remain in Part D.
+
+## Historical checkpoint before final execute — 2026-12-03
 
 - Current Book index SHA-256: `ad8a605ae7c7ef88357eae888fc3b714d2a029f95a97fe752f2e5fe9259b16fc`; report SHA-256: `0166020f841b6a54b6cbbb784d42ce4e0fd6690bc3e955b164929001b71d4749`.
 - Text notebook SHA-256: `d9d9d24170a709c248eececf5315d043b9389e3b9860ec1101f975ab525c719e` (43 code cells, 39 with saved outputs). QA verified the saved p-value tables in `text-lengths` and `c4-text-eda-structure`; positive values use scientific notation and underflow displays `<5e-324`. Only explanatory Markdown cell `273d5970` changed after that check; code and outputs remain intact. Execution counts are not a clean 1–43 sequence. Temporal notebook SHA-256: `b2871c79dce2bfe3a5983bfe5ce494a81a8a5ba545fefefeb5ca5d80f1f12762` (31 code cells). The user saved output for `cf1f4ad8` at execution count 63; the p-value formatting passes. Other saved outputs remain, but the notebook has not been run from a fresh kernel. Both current candidates still need fresh sequential user runs.

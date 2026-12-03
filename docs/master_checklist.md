@@ -36,11 +36,11 @@ Chi tiết: [Quality & Book](Quality%26Book.md).
 
 - [x] C.1. Code Quality Assurance — mã sạch, chú thích, lý thuyết, công thức, kết quả số và nhận xét Markdown.
 - [x] C.2. Reproducibility — môi trường, dữ liệu, tài nguyên ngoài và cấu hình thực nghiệm.
-- [ ] C.3. Repository & Documentation — repository cá nhân, README đầy đủ (tên, MSSV, dữ liệu, cài đặt, build và tài nguyên ngoài), lịch sử commit.
-- [ ] C.4. Jupyter Book Organization — một book duy nhất, cấu trúc, mục lục, liên kết và trình bày.
+- [x] C.3. Repository & Documentation — repository cá nhân, README đầy đủ (tên, MSSV, dữ liệu, cài đặt, build và tài nguyên ngoài), lịch sử commit.
+- [x] C.4. Jupyter Book Organization — một book duy nhất, cấu trúc, mục lục, liên kết và trình bày.
 - [x] C.5. Project Report — phân tích so sánh, thảo luận, quyết định, hạn chế và kết luận (20% tổng điểm).
-- [ ] C.6. Integration Testing & Quality Validation — chạy sạch hai notebook, kiểm thử khả năng tái lập, build execute, đối chiếu rubric và hiển thị artifact.
-- [ ] Nghiệm thu Part C và bàn giao phiên bản đã kiểm thử cho Part D.
+- [x] C.6. Integration Testing & Quality Validation — chạy sạch hai notebook, kiểm thử khả năng tái lập, build execute, đối chiếu rubric và hiển thị artifact.
+- [x] Nghiệm thu Part C và bàn giao phiên bản đã kiểm thử cho Part D.
 
 G5 PASS theo biên bản QA. Trình duyệt tương tác/responsive chưa xác minh do môi trường browser không khả dụng; xem [biên bản G5](agent_runs/qa/g5-final.md).
 
@@ -57,7 +57,7 @@ Chi tiết: `finalization_checklist.md`.
 ## Milestones
 
 - [x] M1 — Part A & B: nội dung nghiên cứu hoàn thành.
-- [ ] M2 — Part C: sản phẩm đã nghiệm thu, sẵn sàng phát hành.
+- [x] M2 — Part C: sản phẩm đã nghiệm thu, sẵn sàng phát hành.
 - [ ] M3 — D.1–D.4: đồ án đã được xuất bản và nộp thành công trước hạn.
 - [ ] M4 — D.5: sẵn sàng vấn đáp.
 

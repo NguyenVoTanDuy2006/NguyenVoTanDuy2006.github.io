@@ -1,8 +1,8 @@
 # Reproducibility
 
-**Trạng thái hiện tại:** C.2 đạt **112/113** tiêu chí. Output Text mới xác nhận tải checkpoint từ `HF_HOME` tách biệt; dòng 267 về dữ liệu thô trên GitHub vẫn được người dùng hoãn.
+**Trạng thái hiện tại:** C.2 đạt **113/113** tiêu chí. QA đã kiểm tra cây GitHub sau khi push; dữ liệu thô không có trong repository.
 
-Yêu cầu runtime tham chiếu [ER-C2-C6-01](execution_requests.md#er-c2-c6-01). Mục kiểm định output bên dưới ghi những gì lượt người dùng vừa lưu đã chứng minh và phần còn chờ nghiệm thu.
+Execution Request [ER-C2-C6-01](execution_requests.md#er-c2-c6-01) đã hoàn tất. Các iteration cũ bên dưới giữ lại lịch sử; kết luận hiện tại được ghi ở phần kiểm tra cuối.
 
 ## Phạm vi
 
@@ -63,3 +63,9 @@ MAIN chỉ cập nhật dấu checkbox sau khi QA xác nhận PASS: 66 mục đ�
 **Kết luận hiện tại:** Output đã lưu xác nhận hai loader, cohort cache tương thích và tải model từ `HF_HOME` tách biệt. C.2 còn mở dòng 267 về kiểm tra dữ liệu thô trên GitHub theo yêu cầu hoãn của người dùng. Lượt rà này không chạy notebook/cell/build và không truy cập mạng.
 
 **Đồng bộ sau kiểm định:** MAIN đã đánh dấu dòng 281 sau PASS độc lập. C.2 hiện đạt **112/113**; toàn bộ Quality & Book đạt **496/880**. Dòng 267 vẫn mở và giữ `DEFERRED_BY_USER`. Notebook Text được QA kiểm tra có SHA-256 `92f00a8bcd944fe986e49e4235b2706323bb5588b08082262649cbf0d405fe17`; 27/27 ô code có output, execution count liên tiếp 2–28 và không có output lỗi. Checklist hiện có SHA-256 `420a72bcc5a4b7118e4d4f95846033e28297a177b86edbf32c1b3ca20bb045b3`; sau khi chuẩn hóa toàn bộ marker về `[ ]`, hash là `67fe8b4bacc48e82d0f18b530fe1b2584bf2f8482f96f4902376d8bec2605512`, xác nhận nội dung checklist chỉ đổi ở trạng thái checkbox.
+
+## Kiểm tra cuối — 03/12/2026
+
+Sau khi người dùng cho phép push và deploy, QA kiểm tra hai nhánh remote. `origin/main` và nhánh mặc định `origin/master` có cùng cây nguồn đã rà; các thư mục dữ liệu chỉ chứa `.gitkeep`. Không có CSV, ZIP hay Parquet dữ liệu thô trong cây GitHub hoặc lịch sử commit. Bằng chứng độc lập nằm trong [C.3 repository report](C3_repository_report.md).
+
+Năm CSV khớp manifest dữ liệu; notebook tích hợp hoàn thành trong kernel mới; model MiniLM đã được tải từ cache tách biệt trong kiểm định C.2.5. Dòng 267 đã đủ bằng chứng để chuyển sang PASS. C.2 hiện đạt **113/113** tiêu chí. Không cần chạy lại notebook để xác nhận trạng thái GitHub.
