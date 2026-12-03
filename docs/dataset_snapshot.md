@@ -11,9 +11,11 @@ with the exact CSV contents reconstructed from the author's
 dated 17 October 2026. The equipment and personnel JSON tables are sorted by
 date descending before CSV export. The correction table retains source order.
 All three reconstructed CSV files match the analyzed local files byte for byte.
-`scripts/restore_data.py` pins the commit, performs this conversion and verifies
-the ordered column schema and checksums before writing. Existing files also have
-their headers checked after the pinned hash matches.
+`individualproject.data_restore` pins the commit, performs this conversion and
+verifies the ordered column schema and checksums before writing. Both notebooks
+import these restore helpers directly; `scripts/restore_data.py` provides the
+same functionality as a command-line wrapper. Existing files also have their
+headers checked after the pinned hash matches.
 
 | File | Bytes | SHA-256 |
 |---|---:|---|

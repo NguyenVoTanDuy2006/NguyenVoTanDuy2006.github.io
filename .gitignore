@@ -41,3 +41,6 @@ _build
 !/outputs/figures/.gitkeep
 /outputs/tables/*
 !/outputs/tables/.gitkeep
+
+# Temporary browser profiles used for visual QA (contain local browser state)
+/agent_runs/qa/**/profile-*/
