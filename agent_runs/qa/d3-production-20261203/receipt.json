@@ -117,5 +117,40 @@
     "cloudflare_access_denied": 5,
     "secondary_browser_verified": 1,
     "note": "All distinct external links were inspected; the five Ministry of Defence URLs were blocked by automated access controls."
+  },
+  "anonymous_isolated_profile_recheck": {
+    "checked_at_utc": "2026-12-03T13:48:42.021961+00:00",
+    "release_commit": "60a5d0d2c16b6c6904acd3cf98385e4c364735e0",
+    "deployment_run_id": 47118447345,
+    "deployment_run_url": "https://github.com/NguyenVoTanDuy2006/NguyenVoTanDuy2006.github.io/actions/runs/47118447345",
+    "browser": "Orca built-in browser, isolated profile",
+    "profile_scope": "isolated; profile deleted after verification",
+    "cookie_jar_at_start": [],
+    "storage_observation": {
+      "local_storage_keys_after_report_load": [],
+      "session_storage_keys_after_report_load": [
+        "react-router-scroll-positions"
+      ]
+    },
+    "authentication_required": false,
+    "routes_loaded": [
+      {
+        "path": "/",
+        "title": "Tiền xử lý dữ liệu — Chuỗi thời gian và văn bản"
+      },
+      {
+        "path": "/temporal/",
+        "title": "Tiền xử lý chuỗi thời gian - Tiền xử lý dữ liệu — Chuỗi thời gian và văn bản"
+      },
+      {
+        "path": "/text-preprocessing/",
+        "title": "Tiền xử lý văn bản - Tiền xử lý dữ liệu — Chuỗi thời gian và văn bản"
+      },
+      {
+        "path": "/report/",
+        "title": "Báo cáo tổng hợp - Tiền xử lý dữ liệu — Chuỗi thời gian và văn bản"
+      }
+    ],
+    "note": "All four routes rendered in an isolated profile with an empty cookie jar and no sign-in prompt; profile and tab were deleted afterward."
   }
 }

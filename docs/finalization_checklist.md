@@ -279,7 +279,7 @@ Nếu xảy ra lỗi:
 
 - [x] Mở URL chính thức của Jupyter Book.
 - [x] Kiểm tra URL bằng trình duyệt không đăng nhập GitHub.
-- [ ] Kiểm tra bằng chế độ ẩn danh.
+- [x] Kiểm tra bằng chế độ ẩn danh.
 - [x] Xác nhận không cần cấp quyền truy cập.
 - [x] Xác nhận không yêu cầu đăng nhập.
 - [x] Xác nhận website không trả về lỗi 404.
