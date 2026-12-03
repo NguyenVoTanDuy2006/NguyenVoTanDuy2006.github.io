@@ -375,7 +375,7 @@ Nếu xảy ra lỗi:
 - [x] Kiểm tra tất cả công thức LaTeX.
 - [x] Kiểm tra bảng không bị cắt hoặc lỗi hiển thị.
 - [x] Kiểm tra hình ảnh và biểu đồ tải đầy đủ.
-- [ ] Kiểm tra caption và legend.
+- [x] Kiểm tra caption và legend.
 - [x] Kiểm tra code syntax highlighting.
 - [x] Kiểm tra output của notebook.
 - [x] Kiểm tra không có tài nguyên bị lỗi 404.

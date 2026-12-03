@@ -152,5 +152,53 @@
       }
     ],
     "note": "All four routes rendered in an isolated profile with an empty cookie jar and no sign-in prompt; profile and tab were deleted afterward."
+  },
+  "latest_verified_deployment": {
+    "release_commit": "298ef2ef40519dee2726362540031202d89d8865",
+    "run_id": 47122378168,
+    "run_url": "https://github.com/NguyenVoTanDuy2006/NguyenVoTanDuy2006.github.io/actions/runs/47122378168",
+    "conclusion": "success",
+    "mode": "render-only; notebooks not executed",
+    "routes_http_200": [
+      "/",
+      "/temporal/",
+      "/text-preprocessing/",
+      "/report/"
+    ]
+  },
+  "caption_legend_public_recheck": {
+    "checked_at_utc": "2026-12-03T14:08:38.689181+00:00",
+    "browser": "Orca built-in browser, desktop viewport 1440x1100",
+    "after_reload": true,
+    "temporal_route": {
+      "output_images": 15,
+      "images_with_adjacent_explanatory_markdown": 15
+    },
+    "text_route": {
+      "output_images": 14,
+      "images_with_adjacent_explanatory_markdown": 14
+    },
+    "report_route": {
+      "figure_elements": 5,
+      "figcaption_elements": 0,
+      "figures_with_adjacent_explanatory_paragraphs": 5
+    },
+    "figure_qa_reference": "docs/agent_runs/quality_assurance/C4_current_reconciliation_20261203.md, Iteration 42 and final C.4 PASS 103/103",
+    "scope_note": "Current Text-only change clears the stale cache-path cell output; chart source and chart outputs are unchanged from C.4 visual QA."
+  },
+  "caption_legend_visual_review": {
+    "checked_at_utc": "2026-12-03T14:14:14+00:00",
+    "source": "Published GitHub Pages images fetched from the deployed routes after reload",
+    "reviewed_images": {
+      "temporal": 15,
+      "text": 14
+    },
+    "caption_check": "Each image has adjacent explanatory Markdown on the rendered route, as recorded in caption_legend_public_recheck.",
+    "legend_check": "Multi-series plots show legends; single-series or faceted plots use titles and axis labels where a legend is not needed.",
+    "contact_sheets": [
+      "agent_runs/qa/d3-production-20261203/temporal-figures-contact.png",
+      "agent_runs/qa/d3-production-20261203/text-figures-contact.png"
+    ],
+    "scope": "Desktop review; mobile remains excluded by user instruction."
   }
 }
