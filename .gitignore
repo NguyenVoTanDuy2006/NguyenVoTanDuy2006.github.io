@@ -16,6 +16,9 @@ _build
 .jupyter-agent-bridge/
 .ipynb_checkpoints/
 
+# Local project notes and checklists
+/docs/
+
 # Local credentials
 /.aws/
 /.env
