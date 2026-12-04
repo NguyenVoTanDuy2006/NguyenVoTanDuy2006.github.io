@@ -4,7 +4,7 @@
 
 ## Câu hỏi và giao thức
 
-Với chuỗi thời gian, các câu hỏi chính là phương pháp nào khôi phục tốt hơn 5% quan sát bị che ngẫu nhiên, phép biến đổi nào làm các kiểm định tính dừng đồng thuận, đặc trưng nào giúp dự báo mức thay đổi ngày kế tiếp và bằng chứng Granger có đủ điều kiện để diễn giải hay không. Kết quả dự báo dùng cách chia theo thời gian 80/20, với 326 ngày giữ lại cuối kỳ. Dữ liệu đầu vào là các CSV có checksum ghi trong [manifest snapshot](../docs/dataset_snapshot.md): dữ liệu Ukraine được dựng từ [GitHub commit cố định](https://github.com/PetroIvaniuk/2022-Ukraine-Russia-War-Dataset/commit/cc985b81dd7abf2e2a38b3740e5495019ffa6270), còn Stack Overflow lấy từ [Kaggle phiên bản 13](https://www.kaggle.com/datasets/imoore/60k-stack-overflow-questions-with-quality-rate/versions/13). Chuỗi Ukraine đã hiệu chỉnh hồi cứu theo quy tắc được nêu ở chương Temporal.
+Với chuỗi thời gian, các câu hỏi chính là phương pháp nào khôi phục tốt hơn 5% quan sát bị che ngẫu nhiên, phép biến đổi nào làm các kiểm định tính dừng đồng thuận, đặc trưng nào giúp dự báo mức thay đổi ngày kế tiếp và bằng chứng Granger có đủ điều kiện để diễn giải hay không. Kết quả dự báo dùng cách chia theo thời gian 80/20, với 326 ngày giữ lại cuối kỳ. Dữ liệu đầu vào là các CSV có checksum ghi trong [manifest snapshot](reproducibility.md#snapshot-du-lieu): dữ liệu Ukraine được dựng từ [GitHub commit cố định](https://github.com/PetroIvaniuk/2022-Ukraine-Russia-War-Dataset/commit/cc985b81dd7abf2e2a38b3740e5495019ffa6270), còn Stack Overflow lấy từ [Kaggle phiên bản 13](https://www.kaggle.com/datasets/imoore/60k-stack-overflow-questions-with-quality-rate/versions/13). Chuỗi Ukraine đã hiệu chỉnh hồi cứu theo quy tắc được nêu ở chương Temporal.
 
 Với văn bản, các câu hỏi là mức độ bảo toàn nội dung kỹ thuật qua chuẩn hóa, đơn vị token nào phù hợp với từng phép thử, việc bỏ stop words hay chuẩn hóa hình thái có cải thiện phân loại đủ lớn để biện minh cho độ phức tạp hay không, và TF-IDF (term frequency-inverse document frequency, tần suất từ và nghịch đảo tần suất tài liệu) có cạnh tranh với biểu diễn ngữ nghĩa không. Giao thức hiện tại chọn tokenizer trên split nội bộ có phân tầng của `train.csv` rồi đo tỷ lệ token ngoài từ vựng (out-of-vocabulary, OOV) trên tập giữ lại (`valid.csv`) sau khi khóa cấu hình. Ở giao thức cũ, OOV của tập này đã ảnh hưởng đến lựa chọn tokenizer. Việc đổi giao thức loại thông tin đó khỏi quyết định hiện tại, nhưng không xóa được lịch sử đã xem của `valid.csv`; đánh giá độc lập hơn cần một tập test mới.
 
@@ -284,23 +284,45 @@ Trong nhánh văn bản, các quyết định được khóa trên split nội b
 
 Hai nhánh cùng cho thấy quyết định preprocessing phụ thuộc mục đích và cách đo: chuỗi thời gian cần bảo toàn thứ tự thời gian, còn văn bản kỹ thuật cần cân bằng giữa chuẩn hóa nhiễu và giữ cú pháp. Điểm số chỉ so sánh được trong cùng bài toán, split và thước đo. MAE/RMSE của chuỗi thời gian, F1 phân loại, OOV và silhouette không cùng thang đo. Trên dataset khác, cần kiểm tra lại giả định thiếu dữ liệu, cấu trúc nhãn, dạng token và giao thức đánh giá trước khi dùng lại lựa chọn ở đây.
 
-## Hạn chế và tái lập
+## Giới hạn của nghiên cứu
 
-Snapshot Stack Overflow khớp byte với Kaggle phiên bản 13. Ba CSV Ukraine được tái tạo từ JSON tại [GitHub commit cố định](https://github.com/PetroIvaniuk/2022-Ukraine-Russia-War-Dataset/commit/cc985b81dd7abf2e2a38b3740e5495019ffa6270) và khớp checksum đã ghi; phiên bản Kaggle gốc của hai bảng chính chưa xác định. Có thể khôi phục cả hai snapshot bằng script trong README; Kaggle CLI cần xác thực khi thiếu CSV văn bản. Chi tiết và checksum nằm trong [manifest snapshot dữ liệu](../docs/dataset_snapshot.md). Các tệp dữ liệu thô không nằm trong repository.
+### Chuỗi thời gian
 
-Nhãn Stack Overflow tuân theo quy tắc của nhà phát hành và có thể chứa tín hiệu định dạng hoặc quy trình chọn mẫu. Chưa rà trùng lặp gần đúng và quan hệ giữa các bài của cùng tác giả. MiniLM có thể đã gặp nội dung Stack Exchange trong dữ liệu tiền huấn luyện; mức trùng với 60.000 dòng hiện tại chưa được đo. Tokenizer được chọn trên một split nội bộ của train, còn tập giữ lại đã xuất hiện trong giao thức cũ; vì vậy điểm trên tập này chưa phải đánh giá độc lập. WordNet chỉ thử POS danh từ. OOV có mẫu số khác nhau giữa từ, câu, ký tự và subword. Silhouette phụ thuộc khoảng cách và mẫu được chọn; t-SNE làm biến dạng khoảng cách khi chiếu xuống hai chiều.
+Ba CSV Ukraine được dựng từ JSON tại commit đã ghim và khớp checksum trong manifest, nhưng chưa xác định được phiên bản Kaggle gốc của hai bảng chính. Kết quả áp dụng cho snapshot đã phân tích.
 
 Thí nghiệm chuỗi thời gian dùng một snapshot đã hiệu chỉnh, một split 80/20 theo thời gian và một mask MCAR nhân tạo. Không có nhãn dị thường để kiểm tra chất lượng các cờ. Granger được chọn lag trên dữ liệu và phần dư VAR còn tự tương quan. ADF/PP đặt nghiệm đơn vị làm giả thuyết gốc, còn KPSS đặt tính dừng làm giả thuyết gốc; p-value cũng phụ thuộc cách chọn lag/bandwidth và có thể bị ảnh hưởng khi chuỗi đổi chế độ. Backtest một bước giả định báo cáo của ngày trước đã có; lịch sử phiên bản xuất bản chưa đủ để xác nhận thời điểm dữ liệu thực sự khả dụng. Persistence có MAE/RMSE thấp nhất trong 326 ngày test đã dùng để so sánh; đây là kết luận trên snapshot này, không phải lựa chọn đã được kiểm chứng bằng một tập giữ lại thứ hai. Kết quả dự báo suy giảm ở cuối test khi mức thay đổi vượt vùng quan sát trong train.
 
+### Văn bản
+
+Nhãn Stack Overflow tuân theo quy tắc của nhà phát hành và có thể chứa tín hiệu định dạng hoặc quy trình chọn mẫu. Chưa rà trùng lặp gần đúng và quan hệ giữa các bài của cùng tác giả. MiniLM có thể đã gặp nội dung Stack Exchange trong dữ liệu tiền huấn luyện; mức trùng với 60.000 dòng hiện tại chưa được đo. Tokenizer được chọn trên một split nội bộ của train, còn tập giữ lại đã xuất hiện trong giao thức cũ; vì vậy điểm trên tập này chưa phải đánh giá độc lập. WordNet chỉ thử POS danh từ. OOV có mẫu số khác nhau giữa từ, câu, ký tự và subword. Silhouette phụ thuộc khoảng cách và mẫu được chọn; t-SNE làm biến dạng khoảng cách khi chiếu xuống hai chiều.
+
 Thí nghiệm Text dùng một split nội bộ và một mô hình phân loại tuyến tính. MiniLM chạy CPU với batch 64 và hai luồng, giới hạn đầu vào 256 token; 29,34% văn bản train bị cắt trong cấu hình này. Chunking chỉ được ước tính về số cửa sổ, chưa đo chi phí chạy hoặc đánh giá hiệu quả. Kết quả chưa xác nhận khả năng tổng quát hóa sang nguồn câu hỏi khác hoặc nhãn khác.
 
-Môi trường được khóa trong `uv.lock` với Python 3.12; seed thực nghiệm là 42. Revision Sentence Transformer, tài nguyên NLTK, cách khôi phục snapshot, lệnh chạy và yêu cầu Kaggle nằm trong [README](../README.md). HTML có thể dựng từ output đã lưu. Lượt nghiệm thu cuối cần chạy hai notebook từ kernel mới và lưu output; sau đó dựng Jupyter Book ở chế độ render-only.
+Cùng một split nội bộ được dùng để chọn chuẩn hóa, stop words, hình thái và dải n-gram. E1 giữ stop words và không biến đổi hình thái, nên chênh lệch E1 so với E0 trong giao thức này gắn với thay đổi chuẩn hóa. So sánh E2 với E0 thay đổi cả cách tách token và biểu diễn. Các kết quả này chưa cô lập được tác động của từng thành phần hoặc khả năng suy rộng theo thời gian.
+
+Lượt rà ký hiệu @ và # sử dụng nhãn ngữ cảnh do một tác nhân AI thực hiện, chưa có kiểm tra đồng thuận độc lập. Khoảng Wilson mô tả bất định lấy mẫu, không bao gồm nguy cơ phân loại ngữ cảnh sai. Mẫu chưa có ca dương xác nhận để ước lượng recall; các kết luận còn phụ thuộc phần văn bản parser giữ lại và định nghĩa ký hiệu được dùng.
+
+Hướng dẫn cài môi trường, khôi phục snapshot, chạy notebook và quản lý cache được trình bày riêng trong [Tái lập hai notebook](reproducibility.md).
+
+## Hướng nghiên cứu tiếp theo
+
+### Chuỗi thời gian
+
+Cần dữ liệu có lịch sử phiên bản công bố để đánh giá dự báo theo đúng thông tin đã có tại từng thời điểm. Thử nhiều giai đoạn kiểm tra có dịch mức sẽ giúp xác định khi nào persistence hoặc mô hình có đặc trưng lịch sử phù hợp hơn. Một mẫu dị thường được gán nhãn và đối chiếu nguồn cũng cho phép đo độ chính xác của các phương pháp gắn cờ.
+
+### Văn bản
+
+Đánh giá trên một tập Text mới, chưa từng dùng để xem OOV hoặc chọn cấu hình, sẽ giúp kiểm tra khả năng tổng quát hóa. Các thử nghiệm bổ sung có thể được thiết kế trên train trước khi khóa cấu hình:
+
+- So sánh giữ và bỏ code được parser nhận diện trên cùng split nội bộ; đo Macro F1 và F1 từng lớp để kiểm tra ảnh hưởng của định dạng và code.
+- So sánh thay số đứng riêng bằng placeholder với giữ nguyên phiên bản và mã lỗi; kiểm tra cả điểm phân loại lẫn những token bị gộp hoặc mất sau chuẩn hóa.
+- So sánh cắt đầu vào ở 256 WordPiece với chia đoạn không chồng lấp rồi gộp embedding theo câu hỏi. Cần đo Macro F1, tổng số cửa sổ và thời gian mã hóa khi cache trống; bảng ước lượng số chunk hiện tại chưa kiểm định hiệu quả của cách này.
+
+Các thử nghiệm trên là đề xuất tiếp theo, chưa được thực hiện và không thay đổi pipeline đã báo cáo.
 
 ## Kết luận
 
 Mục tiêu so sánh các quyết định tiền xử lý được đáp ứng trong phạm vi snapshot và giao thức đã thử. Nội suy tuyến tính có MAE thấp nhất trên mask MCAR; sai phân bậc hai là biến đổi duy nhất đạt đồng thuận ADF/KPSS/PP; cờ dị thường và Granger chỉ phù hợp để rà soát. Với Stack Overflow, E1 — N1, Word, S0, M0 và TF-IDF 1–2 gram — có Macro F1 trên tập giữ lại là 0,7606 và là pipeline phân loại được chọn. Các câu hỏi nghiên cứu đã có câu trả lời theo bằng chứng hiện tại; khả năng tổng quát hóa vẫn cần một tập đánh giá chưa từng xem.
-
-Lần tiếp theo nên dùng dữ liệu có phiên bản công bố theo thời gian để đánh giá dự báo theo đúng thời điểm dữ liệu sẵn có; thử nhiều giai đoạn test có dịch mức; và dành một tập Text mới để chọn cấu hình, sau đó đánh giá một lần. Việc gán nhãn một mẫu dị thường cũng giúp đo độ chính xác của các phương pháp phát hiện. Những bước này sẽ kiểm tra các giới hạn chưa giải quyết trong báo cáo.
 
 ## Tài liệu tham khảo
 
