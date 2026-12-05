@@ -354,9 +354,9 @@ duplicate, nhóm tác giả hoặc chia tập theo thời gian.
 | E1 | 339.135 | 26,282 | 6,647 |
 | E2 | 384 | 65,918 | Không đo: dùng embedding cache |
 
-Bảng dùng [số đo của lượt build execute](../agent_runs/qa/codebook-execute-20261205T151419Z/text-measured-results.json)
-hoàn tất lúc 15:50:59 UTC ngày 05/12/2026. Thời gian thay đổi giữa các lượt;
-các số 10,098/7,704 giây trong bản MCP trước thuộc một lượt đo khác.
+Bảng dùng số đo của lượt build có thực thi, hoàn tất lúc 15:50:59 UTC ngày
+05/12/2026, cùng lượt đo được trình bày trong bảng chi phí của notebook Text.
+Thời gian fit/transform có thể thay đổi giữa các lượt chạy.
 
 E1 có ma trận thưa nhỏ hơn E0; E2 ít chiều nhưng ma trận dense chiếm nhiều bộ
 nhớ hơn. Thời gian trên chỉ là fit/transform đặc trưng trong lượt đo, chưa gồm
@@ -387,22 +387,15 @@ Chưa tự động xóa dữ liệu hoặc thêm biến theo một p-value đơn
 
 ## Bằng chứng và tái lập
 
-Hướng dẫn môi trường, snapshot, cache và đối chiếu nguồn nằm tại
-[Tái lập hai notebook](reproducibility.md). [Manifest trước chạy](../agent_runs/qa/review-followup-run-20261205/pre-run-manifest.json)
-và [đối chiếu sau chạy](../agent_runs/qa/review-followup-run-20261205/after-run-observation.json)
-phân biệt hash code/module với hash toàn notebook sau lưu output. Hash khớp chưa tự chứng minh kernel sạch; bằng chứng thực thi ghi riêng.
-Các thay đổi hình thức hoặc Markdown sau khi chạy không được coi như lần chạy
-thí nghiệm mới.
+Mã thí nghiệm, bảng kết quả và hình đã lưu trong [notebook Temporal](time_series/temporal.ipynb)
+và [notebook Text](text/text_preprocessing.ipynb). [Trang tái lập](reproducibility.md)
+ghi môi trường, checksum dữ liệu, revision MiniLM, seed và cách quản lý cache.
+Khi đối chiếu kết quả, cần giữ cùng snapshot và giao thức đánh giá; thời gian
+chạy có thể thay đổi theo máy và trạng thái cache.
 
-[Biên nhận sửa sau review Astra medium](../agent_runs/qa/astra-seven-fixes-20261205/targeted-display-receipt.json)
-ghi các lần chạy riêng setup/hình/bảng qua MCP. Bảng Text được trình bày lại từ
-số đo CLI đã lưu; không huấn luyện lại mô hình. [Manifest sau sửa](../agent_runs/qa/astra-seven-fixes-20261205/presentation-manifest.json)
-phân biệt source hiện tại với các biên nhận thực thi lịch sử.
-
-[Bản sửa bổ sung](../agent_runs/qa/review-followup-20261205/review.md) ghi ba lỗi
-và kiểm tra hồi quy; [biên bản chạy lại](../agent_runs/qa/review-followup-run-20261205/review.md)
-ghi 58/58 cell Temporal và 66/66 cell Text thành công sau restart kernel. Các
-manifest và biên nhận của lượt trước vẫn giữ nguyên để đối chiếu lịch sử.
+Đổi Markdown hoặc cách trình bày bảng không tạo ra một phép đo mới. Khi sửa
+phần tính toán, cần chạy lại các cell phụ thuộc, lưu output và cập nhật nhận
+xét theo kết quả thu được trước khi dựng Book.
 
 ## Tài liệu tham khảo
 

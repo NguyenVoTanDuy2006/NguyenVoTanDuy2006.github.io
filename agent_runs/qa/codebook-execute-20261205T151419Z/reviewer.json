@@ -1,7 +1,0 @@
-{
-  "model": "gpt-6.2-astra",
-  "reasoning_effort": "medium",
-  "task": "/root/astra_medium_codebook_review",
-  "scope": "independent read-only source and rendered Codebook review",
-  "supersedes_initial_reviewer": true
-}

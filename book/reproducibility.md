@@ -109,8 +109,7 @@ notebook. Cấu hình thực thi dự báo và VAR nằm trong
 PACF tìm tối đa 14 lag, STL dùng 90 ngày lịch sử. `granger_specification_grid`
 dùng lag 6/14/21/28 và adjusted whiteness tại lag 33. BIC được báo theo từng
 đặc tả, không thay thế lưới bằng bước chọn một bậc VAR. Giữ module và lockfile
-khớp manifest khi tái lập; các biến cấu hình không được dùng đã được bỏ khỏi
-đầu notebook.
+thuộc cùng phiên bản mã khi tái lập.
 Danh sách 12 biến được khóa theo schema, chọn hai ứng viên và target bằng
 60% ngày đầu. Thay dữ liệu 40% cuối phải giữ nguyên kết quả chọn. Backtest có
 ba cửa sổ train/test 60/10, 70/10, 80/20; PACF chọn riêng trên train từng cửa
@@ -150,7 +149,9 @@ dùng train. Sau khóa cấu hình mới chấm điểm mô hình và OOV trên 
 đã từng được khảo sát nên không gọi là test độc lập.
 Các lượt rà candidate còn dùng seed 20261201 cho mẫu phân tầng 900 câu, được đặt
 ngay tại cell lấy mẫu. Giữ seed, thứ tự dữ liệu và các nhãn rà đã lưu để tái lập
-đúng mẫu. Sau khi chạy xong, lưu notebook cùng output rồi đối chiếu bảng phân loại,
+đúng mẫu. [Kết quả rà ký hiệu](assets/text/marker-audit-seed-20261201.json)
+được lưu cùng notebook để kiểm tra checksum train và danh sách Id đã chọn.
+Sau khi chạy xong, lưu notebook cùng output rồi đối chiếu bảng phân loại,
 OOV và chi phí với báo cáo.
 
 ### Phân biệt các loại cache
@@ -179,63 +180,18 @@ Seed cố định giúp tái lập mẫu và cách chia dữ liệu. `TEXT_THREA
 kết quả mã hóa mới sẽ giống từng bit trên môi trường khác. Thời gian chạy và
 metadata thời điểm sửa file cũng có thể thay đổi dù checksum dữ liệu giữ nguyên.
 
-## Kết quả chạy sau bản sửa bổ sung
+## Kiểm tra và lưu kết quả sau khi chạy
 
-Sau khi sửa ba lỗi, cả hai notebook đã chạy lại toàn bộ qua MCP: Temporal có
-58/58 code cell thành công, Text có 66/66. Mỗi notebook bắt đầu sau restart
-kernel; bộ đếm thực tế trong lượt này là 1–58 và 1–66. Output đã lưu, không còn
-cell ablation/nội suy hoặc export chờ chạy. Mọi hàng ablation được tạo mới khi
-vào cell; kiểm định Ljung–Box theo ngày yêu cầu đủ toàn bộ đoạn che.
+Sau khi chạy từng notebook từ kernel mới, kiểm tra các cell không có output
+lỗi và lưu file kèm bảng, hình. Đối chiếu các quyết định, số mẫu và thước đo với
+[báo cáo](report.md). Với Text, kiểm tra mỗi Id train có đúng một dự đoán ngoài
+fold; với Temporal, kiểm tra thay 40% cuối không đổi hai ứng viên và target.
+Các điều kiện này được kiểm tra ngay trong notebook.
 
-[Biên bản lượt chạy](../agent_runs/qa/review-followup-run-20261205/review.md),
-biên nhận [Temporal](../agent_runs/qa/review-followup-run-20261205/temporal-execution.receipt.json)
-và [Text](../agent_runs/qa/review-followup-run-20261205/text-execution.receipt.json)
-ghi metadata thực thi. Các biên nhận 03/12 và những lượt trước vẫn được giữ
-nguyên như lịch sử. Môi trường đầy đủ đã được khôi phục từ `uv.lock`; embedding
-cache MiniLM hợp lệ được dùng lại. Thời gian mã hóa từ đầu vẫn chưa được đo.
-
-## Đối chiếu nguồn sau chạy
-
-[Manifest trước chạy](../agent_runs/qa/review-followup-run-20261205/pre-run-manifest.json)
-ghi SHA-256 source của các code cell theo thứ tự, module, lockfile và dữ liệu.
-[Quan sát sau chạy](../agent_runs/qa/review-followup-run-20261205/after-run-observation.json)
-xác nhận nguồn khớp và ghi hash toàn notebook sau lưu output. Nhận xét Markdown
-được biên tập theo số liệu mới sau thực thi. Chỉ tiền tố đường dẫn máy/kernel
-trong cảnh báo được ẩn; nội dung cảnh báo, số liệu và hình giữ nguyên.
-
-Sau lượt chạy trên, cảnh báo được ẩn theo yêu cầu: đầu notebook lọc warning
-Python; nhánh Text đặt mức log Hugging Face là ERROR. Output đã lưu chỉ bỏ các
-khối cảnh báo, giữ số liệu, hình, dòng tiến độ và lỗi thực thi. Bản gốc được giữ
-riêng; đây là chỉnh hiển thị, không phải một lượt chạy thí nghiệm mới. Do thêm
-cấu hình ở đầu code cell, [manifest hiển thị hiện tại](../agent_runs/qa/warning-display-20261205/presentation-manifest.json)
-có code hash mới. [Biên bản chỉnh hiển thị](../agent_runs/qa/warning-display-20261205/review.md)
-đối chiếu phần code tính toán và output trước/sau; manifest cùng biên nhận MCP
-cũ vẫn giữ nguyên.
-
-Sau review Astra medium, mô tả giao thức và cấu hình đã được sửa, bảng F1 thêm
-E1, bảng Granger đưa kết luận lên trước và hai hình EDA có bản lớn. Các cell
-setup/hiển thị liên quan đã chạy riêng qua MCP, giữ bộ đếm thực tế; không gọi
-đây là lượt chạy toàn bộ mới. Bảng Text được dựng lại từ số đo CLI đã lưu, không
-fit lại mô hình. [Biên nhận hiển thị](../agent_runs/qa/astra-seven-fixes-20261205/targeted-display-receipt.json)
-và [manifest hiện tại](../agent_runs/qa/astra-seven-fixes-20261205/presentation-manifest.json)
-ghi rõ phạm vi; manifest cũ vẫn dùng cho lượt lịch sử tương ứng.
-
-Khi tự sửa hoặc chạy một lượt mới, cần lưu output rồi đối chiếu source trước
-khi nghiệm thu. Kernel mới không có các biến của lượt trước dù notebook đã có
-output; hãy chạy tuần tự các phần phụ thuộc. Nếu chỉ cần dựng Book từ bản hiện
-tại thì không phải chạy lại notebook. Để kiểm tra source, dùng một file mới:
-
-```bash
-uv run --locked python scripts/audit_notebooks.py \
-  --compare agent_runs/qa/astra-seven-fixes-20261205/presentation-manifest.json \
-  --output "/tmp/codebook-audit-$(date -u +%Y%m%dT%H%M%S).json"
-```
-
-Script chỉ đọc và đối chiếu nguồn, không chạy notebook. Nó từ chối ghi đè file
-có sẵn. Kết quả lệch hash vẫn được ghi vào file mới và trả mã lỗi; không dùng
-đường dẫn manifest hoặc biên nhận đã bàn giao làm `--output`. Hash khớp hoặc
-bộ đếm liên tục chưa tự chứng minh kernel sạch; bằng chứng restart và thực thi
-được ghi riêng. Không đổi số liệu hoặc bộ đếm để làm chúng khớp manifest.
+Khi sửa phần tính toán, chạy lại cell thay đổi và các cell phụ thuộc trước khi
+cập nhật kết luận. Nếu chỉ sửa Markdown hoặc định dạng bảng, có thể dựng Book
+từ output đã lưu. Thời gian mã hóa MiniLM từ đầu chưa được đo trong lượt dùng
+embedding cache, nên không dùng thời gian đọc cache làm thời gian encode.
 
 ## Dựng Book từ output đã lưu
 

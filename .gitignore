@@ -47,3 +47,7 @@ _build
 
 # Temporary browser profiles used for visual QA (contain local browser state)
 /agent_runs/qa/**/profile-*/
+
+# Agent execution notes and review artifacts remain local
+/agent_runs/
+/ai_agent/

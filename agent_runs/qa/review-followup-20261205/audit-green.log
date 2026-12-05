@@ -1,8 +1,0 @@
-test_failed_comparison_cannot_overwrite_existing_evidence (test_notebook_audit.AuditTests.test_failed_comparison_cannot_overwrite_existing_evidence) ... ok
-test_mcp_output_bundle_preserves_html_text_and_streams (test_notebook_audit.AuditTests.test_mcp_output_bundle_preserves_html_text_and_streams) ... ok
-test_source_hash_excludes_outputs_and_includes_order_and_id (test_notebook_audit.AuditTests.test_source_hash_excludes_outputs_and_includes_order_and_id) ... ok
-
-----------------------------------------------------------------------
-Ran 3 tests in 1.154s
-
-OK
