@@ -62,6 +62,10 @@ class TemporalReviewTests(unittest.TestCase):
         from individualproject.time_series.evaluation import var_fit_input, granger_specification_grid
         frame=pd.DataFrame(np.random.default_rng(42).normal(size=(180,2)),columns=['x','y'],index=pd.date_range('2020-01-01',periods=180))
         for lag in [6,28]:self.assertTrue(var_fit_input(frame,lag).index[lag:].equals(frame.index[28:]))
+        specs = granger_specification_grid(frame)['specifications']
+        trend_specs = specs[specs.Trend.eq('ct')]
+        self.assertEqual(len(trend_specs), 8)
+        self.assertTrue(trend_specs.status.eq('ok').all(), trend_specs.error.tolist())
         result=granger_specification_grid(frame.iloc[:35])
         self.assertEqual(len(result['directions']),32)
         self.assertFalse(result['directions']['interpret'].any())

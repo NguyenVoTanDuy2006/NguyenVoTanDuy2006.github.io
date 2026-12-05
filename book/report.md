@@ -314,7 +314,7 @@ cụm K-Means tương ứng nằm trong khoảng từ 0,02553 đến 0,02891 và
 Word2Vec trên đầu vào N1/S1 có silhouette theo nhãn từ 0,01562 đến 0,01642.
 Do đầu vào khác nhau, phép so này chưa tách riêng được tác động của embedding.
 
-MiniLM dùng revision đã ghim, chạy trên CPU với batch 64 và tạo vector 384
+MiniLM chạy trên CPU với batch 64 và tạo vector 384
 chiều được chuẩn hóa L2. Đầu vào ghép Title trước Body, giữ tối đa 256
 WordPiece kể cả token đánh dấu; phần vượt giới hạn ở cuối bị cắt. Trong train,
 29,34% câu hỏi vượt giới hạn này. Chưa có đối chứng với đầu vào dài hơn để đo
@@ -500,4 +500,4 @@ xóa dữ liệu hoặc thêm biến chỉ dựa vào một p-value.
 - Bộ Quốc phòng Ukraine. (2026, 5 tháng 3). *Бойові втрати ворога на 5 березня 2026 року*. [Bản tin](https://mod.gov.ua/news/bojovi-vtrati-voroga-na-5-bereznya-2026-roku).
 - piterfm. (2022–2026). *2022 Russia Ukraine War*. Kaggle dataset. The analyzed CSV snapshot was reconstructed from Petro Ivaniuk's repository at commit `cc985b81dd7abf2e2a38b3740e5495019ffa6270` (17 October 2026). [Kaggle dataset](https://www.kaggle.com/datasets/piterfm/2022-ukraine-russian-war); [pinned GitHub commit](https://github.com/PetroIvaniuk/2022-Ukraine-Russia-War-Dataset/commit/cc985b81dd7abf2e2a38b3740e5495019ffa6270).
 - imoore. (2020). *60k Stack Overflow Questions with Quality Rating*. Kaggle dataset, version 13 (updated 12 October 2020). [Dataset and version history](https://www.kaggle.com/datasets/imoore/60k-stack-overflow-questions-with-quality-rate/versions/13).
-- [all-MiniLM-L6-v2, revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41).
+- [MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2).

@@ -186,8 +186,10 @@ def granger_specification_grid(daily_pair):
             # statsmodels uses a translated linear trend; with an intercept the
             # deterministic column space on common response dates is identical.
             if trend=='ct':
-                t=np.arange(len(z),dtype=float)[28:];translated=np.arange(len(z)-(28-lag),dtype=float)[lag:]+lag+1
-                assert np.allclose(translated-t,(translated-t)[0])
+                intercept, fitted_trend = fit.endog_lagged[:, :2].T
+                dates = z.index[28:]
+                np.testing.assert_array_equal(intercept, np.ones(len(dates)))
+                np.testing.assert_array_equal(fitted_trend - fitted_trend[0], (dates - dates[0]).days)
             stable=fit.is_stable();spec['BIC']=fit.bic
             white=fit.test_whiteness(nlags=33,adjusted=True).pvalue
             diag=roots_ok and stable and np.isfinite(white) and white>=.05

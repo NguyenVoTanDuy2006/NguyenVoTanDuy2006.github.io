@@ -7,6 +7,14 @@ from individualproject.text import preprocessing as p
 
 
 class TextReviewTests(unittest.TestCase):
+    def test_geometry_uses_all_rows_when_sample_exhausts_common_pool(self):
+        from individualproject.text.evaluation import geometry_sensitivity
+        labels = np.repeat(np.arange(3), 4)
+        vectors = np.eye(3)[labels]
+        result = geometry_sensitivity({'example': vectors}, labels, np.arange(12), size=12)
+        for ids in result['sample_ids'].values():
+            self.assertEqual(ids, list(range(12)))
+
     def test_ablation_rebuilds_all_inputs_after_an_interrupted_run(self):
         import contextlib
         import copy

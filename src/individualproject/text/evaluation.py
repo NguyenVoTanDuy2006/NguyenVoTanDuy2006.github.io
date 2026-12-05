@@ -142,10 +142,13 @@ def geometry_sensitivity(matrices,labels,document_ids,*,size=600):
     from scipy import sparse
     valid=np.logical_and.reduce([np.asarray(m.getnnz(axis=1)>0).ravel() if sparse.issparse(m) else np.any(m!=0,axis=1) for m in matrices.values()])
     candidates=np.flatnonzero(valid)
-    if len(candidates)<=size:raise ValueError('Not enough common nonzero rows for stratified sample')
+    if len(candidates)<size:raise ValueError('Not enough common nonzero rows for stratified sample')
+    labels = np.asarray(labels)
+    if len(np.unique(labels[candidates])) != len(np.unique(labels)):
+        raise ValueError('Common nonzero rows must represent every class')
     rows=[];samples={};pairs_by_seed={}
     for seed in (42,43,44):
-        pos=stratified_sample(candidates,np.asarray(labels),size,seed)
+        pos = candidates if len(candidates) == size else stratified_sample(candidates,labels,size,seed)
         y=np.asarray(labels)[pos];pairs=pair_indices(y,500,42)
         samples[seed]=np.asarray(document_ids)[pos].tolist()
         pairs_by_seed[seed]={k:np.asarray(document_ids)[pos][v].tolist() for k,v in pairs.items()}
