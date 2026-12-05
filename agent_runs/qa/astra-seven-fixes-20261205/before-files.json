@@ -1,0 +1,25 @@
+{
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "63c86c135a03ce9c6f760d2270dc33b7cf117f8cb6275e344e1b30db0487a580"
+    },
+    {
+      "path": "book/report.md",
+      "sha256": "62f0eeb061593ed175820b8833f9e776dc0f9af11609b2a4214614a1d2f6352c"
+    },
+    {
+      "path": "book/reproducibility.md",
+      "sha256": "f67111ee5ebe09deecfffa3fc95f50c8ed817c64b846697569b19be5a75eb8d1"
+    },
+    {
+      "path": "book/text/text_preprocessing.ipynb",
+      "sha256": "905b444536589948b21d6d5a594b3f838689af406eb40a940357560c031f731a"
+    },
+    {
+      "path": "book/time_series/temporal.ipynb",
+      "sha256": "3d7d4e16e0ec4b6b0c117254e00524d8e7d5020a4bc50b471afabe3adc96f344"
+    }
+  ],
+  "created_at": "2026-12-05T16:05:44.446829+00:00"
+}

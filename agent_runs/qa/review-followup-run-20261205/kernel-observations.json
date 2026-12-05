@@ -1,0 +1,43 @@
+{
+  "mode": "summarize_observed_mcp_kernel_metadata",
+  "restart_observation": {
+    "basis": "restart_kernel and wait_for_kernel_ready tool responses observed in this turn before batch submission",
+    "restart_requested_for_both": true,
+    "ready_confirmed_for_both": true,
+    "target_generation": 2
+  },
+  "notebooks": {
+    "text": {
+      "before_restart": {
+        "kernel_label": "IndividualProject (3.12.x)",
+        "kernel_id": "python3",
+        "state": "idle",
+        "generation": 1,
+        "last_seen_at": "2026-12-05T13:41:31.314Z"
+      },
+      "after_execution": {
+        "kernel_label": "IndividualProject (3.12.x)",
+        "kernel_id": "python3",
+        "state": "idle",
+        "generation": 2,
+        "last_seen_at": "2026-12-05T14:22:51.723Z"
+      }
+    },
+    "temporal": {
+      "before_restart": {
+        "kernel_label": "IndividualProject (3.12.x)",
+        "kernel_id": "python3",
+        "state": "idle",
+        "generation": 1,
+        "last_seen_at": "2026-12-05T13:39:28.460Z"
+      },
+      "after_execution": {
+        "kernel_label": "IndividualProject (3.12.x)",
+        "kernel_id": "python3",
+        "state": "idle",
+        "generation": 2,
+        "last_seen_at": "2026-12-05T13:53:05.801Z"
+      }
+    }
+  }
+}

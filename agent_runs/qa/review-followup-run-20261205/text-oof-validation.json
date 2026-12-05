@@ -1,0 +1,16 @@
+{
+  "mode": "verify_saved_predictions",
+  "rows": 45000,
+  "unique_ids": 45000,
+  "unique_positions": 45000,
+  "fold_counts": {
+    "1": 15000,
+    "2": 15000,
+    "3": 15000
+  },
+  "raw_ids_and_labels_match_by_position": true,
+  "pooled_macro_f1": 0.7525773605462257,
+  "pooled_accuracy": 0.7540444444444444,
+  "oof_file_sha256": "1830522d2d0d609555e80aef6e142489cc7f2f742739c1d94d9a774ac28687f5",
+  "raw_train_sha256": "0a9cd30676d7fb4f8bbe6178b3a0bd5008a94498857ad15f981fff60c5fb9a34"
+}

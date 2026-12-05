@@ -1,0 +1,17 @@
+{
+  "build": "passed",
+  "exit_code": 0,
+  "reviewer": {
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "medium"
+  },
+  "findings": {
+    "P2": 4,
+    "P3": 3
+  },
+  "findings_fixed": false,
+  "html_url": "http://127.0.0.1:45835/",
+  "review": "astra-medium-review.md",
+  "source_modified_during_build": false,
+  "commit_push_deploy": false
+}

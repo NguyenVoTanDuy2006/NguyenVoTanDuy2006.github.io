@@ -1,0 +1,6 @@
+test_calendar_ljungbox_requires_the_entire_masked_interval (test_temporal_review.TemporalReviewTests.test_calendar_ljungbox_requires_the_entire_masked_interval) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 2.154s
+
+OK

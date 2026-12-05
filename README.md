@@ -11,10 +11,33 @@ của chúng trên hai loại dữ liệu: **chuỗi thời gian** và **văn b�
 
 ## Trạng thái
 
-Hai notebook lưu mã và output của từng nhánh. Phần EDA Text đã được tổ chức lại
-và chạy riêng qua MCP; các chỉnh sửa nội dung sau đó không thay thế một lượt
-chạy toàn bộ từ kernel mới. Xem [báo cáo](book/report.md) để đọc kết quả và giới
-hạn, hoặc [hướng dẫn tái lập](book/reproducibility.md) để chạy lại hai notebook.
+Hai notebook đã chạy lại toàn bộ qua MCP sau ba sửa lỗi ngày 05/12/2026:
+Temporal **58/58 cell**, Text **66/66 cell**, không có output lỗi. Mỗi lượt
+bắt đầu sau restart kernel, giữ bộ đếm thực tế 1–58 và 1–66. Output mới đã lưu
+trong notebook. Text có Macro F1 ngoài fold 0,7526 cho quy trình chọn cấu hình TF-IDF
+và trên valid 0,7525 với E1; Temporal chọn APC từ 60% ngày đầu.
+
+[Biên bản lượt chạy mới](agent_runs/qa/review-followup-run-20261205/review.md)
+và biên nhận [Temporal](agent_runs/qa/review-followup-run-20261205/temporal-execution.receipt.json)/[Text](agent_runs/qa/review-followup-run-20261205/text-execution.receipt.json)
+ghi kết quả thực thi. [Manifest trước chạy](agent_runs/qa/review-followup-run-20261205/pre-run-manifest.json)
+và [đối chiếu sau chạy](agent_runs/qa/review-followup-run-20261205/after-run-observation.json)
+giữ riêng; code, module và dữ liệu khớp. Các biên nhận trước đó vẫn giữ nguyên
+như lịch sử. [Báo cáo](book/report.md) dùng số liệu mới; [trang tái lập](book/reproducibility.md)
+hướng dẫn ghi mỗi lần kiểm tra vào file mới, tránh ghi đè bằng chứng đã bàn giao.
+Book sau đó đã [build với execute và strict thành công](agent_runs/qa/codebook-execute-20261205T151419Z/astra-medium-review.md).
+Điểm OOF chỉ đánh giá lựa chọn chuẩn hóa, stop words, hình thái và n-gram của
+nhánh TF-IDF; bước chọn giữa E0/E1/E2 không được lặp trong outer fold.
+
+Sau lượt MCP, đã [ẩn cảnh báo](agent_runs/qa/warning-display-20261205/review.md)
+trong output và thêm cấu hình hiển thị ở đầu hai notebook. Phần tính toán,
+số liệu, hình và bộ đếm không đổi; đây không phải lần thực thi mới.
+
+Sau review Astra medium, phần mô tả, cấu hình và bảng/hình đã được sửa;
+[biên nhận kiểm tra hiển thị](agent_runs/qa/astra-seven-fixes-20261205/targeted-display-receipt.json)
+ghi đúng các cell chạy lại qua MCP. Bảng Text dùng số đo của lượt build execute,
+không fit lại mô hình. Bộ đếm hiện tại gồm các lần chạy riêng này; không coi đó
+là một lượt chạy toàn bộ mới. [Manifest hiện tại](agent_runs/qa/astra-seven-fixes-20261205/presentation-manifest.json)
+dùng đối chiếu source sau sửa; các biên nhận cũ được giữ nguyên.
 
 GitHub Actions build book từ output đã lưu bằng chế độ render-only rồi deploy lên
 GitHub Pages. Trang chủ và ba chương đã được mở, tải lại và kiểm tra trên browser
@@ -97,15 +120,19 @@ Cây dưới đây nêu các file và thư mục chính, không liệt kê từn
 │   └── qa/                          # Báo cáo và hiện vật kiểm tra độc lập
 ├── scripts/
 │   ├── restore_data.py                # CLI cho module khôi phục snapshot
+│   ├── audit_notebooks.py             # Hash nguồn và đối chiếu sau chạy
+│   ├── verify_nltk_resources.py       # Kiểm tra snapshot tài nguyên NLTK
 │   └── preview.sh                    # Build và mở preview local
 ├── src/individualproject/
 │   ├── __init__.py
 │   ├── data_restore.py               # Khôi phục và xác minh snapshot dữ liệu
-│   ├── time_series/                  # Package hiện là placeholder
-│   │   └── __init__.py
+│   ├── time_series/
+│   │   ├── __init__.py
+│   │   └── evaluation.py             # Chọn prefix, độ nhạy, backtest và VAR
 │   └── text/
 │       ├── __init__.py
 │       ├── preprocessing.py          # Chính sách xử lý và đặc trưng văn bản
+│       ├── evaluation.py             # Chọn cấu hình, nested CV và đối chứng
 │       └── semantic.py               # Tiện ích biểu diễn ngữ nghĩa
 ├── data/
 │   ├── raw/                          # Dữ liệu gốc, không commit
@@ -151,16 +178,43 @@ chạy:
 Mở địa chỉ mà terminal in ra, thường là <http://localhost:3000/>. Có thể dừng server
 bằng **Ctrl + C**.
 
-Để MyST tự chạy toàn bộ notebook từ kernel sạch trong một lượt, sau khi chuẩn bị
-môi trường, dữ liệu và tài nguyên NLTK như trên, có thể dùng lệnh:
+Sau khi chuẩn bị môi trường đầy đủ, dữ liệu và tài nguyên NLTK như trên, có thể
+cho MyST thực thi các notebook chưa có execute cache hợp lệ bằng lệnh:
 
 ```bash
 uv run --locked jupyter book build --html --execute --execute-parallel 1 --strict
 ```
 
-Lệnh này thực thi lại mọi cell và có thể mất nhiều thời gian, nhất là khi model
-chưa có trong cache. Trong flow nghiệm thu hiện tại, hãy chạy riêng hai notebook
-từ kernel mới, lưu output để QA kiểm tra, rồi dựng Book bằng lệnh render-only ở trên.
+`--execute` có thể dùng lại cache trong `_build/execute`; riêng cờ này chưa bảo
+đảm mọi notebook được chạy mới. Để yêu cầu một lượt thực thi mới cho cả hai,
+cất execute cache hiện tại vào thư mục dự phòng chưa tồn tại trước khi build:
+
+```bash
+uv run --locked python - <<'PY'
+from datetime import datetime, timezone
+from pathlib import Path
+import shutil
+
+cache = Path("_build/execute")
+archive = Path("outputs/execute-cache-archives") / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+if cache.exists():
+    archive.parent.mkdir(parents=True, exist_ok=True)
+    if archive.exists():
+        raise FileExistsError(archive)
+    shutil.move(str(cache), str(archive))
+    print(f"Execute cache đã cất tại {archive}")
+else:
+    print("Chưa có execute cache.")
+PY
+uv run --locked jupyter book build --html --execute --execute-parallel 1 --strict
+```
+
+Lưu log, manifest nguồn trước chạy và biên nhận sau chạy vào file mới; đối chiếu
+thời điểm/duration trong cache và log để biết notebook nào thực sự được thực
+thi. Bộ đếm liên tục tự nó chưa xác nhận kernel mới. Việc cất execute cache giữ
+nguyên cache checkpoint và embedding của MiniLM; muốn đo mã hóa từ đầu cần xử
+lý embedding cache riêng theo trang tái lập. Lượt thực thi mới có thể mất nhiều
+thời gian. Khi đã có output được kiểm tra, dùng lệnh render-only ở trên.
 
 ### Nền tảng đã kiểm chứng và tài nguyên quan sát được
 

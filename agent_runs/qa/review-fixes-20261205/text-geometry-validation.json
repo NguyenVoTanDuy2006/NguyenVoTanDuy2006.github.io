@@ -1,0 +1,38 @@
+{
+  "mode": "verify_saved_sample_ids_and_pairs",
+  "samples": [
+    {
+      "sample_seed": 42,
+      "unique_ids": 600,
+      "class_counts": {
+        "HQ": 200,
+        "LQ_EDIT": 200,
+        "LQ_CLOSE": 200
+      },
+      "pairs_per_group": 500
+    },
+    {
+      "sample_seed": 43,
+      "unique_ids": 600,
+      "class_counts": {
+        "LQ_EDIT": 200,
+        "LQ_CLOSE": 200,
+        "HQ": 200
+      },
+      "pairs_per_group": 500
+    },
+    {
+      "sample_seed": 44,
+      "unique_ids": 600,
+      "class_counts": {
+        "HQ": 200,
+        "LQ_EDIT": 200,
+        "LQ_CLOSE": 200
+      },
+      "pairs_per_group": 500
+    }
+  ],
+  "geometry_samples_sha256": "6ae9baf86a2f272e5b91d5a0e74c1e63d5baf125cad308cbb15609c11649db35",
+  "algorithm_seed": 42,
+  "shared_pairs_scope": "One exported pair list per sample, reused for all representations in the source."
+}

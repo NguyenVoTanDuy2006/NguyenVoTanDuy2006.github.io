@@ -1,0 +1,988 @@
+{
+  "configuration": {
+    "seed": 42,
+    "input": "Title + Body",
+    "normalization": "N1 protected",
+    "tokenizer": "NLTK Treebank + protected tokens",
+    "semantic_tokenizer": "Tokenizer tích hợp của MiniLM",
+    "tokenizer_selection_data": "train.csv (80/20 stratified internal split)",
+    "stop_words": "S1",
+    "morphology": "M0 None",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "semantic_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "semantic_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "model": "LinearSVC",
+    "C": 1,
+    "semantic_decision": "E0",
+    "final_pipeline": "E1"
+  },
+  "selected_config": {
+    "normalization": "N1 protected",
+    "stop_words": "S1",
+    "morphology": "M0 None",
+    "ngram_order": 2,
+    "seed": 42
+  },
+  "normalization": [
+    {
+      "index": "N0",
+      "Macro F1": 0.671226779,
+      "Accuracy": 0.6728888889
+    },
+    {
+      "index": "N1 legacy",
+      "Macro F1": 0.7451396146,
+      "Accuracy": 0.7457777778
+    },
+    {
+      "index": "N1 protected",
+      "Macro F1": 0.7455362509,
+      "Accuracy": 0.7461111111
+    }
+  ],
+  "normalization_audit": [
+    {
+      "Giai đoạn": "Gốc",
+      "Vocabulary": 288240,
+      "Tỷ lệ thay đổi": 0.0,
+      "Tỷ lệ giảm": 0.0,
+      "Từ P50": 101.0,
+      "Từ P95": 366.0,
+      "Ký tự P50": 641.0,
+      "Ký tự P95": 2990.0,
+      "Tỷ lệ rỗng": 0.0
+    },
+    {
+      "Giai đoạn": "Lowercase",
+      "Vocabulary": 255933,
+      "Tỷ lệ thay đổi": 0.8771405773,
+      "Tỷ lệ giảm": 0.1120836803,
+      "Từ P50": 101.0,
+      "Từ P95": 366.0,
+      "Ký tự P50": 641.0,
+      "Ký tự P95": 2990.0,
+      "Tỷ lệ rỗng": 0.0
+    },
+    {
+      "Giai đoạn": "HTML",
+      "Vocabulary": 249840,
+      "Tỷ lệ thay đổi": 0.0376700152,
+      "Tỷ lệ giảm": 0.023807012,
+      "Từ P50": 89.0,
+      "Từ P95": 327.0,
+      "Ký tự P50": 579.0,
+      "Ký tự P95": 2826.0,
+      "Tỷ lệ rỗng": 0.0
+    },
+    {
+      "Giai đoạn": "URL",
+      "Vocabulary": 242315,
+      "Tỷ lệ thay đổi": 0.0301432917,
+      "Tỷ lệ giảm": 0.0301192763,
+      "Từ P50": 89.0,
+      "Từ P95": 326.0,
+      "Ký tự P50": 573.0,
+      "Ký tự P95": 2800.0,
+      "Tỷ lệ rỗng": 0.0
+    },
+    {
+      "Giai đoạn": "Mention",
+      "Vocabulary": 242309,
+      "Tỷ lệ thay đổi": 3.30149e-05,
+      "Tỷ lệ giảm": 2.47612e-05,
+      "Từ P50": 89.0,
+      "Từ P95": 326.0,
+      "Ký tự P50": 573.0,
+      "Ký tự P95": 2800.0,
+      "Tỷ lệ rỗng": 0.0
+    },
+    {
+      "Giai đoạn": "Hashtag",
+      "Vocabulary": 242307,
+      "Tỷ lệ thay đổi": 1.65078e-05,
+      "Tỷ lệ giảm": 8.2539e-06,
+      "Từ P50": 89.0,
+      "Từ P95": 326.0,
+      "Ký tự P50": 573.0,
+      "Ký tự P95": 2800.0,
+      "Tỷ lệ rỗng": 0.0
+    },
+    {
+      "Giai đoạn": "Ký tự đặc biệt",
+      "Vocabulary": 231875,
+      "Tỷ lệ thay đổi": 0.0628211319,
+      "Tỷ lệ giảm": 0.0430528214,
+      "Từ P50": 89.0,
+      "Từ P95": 330.0,
+      "Ký tự P50": 573.0,
+      "Ký tự P95": 2800.0,
+      "Tỷ lệ rỗng": 0.0
+    },
+    {
+      "Giai đoạn": "Số độc lập",
+      "Vocabulary": 226973,
+      "Tỷ lệ thay đổi": 0.0243838275,
+      "Tỷ lệ giảm": 0.0211407008,
+      "Từ P50": 87.0,
+      "Từ P95": 322.0,
+      "Ký tự P50": 571.0,
+      "Ký tự P95": 2792.05,
+      "Tỷ lệ rỗng": 0.0
+    },
+    {
+      "Giai đoạn": "Khoảng trắng",
+      "Vocabulary": 226974,
+      "Tỷ lệ thay đổi": 4.4058e-06,
+      "Tỷ lệ giảm": -4.4058e-06,
+      "Từ P50": 87.0,
+      "Từ P95": 322.0,
+      "Ký tự P50": 503.0,
+      "Ký tự P95": 2247.0,
+      "Tỷ lệ rỗng": 0.0
+    },
+    {
+      "Giai đoạn": "N0 tối thiểu",
+      "Vocabulary": 282161,
+      "Tỷ lệ thay đổi": 0.0342665834,
+      "Tỷ lệ giảm": 0.0210900638,
+      "Từ P50": 89.0,
+      "Từ P95": 327.0,
+      "Ký tự P50": 536.0,
+      "Ký tự P95": 2388.0,
+      "Tỷ lệ rỗng": 0.0
+    },
+    {
+      "Giai đoạn": "N0 bỏ code",
+      "Vocabulary": 177507,
+      "Tỷ lệ thay đổi": 0.3709442481,
+      "Tỷ lệ giảm": 0.3709017192,
+      "Từ P50": 70.0,
+      "Từ P95": 233.0,
+      "Ký tự P50": 397.0,
+      "Ký tự P95": 1507.05,
+      "Tỷ lệ rỗng": 0.0
+    }
+  ],
+  "stop": [
+    {
+      "index": "S0",
+      "Macro F1": 0.6947439561,
+      "Accuracy": 0.6974444444
+    },
+    {
+      "index": "S1",
+      "Macro F1": 0.6999683556,
+      "Accuracy": 0.7018888889
+    }
+  ],
+  "stop_fit_vocab_reduction": 0.000571198712791654,
+  "morphology": [
+    {
+      "Cấu hình": "M0 None",
+      "mean": 0.7466589307,
+      "std": 0.0059394032
+    },
+    {
+      "Cấu hình": "M1 Porter",
+      "mean": 0.7458613893,
+      "std": 0.0028312312
+    },
+    {
+      "Cấu hình": "M2 Snowball",
+      "mean": 0.7457133088,
+      "std": 0.0040672167
+    },
+    {
+      "Cấu hình": "M3 WordNet",
+      "mean": 0.7443916075,
+      "std": 0.004384012
+    }
+  ],
+  "ngram": [
+    {
+      "index": 1,
+      "Macro F1": 0.7390873963,
+      "Accuracy": 0.7397777778
+    },
+    {
+      "index": 2,
+      "Macro F1": 0.7502690782,
+      "Accuracy": 0.7518888889
+    },
+    {
+      "index": 3,
+      "Macro F1": 0.7487805322,
+      "Accuracy": 0.7506666667
+    }
+  ],
+  "internal": [
+    {
+      "index": "E0",
+      "Accuracy": 0.6892222222,
+      "Macro F1": 0.6863895285,
+      "HQ": 0.8196459895,
+      "LQ_CLOSE": 0.598417242,
+      "LQ_EDIT": 0.6411053541
+    },
+    {
+      "index": "E1",
+      "Accuracy": 0.7518888889,
+      "Macro F1": 0.7502690782,
+      "HQ": 0.8192499598,
+      "LQ_CLOSE": 0.6800138074,
+      "LQ_EDIT": 0.7515434674
+    },
+    {
+      "index": "E2",
+      "Accuracy": 0.6695555556,
+      "Macro F1": 0.6650384327,
+      "HQ": 0.8072761487,
+      "LQ_CLOSE": 0.5812705557,
+      "LQ_EDIT": 0.6065685939
+    }
+  ],
+  "heldout": [
+    {
+      "index": "E0",
+      "Accuracy": 0.6925333333,
+      "Macro F1": 0.6896556844,
+      "HQ": 0.8248706649,
+      "LQ_CLOSE": 0.6011584189,
+      "LQ_EDIT": 0.6429379693,
+      "Hàng": 45000.0,
+      "Chiều": 389670.0,
+      "Số 0": 17529259600.0,
+      "Độ thưa": 0.9996640804,
+      "MiB": 45.1118507385
+    },
+    {
+      "index": "E1",
+      "Accuracy": 0.7539333333,
+      "Macro F1": 0.7524926496,
+      "HQ": 0.8247701984,
+      "LQ_CLOSE": 0.681323197,
+      "LQ_EDIT": 0.7513845534,
+      "Hàng": 45000.0,
+      "Chiều": 339135.0,
+      "Số 0": 15257652704.0,
+      "Độ thưa": 0.99977575,
+      "MiB": 26.2817115784
+    },
+    {
+      "index": "E2",
+      "Accuracy": 0.6860666667,
+      "Macro F1": 0.6818657667,
+      "HQ": 0.8205998868,
+      "LQ_CLOSE": 0.6026291274,
+      "LQ_EDIT": 0.6223682859,
+      "Hàng": 45000.0,
+      "Chiều": 384.0,
+      "Số 0": 0.0,
+      "Độ thưa": 0.0,
+      "MiB": 65.91796875
+    }
+  ],
+  "nested_folds": [
+    {
+      "index": 0,
+      "Fold": 1,
+      "Train": 30000,
+      "Eval": 15000,
+      "normalization": "N1 protected",
+      "stop_words": "S0",
+      "morphology": "M0 None",
+      "ngram_order": 3,
+      "seed": 42,
+      "Macro F1": 0.7499613341,
+      "Accuracy": 0.7515333333
+    },
+    {
+      "index": 1,
+      "Fold": 2,
+      "Train": 30000,
+      "Eval": 15000,
+      "normalization": "N1 protected",
+      "stop_words": "S0",
+      "morphology": "M0 None",
+      "ngram_order": 2,
+      "seed": 42,
+      "Macro F1": 0.7479213286,
+      "Accuracy": 0.7497333333
+    },
+    {
+      "index": 2,
+      "Fold": 3,
+      "Train": 30000,
+      "Eval": 15000,
+      "normalization": "N1 protected",
+      "stop_words": "S0",
+      "morphology": "M0 None",
+      "ngram_order": 2,
+      "seed": 42,
+      "Macro F1": 0.7598126712,
+      "Accuracy": 0.7608666667
+    }
+  ],
+  "nested_pooled": {
+    "Macro F1": 0.7525773605462257,
+    "Accuracy": 0.7540444444444444
+  },
+  "oof_rows": 45000,
+  "oof_unique_ids": 45000,
+  "outer_fold_boundaries_verified": [
+    true,
+    true,
+    true
+  ],
+  "ablation": [
+    {
+      "index": "N1 full",
+      "Accuracy": 0.7518888889,
+      "Macro F1": 0.7502690782,
+      "HQ": 0.8192499598,
+      "LQ_CLOSE": 0.6800138074,
+      "LQ_EDIT": 0.7515434674,
+      "Delta vs full N1": 0.0
+    },
+    {
+      "index": "N0 control",
+      "Accuracy": 0.6781111111,
+      "Macro F1": 0.6748741181,
+      "HQ": 0.8137317228,
+      "LQ_CLOSE": 0.5863874346,
+      "LQ_EDIT": 0.6245031968,
+      "Delta vs full N1": -0.0753949601
+    },
+    {
+      "index": "N1 legacy control",
+      "Accuracy": 0.7518888889,
+      "Macro F1": 0.750278843,
+      "HQ": 0.8195876289,
+      "LQ_CLOSE": 0.6792062123,
+      "LQ_EDIT": 0.752042688,
+      "Delta vs full N1": 9.7649e-06
+    },
+    {
+      "index": "Without lowercase",
+      "Accuracy": 0.7478888889,
+      "Macro F1": 0.7461487662,
+      "HQ": 0.8179334726,
+      "LQ_CLOSE": 0.6727680884,
+      "LQ_EDIT": 0.7477447377,
+      "Delta vs full N1": -0.0041203119
+    },
+    {
+      "index": "Without html",
+      "Accuracy": 0.9163333333,
+      "Macro F1": 0.9162810628,
+      "HQ": 0.877688172,
+      "LQ_CLOSE": 0.8781456954,
+      "LQ_EDIT": 0.9930093209,
+      "Delta vs full N1": 0.1660119846
+    },
+    {
+      "index": "Without url",
+      "Accuracy": 0.7586666667,
+      "Macro F1": 0.7570731404,
+      "HQ": 0.8241917323,
+      "LQ_CLOSE": 0.6857438373,
+      "LQ_EDIT": 0.7612838516,
+      "Delta vs full N1": 0.0068040622
+    },
+    {
+      "index": "Without mention",
+      "Accuracy": 0.752,
+      "Macro F1": 0.7503928872,
+      "HQ": 0.8190598841,
+      "LQ_CLOSE": 0.6802415876,
+      "LQ_EDIT": 0.7518771901,
+      "Delta vs full N1": 0.0001238091
+    },
+    {
+      "index": "Without hashtag",
+      "Accuracy": 0.7517777778,
+      "Macro F1": 0.7501639254,
+      "HQ": 0.8190598841,
+      "LQ_CLOSE": 0.6800138074,
+      "LQ_EDIT": 0.7514180848,
+      "Delta vs full N1": -0.0001051528
+    },
+    {
+      "index": "Without special",
+      "Accuracy": 0.7207777778,
+      "Macro F1": 0.7183850735,
+      "HQ": 0.81504,
+      "LQ_CLOSE": 0.6395974319,
+      "LQ_EDIT": 0.7005177885,
+      "Delta vs full N1": -0.0318840047
+    },
+    {
+      "index": "Without number",
+      "Accuracy": 0.7423333333,
+      "Macro F1": 0.7403675779,
+      "HQ": 0.8236984989,
+      "LQ_CLOSE": 0.6640370434,
+      "LQ_EDIT": 0.7333671915,
+      "Delta vs full N1": -0.0099015003
+    },
+    {
+      "index": "Without space",
+      "Accuracy": 0.7514444444,
+      "Macro F1": 0.7497927778,
+      "HQ": 0.8194980695,
+      "LQ_CLOSE": 0.6792127072,
+      "LQ_EDIT": 0.7506675567,
+      "Delta vs full N1": -0.0004763004
+    },
+    {
+      "index": "Without protect_technical",
+      "Accuracy": 0.7607777778,
+      "Macro F1": 0.759339593,
+      "HQ": 0.8236052886,
+      "LQ_CLOSE": 0.6907589055,
+      "LQ_EDIT": 0.7636545849,
+      "Delta vs full N1": 0.0090705148
+    }
+  ],
+  "ablation_controls": {
+    "stop": "S1",
+    "morph": "M0 None",
+    "ngram": 2
+  },
+  "punkt": [
+    {
+      "index": "Keep sentence punctuation",
+      "documents": 9000.0,
+      "eval_sentences": 43608.0,
+      "oov_occurrences": 40667.0,
+      "oov_rate": 0.9325582462,
+      "mean_sentences": 4.8453333333,
+      "mean_sentence_words": 24.1546275913
+    },
+    {
+      "index": "Remove sentence punctuation",
+      "documents": 9000.0,
+      "eval_sentences": 11871.0,
+      "oov_occurrences": 11722.0,
+      "oov_rate": 0.9874484037,
+      "mean_sentences": 1.319,
+      "mean_sentence_words": 90.062421026
+    }
+  ],
+  "punkt_changed_documents": 8100,
+  "punkt_compared_documents": 9000,
+  "marker_retention": [
+    {
+      "Marker": "@Override",
+      "Policy": "N1 legacy",
+      "Raw candidates": 450,
+      "Absent after policy": 450
+    },
+    {
+      "Marker": "@Override",
+      "Policy": "N1 protected",
+      "Raw candidates": 450,
+      "Absent after policy": 0
+    },
+    {
+      "Marker": "#import",
+      "Policy": "N1 legacy",
+      "Raw candidates": 7,
+      "Absent after policy": 7
+    },
+    {
+      "Marker": "#import",
+      "Policy": "N1 protected",
+      "Raw candidates": 7,
+      "Absent after policy": 0
+    }
+  ],
+  "term_retention": [
+    {
+      "Dạng candidate": "C++",
+      "Số occurrence trong Title/Body gốc": 2473,
+      "Occurrence còn nguyên token sau N1": 2318,
+      "Giữ nguyên token (%)": 93.73230893651436
+    },
+    {
+      "Dạng candidate": "C#",
+      "Số occurrence trong Title/Body gốc": 2345,
+      "Occurrence còn nguyên token sau N1": 2323,
+      "Giữ nguyên token (%)": 99.06183368869937
+    },
+    {
+      "Dạng candidate": ".NET",
+      "Số occurrence trong Title/Body gốc": 1711,
+      "Occurrence còn nguyên token sau N1": 1699,
+      "Giữ nguyên token (%)": 99.29865575686733
+    },
+    {
+      "Dạng candidate": "Tên hàm không đối số",
+      "Số occurrence trong Title/Body gốc": 47214,
+      "Occurrence còn nguyên token sau N1": 45178,
+      "Giữ nguyên token (%)": 95.68771974414369
+    },
+    {
+      "Dạng candidate": "Mã lỗi / exception",
+      "Số occurrence trong Title/Body gốc": 349,
+      "Occurrence còn nguyên token sau N1": 225,
+      "Giữ nguyên token (%)": 64.46991404011462
+    }
+  ],
+  "tokenizers_internal": [
+    {
+      "Tokenizer": "Word",
+      "Kích thước từ vựng fit": 248600,
+      "Số token OOV": 77131,
+      "Tổng token": 1076590,
+      "Tỷ lệ OOV": 0.0716438013,
+      "Token TB / câu hỏi": 119.6211111111,
+      "Token P95 / câu hỏi": 307.0
+    },
+    {
+      "Tokenizer": "Sentence",
+      "Kích thước từ vựng fit": 46459,
+      "Số token OOV": 11722,
+      "Tổng token": 11871,
+      "Tỷ lệ OOV": 0.9874484037,
+      "Token TB / câu hỏi": 1.319,
+      "Token P95 / câu hỏi": 3.0
+    },
+    {
+      "Tokenizer": "Character",
+      "Kích thước từ vựng fit": 886,
+      "Số token OOV": 488,
+      "Tổng token": 7005442,
+      "Tỷ lệ OOV": 6.96601e-05,
+      "Token TB / câu hỏi": 778.3824444444,
+      "Token P95 / câu hỏi": 2211.1
+    },
+    {
+      "Tokenizer": "BPE",
+      "Kích thước từ vựng fit": 7999,
+      "Số token OOV": 488,
+      "Tổng token": 1747669,
+      "Tỷ lệ OOV": 0.0002792291,
+      "Token TB / câu hỏi": 194.1854444444,
+      "Token P95 / câu hỏi": 566.05
+    }
+  ],
+  "tokenizers_valid": [
+    {
+      "Tokenizer": "Word",
+      "Kích thước từ vựng fit": 294753,
+      "Số token OOV": 123247,
+      "Tổng token": 1822635,
+      "Tỷ lệ OOV": 0.0676202311,
+      "Token TB / câu hỏi": 121.509,
+      "Token P95 / câu hỏi": 313.0
+    },
+    {
+      "Tokenizer": "Sentence",
+      "Kích thước từ vựng fit": 58028,
+      "Số token OOV": 19771,
+      "Tổng token": 20156,
+      "Tỷ lệ OOV": 0.9808989879,
+      "Token TB / câu hỏi": 1.3437333333,
+      "Token P95 / câu hỏi": 3.0
+    },
+    {
+      "Tokenizer": "Character",
+      "Kích thước từ vựng fit": 1030,
+      "Số token OOV": 411,
+      "Tổng token": 11951643,
+      "Tỷ lệ OOV": 3.43886e-05,
+      "Token TB / câu hỏi": 796.7762,
+      "Token P95 / câu hỏi": 2252.0
+    },
+    {
+      "Tokenizer": "BPE",
+      "Kích thước từ vựng fit": 7999,
+      "Số token OOV": 411,
+      "Tổng token": 2976759,
+      "Tỷ lệ OOV": 0.0001380696,
+      "Token TB / câu hỏi": 198.4506,
+      "Token P95 / câu hỏi": 571.0
+    }
+  ],
+  "geometry": [
+    {
+      "index": 0,
+      "sample_seed": 42,
+      "algorithm_seed": 42,
+      "Representation": "BoW",
+      "N": 600,
+      "Cosine within": 0.0356842875,
+      "Cosine between": 0.0321950686,
+      "Cosine delta": 0.0034892189,
+      "Label silhouette": 0.0013181359,
+      "Cluster silhouette": 0.0080026105
+    },
+    {
+      "index": 1,
+      "sample_seed": 42,
+      "algorithm_seed": 42,
+      "Representation": "TF-IDF 1",
+      "N": 600,
+      "Cosine within": 0.0165189467,
+      "Cosine between": 0.0144948754,
+      "Cosine delta": 0.0020240713,
+      "Label silhouette": 0.0011873449,
+      "Cluster silhouette": 0.0024772394
+    },
+    {
+      "index": 2,
+      "sample_seed": 42,
+      "algorithm_seed": 42,
+      "Representation": "TF-IDF 2",
+      "N": 600,
+      "Cosine within": 0.0086989822,
+      "Cosine between": 0.0071949973,
+      "Cosine delta": 0.0015039849,
+      "Label silhouette": 0.000746097,
+      "Cluster silhouette": 0.0009116107
+    },
+    {
+      "index": 3,
+      "sample_seed": 42,
+      "algorithm_seed": 42,
+      "Representation": "TF-IDF 3",
+      "N": 600,
+      "Cosine within": 0.0079706609,
+      "Cosine between": 0.0065154945,
+      "Cosine delta": 0.0014551664,
+      "Label silhouette": 0.0007006467,
+      "Cluster silhouette": 0.0007770704
+    },
+    {
+      "index": 4,
+      "sample_seed": 42,
+      "algorithm_seed": 42,
+      "Representation": "Word2Vec",
+      "N": 600,
+      "Cosine within": 0.7943247557,
+      "Cosine between": 0.7789306045,
+      "Cosine delta": 0.0153941512,
+      "Label silhouette": 0.0156204952,
+      "Cluster silhouette": 0.1044288427
+    },
+    {
+      "index": 5,
+      "sample_seed": 42,
+      "algorithm_seed": 42,
+      "Representation": "TF-IDF N0",
+      "N": 600,
+      "Cosine within": 0.0158543475,
+      "Cosine between": 0.014281271,
+      "Cosine delta": 0.0015730765,
+      "Label silhouette": 0.0005100727,
+      "Cluster silhouette": 0.0006310958
+    },
+    {
+      "index": 6,
+      "sample_seed": 42,
+      "algorithm_seed": 42,
+      "Representation": "MiniLM N0",
+      "N": 600,
+      "Cosine within": 0.0478658229,
+      "Cosine between": 0.0151189305,
+      "Cosine delta": 0.0327468924,
+      "Label silhouette": 0.0095595,
+      "Cluster silhouette": 0.0284668356
+    },
+    {
+      "index": 7,
+      "sample_seed": 43,
+      "algorithm_seed": 42,
+      "Representation": "BoW",
+      "N": 600,
+      "Cosine within": 0.0363920994,
+      "Cosine between": 0.0332366676,
+      "Cosine delta": 0.0031554318,
+      "Label silhouette": 0.0016032682,
+      "Cluster silhouette": 0.007351094
+    },
+    {
+      "index": 8,
+      "sample_seed": 43,
+      "algorithm_seed": 42,
+      "Representation": "TF-IDF 1",
+      "N": 600,
+      "Cosine within": 0.0172566939,
+      "Cosine between": 0.0159106422,
+      "Cosine delta": 0.0013460517,
+      "Label silhouette": 0.0009940893,
+      "Cluster silhouette": 0.0023371219
+    },
+    {
+      "index": 9,
+      "sample_seed": 43,
+      "algorithm_seed": 42,
+      "Representation": "TF-IDF 2",
+      "N": 600,
+      "Cosine within": 0.0086520333,
+      "Cosine between": 0.0079818629,
+      "Cosine delta": 0.0006701704,
+      "Label silhouette": 0.0006732966,
+      "Cluster silhouette": 0.0007017342
+    },
+    {
+      "index": 10,
+      "sample_seed": 43,
+      "algorithm_seed": 42,
+      "Representation": "TF-IDF 3",
+      "N": 600,
+      "Cosine within": 0.0079106484,
+      "Cosine between": 0.0072598066,
+      "Cosine delta": 0.0006508417,
+      "Label silhouette": 0.000630623,
+      "Cluster silhouette": 0.0006466003
+    },
+    {
+      "index": 11,
+      "sample_seed": 43,
+      "algorithm_seed": 42,
+      "Representation": "Word2Vec",
+      "N": 600,
+      "Cosine within": 0.7924141884,
+      "Cosine between": 0.7858151793,
+      "Cosine delta": 0.006599009,
+      "Label silhouette": 0.0164218321,
+      "Cluster silhouette": 0.0981009454
+    },
+    {
+      "index": 12,
+      "sample_seed": 43,
+      "algorithm_seed": 42,
+      "Representation": "TF-IDF N0",
+      "N": 600,
+      "Cosine within": 0.0158507191,
+      "Cosine between": 0.0152034108,
+      "Cosine delta": 0.0006473083,
+      "Label silhouette": 0.0003041524,
+      "Cluster silhouette": 0.0010516099
+    },
+    {
+      "index": 13,
+      "sample_seed": 43,
+      "algorithm_seed": 42,
+      "Representation": "MiniLM N0",
+      "N": 600,
+      "Cosine within": 0.0364821628,
+      "Cosine between": 0.0140120974,
+      "Cosine delta": 0.0224700645,
+      "Label silhouette": 0.0089831902,
+      "Cluster silhouette": 0.0289057326
+    },
+    {
+      "index": 14,
+      "sample_seed": 44,
+      "algorithm_seed": 42,
+      "Representation": "BoW",
+      "N": 600,
+      "Cosine within": 0.0396681352,
+      "Cosine between": 0.0318489354,
+      "Cosine delta": 0.0078191998,
+      "Label silhouette": 0.0015398746,
+      "Cluster silhouette": 0.007666764
+    },
+    {
+      "index": 15,
+      "sample_seed": 44,
+      "algorithm_seed": 42,
+      "Representation": "TF-IDF 1",
+      "N": 600,
+      "Cosine within": 0.0185289122,
+      "Cosine between": 0.0139914872,
+      "Cosine delta": 0.004537425,
+      "Label silhouette": 0.0009697042,
+      "Cluster silhouette": 0.0019288381
+    },
+    {
+      "index": 16,
+      "sample_seed": 44,
+      "algorithm_seed": 42,
+      "Representation": "TF-IDF 2",
+      "N": 600,
+      "Cosine within": 0.0089096259,
+      "Cosine between": 0.0071947896,
+      "Cosine delta": 0.0017148363,
+      "Label silhouette": 0.0006474156,
+      "Cluster silhouette": 0.0007836018
+    },
+    {
+      "index": 17,
+      "sample_seed": 44,
+      "algorithm_seed": 42,
+      "Representation": "TF-IDF 3",
+      "N": 600,
+      "Cosine within": 0.0081234332,
+      "Cosine between": 0.0067284345,
+      "Cosine delta": 0.0013949987,
+      "Label silhouette": 0.0006126973,
+      "Cluster silhouette": 0.0006901459
+    },
+    {
+      "index": 18,
+      "sample_seed": 44,
+      "algorithm_seed": 42,
+      "Representation": "Word2Vec",
+      "N": 600,
+      "Cosine within": 0.7920928001,
+      "Cosine between": 0.7876620889,
+      "Cosine delta": 0.0044307113,
+      "Label silhouette": 0.0163820665,
+      "Cluster silhouette": 0.0952222347
+    },
+    {
+      "index": 19,
+      "sample_seed": 44,
+      "algorithm_seed": 42,
+      "Representation": "TF-IDF N0",
+      "N": 600,
+      "Cosine within": 0.0169578604,
+      "Cosine between": 0.0149065219,
+      "Cosine delta": 0.0020513386,
+      "Label silhouette": 0.0006376015,
+      "Cluster silhouette": 0.0007342285
+    },
+    {
+      "index": 20,
+      "sample_seed": 44,
+      "algorithm_seed": 42,
+      "Representation": "MiniLM N0",
+      "N": 600,
+      "Cosine within": 0.0465277657,
+      "Cosine between": 0.0132299708,
+      "Cosine delta": 0.0332977958,
+      "Label silhouette": 0.0095806075,
+      "Cluster silhouette": 0.0255324859
+    }
+  ],
+  "geometry_primary": [
+    {
+      "index": "BoW",
+      "Cosine trong": 0.0356842875,
+      "Cosine ngoài": 0.0321950686,
+      "Chênh lệch": 0.0034892189,
+      "SD trong": 0.047745602,
+      "SD ngoài": 0.0442660559,
+      "Silhouette nhãn": 0.0013181359,
+      "Chiều vào t-SNE": 50.0
+    },
+    {
+      "index": "TF-IDF 1",
+      "Cosine trong": 0.0165189467,
+      "Cosine ngoài": 0.0144948754,
+      "Chênh lệch": 0.0020240713,
+      "SD trong": 0.0208032709,
+      "SD ngoài": 0.0194406491,
+      "Silhouette nhãn": 0.0011873449,
+      "Chiều vào t-SNE": 50.0
+    },
+    {
+      "index": "TF-IDF 2",
+      "Cosine trong": 0.0086989822,
+      "Cosine ngoài": 0.0071949973,
+      "Chênh lệch": 0.0015039849,
+      "SD trong": 0.0124715241,
+      "SD ngoài": 0.009960264,
+      "Silhouette nhãn": 0.000746097,
+      "Chiều vào t-SNE": 50.0
+    },
+    {
+      "index": "TF-IDF 3",
+      "Cosine trong": 0.0079706609,
+      "Cosine ngoài": 0.0065154945,
+      "Chênh lệch": 0.0014551664,
+      "SD trong": 0.0116429338,
+      "SD ngoài": 0.0090791658,
+      "Silhouette nhãn": 0.0007006467,
+      "Chiều vào t-SNE": 50.0
+    },
+    {
+      "index": "Word2Vec",
+      "Cosine trong": 0.7943247557,
+      "Cosine ngoài": 0.7789306045,
+      "Chênh lệch": 0.0153941512,
+      "SD trong": 0.0857626423,
+      "SD ngoài": 0.0843513459,
+      "Silhouette nhãn": 0.0156204952,
+      "Chiều vào t-SNE": 100.0
+    }
+  ],
+  "semantic_geometry": [
+    {
+      "index": "TF-IDF N0",
+      "Cosine trong": 0.0158543475,
+      "Cosine ngoài": 0.014281271,
+      "Chênh lệch": 0.0015730765,
+      "SD trong": 0.0128951864,
+      "SD ngoài": 0.0097195907,
+      "Silhouette nhãn": 0.0005100727,
+      "Chiều vào t-SNE": 50.0
+    },
+    {
+      "index": "MiniLM N0",
+      "Cosine trong": 0.0478658229,
+      "Cosine ngoài": 0.0151189305,
+      "Chênh lệch": 0.0327468924,
+      "SD trong": 0.1040680185,
+      "SD ngoài": 0.0962396488,
+      "Silhouette nhãn": 0.0095595,
+      "Chiều vào t-SNE": 384.0
+    }
+  ],
+  "cluster_scores": [
+    {
+      "index": "TF-IDF N0",
+      "Cỡ mẫu": 600.0,
+      "Silhouette cụm": 0.0006310958
+    },
+    {
+      "index": "MiniLM N0",
+      "Cỡ mẫu": 600.0,
+      "Silhouette cụm": 0.0284668356
+    }
+  ],
+  "cost": [
+    {
+      "Pipeline": "E0",
+      "Rows": 45000,
+      "Dimensions": 389670,
+      "Train feature MiB": 45.1118507385,
+      "Giây fit + transform train/valid": 13.878894737,
+      "Encode": "đo trong lần chạy này"
+    },
+    {
+      "Pipeline": "E1",
+      "Rows": 45000,
+      "Dimensions": 339135,
+      "Train feature MiB": 26.2817115784,
+      "Giây fit + transform train/valid": 10.135881444,
+      "Encode": "đo trong lần chạy này"
+    },
+    {
+      "Pipeline": "E2",
+      "Rows": 45000,
+      "Dimensions": 384,
+      "Train feature MiB": 65.91796875,
+      "Giây fit + transform train/valid": null,
+      "Encode": "cache hit; cold runtime không đo"
+    }
+  ],
+  "feature_times": {
+    "E0": 13.878894737001247,
+    "E1": 10.135881443999097,
+    "E2": null
+  },
+  "truncation_rate": 0.29344444444444445,
+  "overlap_after_processing": {
+    "E0": 0,
+    "E1": 0
+  }
+}

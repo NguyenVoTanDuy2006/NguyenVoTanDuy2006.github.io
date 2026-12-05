@@ -1,0 +1,15 @@
+{
+  "mode": "verify_saved_oof_from_current_cli_build",
+  "rows": 45000,
+  "unique_ids": 45000,
+  "unique_positions": 45000,
+  "fold_counts": {
+    "1": 15000,
+    "2": 15000,
+    "3": 15000
+  },
+  "macro_f1": 0.7525773605462257,
+  "scope": "lexical TF-IDF configuration-selection branch; not outer selection among E0/E1/E2",
+  "file_sha256": "1830522d2d0d609555e80aef6e142489cc7f2f742739c1d94d9a774ac28687f5",
+  "mtime_utc": "2026-12-05T15:41:45.093888+00:00"
+}

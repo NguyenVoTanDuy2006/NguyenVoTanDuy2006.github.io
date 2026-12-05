@@ -1,0 +1,34 @@
+building myst-cli session with API URL: https://api.mystmd.org
+(node:62628) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+🌎 Building Jupyter Book (via myst) site
+⚠️  myst.yml 'options.21' extra key ignored: multiple (at _build/templates/site/myst/book-theme/template.yml#template)
+Building the base site.
+To set a baseurl (e.g. GitHub pages) use "BASE_URL" environment variable.
+💾 Adding cached notebook outputs (book/time_series/temporal.ipynb)
+📖 Built book/time_series/temporal.ipynb in 512 ms.
+📖 Built book/index.md in 559 ms.
+📖 Built book/reproducibility.md in 530 ms.
+💿 Executing notebook (book/text/text_preprocessing.ipynb) [no execution cache found]
+🚀 Starting new Jupyter server
+🪄  Linked 5 DOIs from doi.org in 24 ms for book/report.md
+📖 Built book/report.md in 1.26 s.
+🪐 Jupyter server started
+   http://localhost:38247/?token=[REDACTED]
+Starting WebSocket: ws://localhost:38247/api/kernels/[REDACTED]
+📖 Built book/text/text_preprocessing.ipynb in 28 min.
+⚠️  book/text/text_preprocessing.ipynb:1:316 Could not link citation with label "Override".
+📚 Built 5 pages for project in 28 min.
+
+book/text/text_preprocessing.ipynb
+  - ⚠️  Could not link citation with label "Override".
+
+
+🔌 Content server started on port 3100!  🥳 🎉
+
+
+	👉  http://localhost:3100  👈
+
+
+(node:77550) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+

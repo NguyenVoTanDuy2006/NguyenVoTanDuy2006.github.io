@@ -1,0 +1,535 @@
+{
+  "execution_id": "48f24551-bd8f-44c5-9dd7-ef92ec15298d",
+  "status": "completed",
+  "started_at": "2026-12-05T09:31:48.143Z",
+  "completed_at": "2026-12-05T09:34:21.611Z",
+  "submitted_at": "2026-12-05T09:31:48.143Z",
+  "notebook_uri": "book/time_series/temporal.ipynb",
+  "kernel": {
+    "kernel_label": "IndividualProject (3.12.x)",
+    "kernel_id": "python3",
+    "language": "python",
+    "execution_supported": true,
+    "state": "idle",
+    "generation": 2,
+    "last_seen_at": "2026-12-05T09:23:08.282Z",
+    "pending_action": null,
+    "requires_user_interaction": false
+  },
+  "results": [
+    {
+      "cell_id": "temporal-load",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 1,
+        "started_at": "2026-12-05T09:31:48.518Z",
+        "ended_at": "2026-12-05T09:31:51.380Z"
+      }
+    },
+    {
+      "cell_id": "temporal-sort-raw",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 2,
+        "started_at": "2026-12-05T09:31:51.410Z",
+        "ended_at": "2026-12-05T09:31:51.443Z"
+      }
+    },
+    {
+      "cell_id": "temporal-date-audit",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 3,
+        "started_at": "2026-12-05T09:31:51.471Z",
+        "ended_at": "2026-12-05T09:31:51.499Z"
+      }
+    },
+    {
+      "cell_id": "temporal-variable-audit",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 4,
+        "started_at": "2026-12-05T09:31:51.513Z",
+        "ended_at": "2026-12-05T09:31:51.603Z"
+      }
+    },
+    {
+      "cell_id": "temporal-filter",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 5,
+        "started_at": "2026-12-05T09:31:51.650Z",
+        "ended_at": "2026-12-05T09:31:51.704Z"
+      }
+    },
+    {
+      "cell_id": "temporal-daily",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 6,
+        "started_at": "2026-12-05T09:31:51.799Z",
+        "ended_at": "2026-12-05T09:31:51.852Z"
+      }
+    },
+    {
+      "cell_id": "temporal-correction-audit-code",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 7,
+        "started_at": "2026-12-05T09:31:51.883Z",
+        "ended_at": "2026-12-05T09:31:51.922Z"
+      }
+    },
+    {
+      "cell_id": "temporal-correction-validation",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 8,
+        "started_at": "2026-12-05T09:31:51.949Z",
+        "ended_at": "2026-12-05T09:31:51.963Z"
+      }
+    },
+    {
+      "cell_id": "c4-temporal-bulletin-comparison",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 9,
+        "started_at": "2026-12-05T09:31:51.996Z",
+        "ended_at": "2026-12-05T09:31:52.022Z"
+      }
+    },
+    {
+      "cell_id": "temporal-field-artillery-source-fix",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 10,
+        "started_at": "2026-12-05T09:31:52.046Z",
+        "ended_at": "2026-12-05T09:31:52.069Z"
+      }
+    },
+    {
+      "cell_id": "temporal-eda-descriptive",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 11,
+        "started_at": "2026-12-05T09:31:52.101Z",
+        "ended_at": "2026-12-05T09:31:52.136Z"
+      }
+    },
+    {
+      "cell_id": "temporal-plots",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 12,
+        "started_at": "2026-12-05T09:31:52.159Z",
+        "ended_at": "2026-12-05T09:31:56.216Z"
+      }
+    },
+    {
+      "cell_id": "temporal-eda-distributions",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 13,
+        "started_at": "2026-12-05T09:31:56.233Z",
+        "ended_at": "2026-12-05T09:31:59.096Z"
+      }
+    },
+    {
+      "cell_id": "temporal-eda-correlation",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 14,
+        "started_at": "2026-12-05T09:31:59.114Z",
+        "ended_at": "2026-12-05T09:32:00.289Z"
+      }
+    },
+    {
+      "cell_id": "temporal-eda-candidates",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 15,
+        "started_at": "2026-12-05T09:32:01.272Z",
+        "ended_at": "2026-12-05T09:32:01.273Z"
+      }
+    },
+    {
+      "cell_id": "temporal-eda-rolling",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 16,
+        "started_at": "2026-12-05T09:32:02.532Z",
+        "ended_at": "2026-12-05T09:32:06.099Z"
+      }
+    },
+    {
+      "cell_id": "temporal-eda-acf",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 17,
+        "started_at": "2026-12-05T09:32:06.112Z",
+        "ended_at": "2026-12-05T09:32:09.450Z"
+      }
+    },
+    {
+      "cell_id": "temporal-eda-target",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 18,
+        "started_at": "2026-12-05T09:32:09.481Z",
+        "ended_at": "2026-12-05T09:32:09.518Z"
+      }
+    },
+    {
+      "cell_id": "temporal-mcar-mask",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 19,
+        "started_at": "2026-12-05T09:32:09.538Z",
+        "ended_at": "2026-12-05T09:32:09.545Z"
+      }
+    },
+    {
+      "cell_id": "temporal-imputation-fit-1",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 20,
+        "started_at": "2026-12-05T09:32:09.560Z",
+        "ended_at": "2026-12-05T09:32:09.561Z"
+      }
+    },
+    {
+      "cell_id": "temporal-imputation-fit-2",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 21,
+        "started_at": "2026-12-05T09:32:09.579Z",
+        "ended_at": "2026-12-05T09:32:09.583Z"
+      }
+    },
+    {
+      "cell_id": "temporal-imputation-fit-3",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 22,
+        "started_at": "2026-12-05T09:32:09.598Z",
+        "ended_at": "2026-12-05T09:32:09.626Z"
+      }
+    },
+    {
+      "cell_id": "temporal-imputation-fit-4",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 23,
+        "started_at": "2026-12-05T09:32:09.813Z",
+        "ended_at": "2026-12-05T09:32:09.822Z"
+      }
+    },
+    {
+      "cell_id": "af93e9da",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 24,
+        "started_at": "2026-12-05T09:32:09.837Z",
+        "ended_at": "2026-12-05T09:32:09.899Z"
+      }
+    },
+    {
+      "cell_id": "97a21168",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 25,
+        "started_at": "2026-12-05T09:32:09.915Z",
+        "ended_at": "2026-12-05T09:32:10.552Z"
+      }
+    },
+    {
+      "cell_id": "temporal-imputation-sensitivity",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 26,
+        "started_at": "2026-12-05T09:32:10.570Z",
+        "ended_at": "2026-12-05T09:32:11.516Z"
+      }
+    },
+    {
+      "cell_id": "temporal-unit-root-helpers",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 27,
+        "started_at": "2026-12-05T09:32:11.612Z",
+        "ended_at": "2026-12-05T09:32:11.620Z"
+      }
+    },
+    {
+      "cell_id": "temporal-cumulative-bases",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 28,
+        "started_at": "2026-12-05T09:32:11.688Z",
+        "ended_at": "2026-12-05T09:32:11.691Z"
+      }
+    },
+    {
+      "cell_id": "temporal-transform-fit-1",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 29,
+        "started_at": "2026-12-05T09:32:11.763Z",
+        "ended_at": "2026-12-05T09:32:11.764Z"
+      }
+    },
+    {
+      "cell_id": "temporal-transform-fit-2",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 30,
+        "started_at": "2026-12-05T09:32:11.801Z",
+        "ended_at": "2026-12-05T09:32:11.802Z"
+      }
+    },
+    {
+      "cell_id": "temporal-transform-fit-3",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 31,
+        "started_at": "2026-12-05T09:32:11.825Z",
+        "ended_at": "2026-12-05T09:32:11.826Z"
+      }
+    },
+    {
+      "cell_id": "temporal-transform-fit-4",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 32,
+        "started_at": "2026-12-05T09:32:11.882Z",
+        "ended_at": "2026-12-05T09:32:11.883Z"
+      }
+    },
+    {
+      "cell_id": "cf1f4ad8",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 33,
+        "started_at": "2026-12-05T09:32:11.917Z",
+        "ended_at": "2026-12-05T09:32:14.548Z"
+      }
+    },
+    {
+      "cell_id": "temporal-stationarity-table-1",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 34,
+        "started_at": "2026-12-05T09:32:14.562Z",
+        "ended_at": "2026-12-05T09:32:14.612Z"
+      }
+    },
+    {
+      "cell_id": "temporal-stationarity-table-2",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 35,
+        "started_at": "2026-12-05T09:32:14.630Z",
+        "ended_at": "2026-12-05T09:32:14.643Z"
+      }
+    },
+    {
+      "cell_id": "temporal-stationarity-table-3",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 36,
+        "started_at": "2026-12-05T09:32:14.667Z",
+        "ended_at": "2026-12-05T09:32:14.692Z"
+      }
+    },
+    {
+      "cell_id": "temporal-stationarity-details-table",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 37,
+        "started_at": "2026-12-05T09:32:14.710Z",
+        "ended_at": "2026-12-05T09:32:14.732Z"
+      }
+    },
+    {
+      "cell_id": "c1bad3e2",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 38,
+        "started_at": "2026-12-05T09:32:14.757Z",
+        "ended_at": "2026-12-05T09:32:15.797Z"
+      }
+    },
+    {
+      "cell_id": "9745e057",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 39,
+        "started_at": "2026-12-05T09:32:15.902Z",
+        "ended_at": "2026-12-05T09:32:16.428Z"
+      }
+    },
+    {
+      "cell_id": "temporal-decomp-fit-1",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 40,
+        "started_at": "2026-12-05T09:32:16.451Z",
+        "ended_at": "2026-12-05T09:32:16.462Z"
+      }
+    },
+    {
+      "cell_id": "temporal-decomp-fit-2",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 41,
+        "started_at": "2026-12-05T09:32:16.485Z",
+        "ended_at": "2026-12-05T09:32:16.485Z"
+      }
+    },
+    {
+      "cell_id": "temporal-decomp-fit-3",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 42,
+        "started_at": "2026-12-05T09:32:16.513Z",
+        "ended_at": "2026-12-05T09:32:16.638Z"
+      }
+    },
+    {
+      "cell_id": "c_f3573ab95c444d5a945ed976f557d229",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 43,
+        "started_at": "2026-12-05T09:32:16.665Z",
+        "ended_at": "2026-12-05T09:32:16.673Z"
+      }
+    },
+    {
+      "cell_id": "temporal-decomp-plot",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 44,
+        "started_at": "2026-12-05T09:32:16.701Z",
+        "ended_at": "2026-12-05T09:32:19.434Z"
+      }
+    },
+    {
+      "cell_id": "temporal-stl-adjusted-series",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 45,
+        "started_at": "2026-12-05T09:32:19.459Z",
+        "ended_at": "2026-12-05T09:32:20.467Z"
+      }
+    },
+    {
+      "cell_id": "temporal-anomaly-fit-1",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 46,
+        "started_at": "2026-12-05T09:32:20.577Z",
+        "ended_at": "2026-12-05T09:32:20.593Z"
+      }
+    },
+    {
+      "cell_id": "temporal-anomaly-fit-2",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 47,
+        "started_at": "2026-12-05T09:32:20.639Z",
+        "ended_at": "2026-12-05T09:32:21.283Z"
+      }
+    },
+    {
+      "cell_id": "temporal-anomaly-fit-3",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 48,
+        "started_at": "2026-12-05T09:32:21.299Z",
+        "ended_at": "2026-12-05T09:32:21.303Z"
+      }
+    },
+    {
+      "cell_id": "1351da1c",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 49,
+        "started_at": "2026-12-05T09:32:21.322Z",
+        "ended_at": "2026-12-05T09:32:22.583Z"
+      }
+    },
+    {
+      "cell_id": "temporal-anomaly-sensitivity",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 50,
+        "started_at": "2026-12-05T09:32:22.783Z",
+        "ended_at": "2026-12-05T09:32:29.409Z"
+      }
+    },
+    {
+      "cell_id": "628d0f2a",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 51,
+        "started_at": "2026-12-05T09:32:29.442Z",
+        "ended_at": "2026-12-05T09:34:01.548Z"
+      }
+    },
+    {
+      "cell_id": "c4-temporal-leakage-checks",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 52,
+        "started_at": "2026-12-05T09:34:01.578Z",
+        "ended_at": "2026-12-05T09:34:01.994Z"
+      }
+    },
+    {
+      "cell_id": "1f24e9e5",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 53,
+        "started_at": "2026-12-05T09:34:02.017Z",
+        "ended_at": "2026-12-05T09:34:02.452Z"
+      }
+    },
+    {
+      "cell_id": "temporal-expanding-ablation",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 54,
+        "started_at": "2026-12-05T09:34:02.469Z",
+        "ended_at": "2026-12-05T09:34:02.523Z"
+      }
+    },
+    {
+      "cell_id": "d5acb821",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 55,
+        "started_at": "2026-12-05T09:34:02.532Z",
+        "ended_at": "2026-12-05T09:34:21.421Z"
+      }
+    },
+    {
+      "cell_id": "c4-temporal-var-diagnostics",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 56,
+        "started_at": "2026-12-05T09:34:21.488Z",
+        "ended_at": "2026-12-05T09:34:21.541Z"
+      }
+    },
+    {
+      "cell_id": "c4-temporal-granger-plot",
+      "execution": {
+        "status": "succeeded",
+        "execution_order": 57,
+        "started_at": null,
+        "ended_at": null
+      }
+    }
+  ],
+  "path_redaction": "Notebook URI expressed relative to repository; execution data unchanged."
+}

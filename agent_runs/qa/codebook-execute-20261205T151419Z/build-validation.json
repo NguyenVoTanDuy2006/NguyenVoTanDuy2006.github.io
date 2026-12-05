@@ -1,0 +1,76 @@
+{
+  "mode": "verify_codebook_execute_build",
+  "exit_code": 0,
+  "source_unchanged": true,
+  "command": [
+    "uv",
+    "run",
+    "--locked",
+    "jupyter",
+    "book",
+    "build",
+    "--html",
+    "--execute",
+    "--execute-parallel",
+    "1",
+    "--strict"
+  ],
+  "html_pages": [
+    "index.html",
+    "report/index.html",
+    "reproducibility/index.html",
+    "temporal/index.html",
+    "text-preprocessing/index.html"
+  ],
+  "executed_output_caches": {
+    "text": {
+      "file": "_build/execute/43de135b677263ef51ff30f70e7b7adc.ipynb",
+      "sha256": "67d6bc25c47840eb26139d2e73e99e69a8ea3c82cec95336ee922fdbf659c745",
+      "entries": 66,
+      "png_outputs": 14,
+      "error_outputs": 0,
+      "myst_context": {
+        "kernelspec": {
+          "name": "python3",
+          "display_name": "IndividualProject (3.12.x)",
+          "language": "python"
+        },
+        "path": "IndividualProject",
+        "timestamp": "2026-12-05T15:50:52.326Z",
+        "duration_ms": 1679025
+      },
+      "format_note": "MyST output-only cache; source fields are empty and execution_count is a zero-based cache position, not claimed as kernel count.",
+      "execution_origin": "executed fresh in attempt3"
+    },
+    "temporal": {
+      "file": "_build/execute/80a946f6020eac4c2e92fc1a27fa72c2.ipynb",
+      "sha256": "0ea3dc6753b774c71b78420c51bb66c85fee3ec08f08d2fcf74bb2a250ff5350",
+      "entries": 58,
+      "png_outputs": 16,
+      "error_outputs": 0,
+      "myst_context": {
+        "kernelspec": {
+          "name": "python3",
+          "display_name": "IndividualProject (3.12.x)",
+          "language": "python"
+        },
+        "path": "IndividualProject",
+        "timestamp": "2026-12-05T15:19:17.281Z",
+        "duration_ms": 113932
+      },
+      "format_note": "MyST output-only cache; source fields are empty and execution_count is a zero-based cache position, not claimed as kernel count.",
+      "execution_origin": "attempt2 executed fresh, validated, reused in attempt3"
+    }
+  },
+  "exports": {
+    "text": {
+      "sha256": "809e110e528cc90816f2fc481723e84fa1d48b68ddf8fe428fa9f72011939aab",
+      "mtime_utc": "2026-12-05T15:50:52.283149+00:00"
+    },
+    "temporal": {
+      "sha256": "ebf92d8b601fad7caf225a9d858e4fd430b3f004fe560970f1f78937302f8eae",
+      "mtime_utc": "2026-12-05T15:19:17.234045+00:00"
+    }
+  },
+  "local_jupyter_token_absent_from_html": true
+}

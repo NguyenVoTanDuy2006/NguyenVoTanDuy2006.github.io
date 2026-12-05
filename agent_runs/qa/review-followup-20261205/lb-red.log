@@ -1,0 +1,24 @@
+test_calendar_ljungbox_requires_the_entire_masked_interval (test_temporal_review.TemporalReviewTests.test_calendar_ljungbox_requires_the_entire_masked_interval) ... 
+  test_calendar_ljungbox_requires_the_entire_masked_interval (test_temporal_review.TemporalReviewTests.test_calendar_ljungbox_requires_the_entire_masked_interval) (missing_endpoint=0) ... FAIL
+  test_calendar_ljungbox_requires_the_entire_masked_interval (test_temporal_review.TemporalReviewTests.test_calendar_ljungbox_requires_the_entire_masked_interval) (missing_endpoint=-1) ... FAIL
+
+======================================================================
+FAIL: test_calendar_ljungbox_requires_the_entire_masked_interval (test_temporal_review.TemporalReviewTests.test_calendar_ljungbox_requires_the_entire_masked_interval) (missing_endpoint=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[project root]/tests/test_temporal_review.py", line 25, in test_calendar_ljungbox_requires_the_entire_masked_interval
+    self.assertFalse(rows['LB status'].eq('ok').any())
+AssertionError: np.True_ is not false
+
+======================================================================
+FAIL: test_calendar_ljungbox_requires_the_entire_masked_interval (test_temporal_review.TemporalReviewTests.test_calendar_ljungbox_requires_the_entire_masked_interval) (missing_endpoint=-1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "[project root]/tests/test_temporal_review.py", line 25, in test_calendar_ljungbox_requires_the_entire_masked_interval
+    self.assertFalse(rows['LB status'].eq('ok').any())
+AssertionError: np.True_ is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 3.948s
+
+FAILED (failures=2)

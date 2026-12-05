@@ -1,0 +1,49 @@
+{
+  "mode": "verify_saved_mcp_runs",
+  "notebooks_executed": true,
+  "historical_evidence_files_unchanged": 17,
+  "notebooks": {
+    "book/text/text_preprocessing.ipynb": {
+      "code_cells": 66,
+      "error_outputs": 0,
+      "nbformat_and_ast_valid": true,
+      "all_code_and_outputs_match_snapshot_after_path_redaction": true,
+      "source_sha256": "b60a03587e6b4b0b38080d159c1c58a618fd26df598182c62e5d585d7c94162e",
+      "execution_id": "6c0ad409-34a4-45f1-b6a5-01034cd3f6f2",
+      "duration_seconds": 1718.282,
+      "kernel_generation": 2,
+      "file_sha256": "fa47409dc322f99f6d2b0af8f5c362f167001d54ce92e328ac5211aa3a0caf32"
+    },
+    "book/time_series/temporal.ipynb": {
+      "code_cells": 58,
+      "error_outputs": 0,
+      "nbformat_and_ast_valid": true,
+      "all_code_and_outputs_match_snapshot_after_path_redaction": true,
+      "source_sha256": "65ebe4b680ca5f919ec5891e6f6a9e77ed0c0e2ab53687d2233dd8708efaf9f4",
+      "execution_id": "239ef26c-0269-49c4-9ba8-524a3398d8ca",
+      "duration_seconds": 96.862,
+      "kernel_generation": 2,
+      "file_sha256": "d943a6568db6c94ee41d3ffff43186ec481494cd067ddefd34f8ac7a3e3c6280"
+    }
+  },
+  "result_comparison": {
+    "text": {
+      "changed_top_level_fields": [
+        "cost",
+        "feature_times"
+      ],
+      "scientific_results_exactly_equal": true
+    },
+    "temporal": {
+      "changed_top_level_fields": [],
+      "scientific_results_exactly_equal": true
+    }
+  },
+  "source_and_dependencies_match_pre_run_manifest": true,
+  "regression_tests": {
+    "count": 20,
+    "status": "passed before execution; no scientific source changed afterwards",
+    "evidence": "../review-followup-20261205/validation.json"
+  },
+  "git_diff_check": "passed"
+}

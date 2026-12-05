@@ -1,0 +1,64 @@
+{
+  "mode": "static_review",
+  "notebooks_executed": false,
+  "checked_at_utc": "2026-12-05T13:44:21.388169+00:00",
+  "historical_evidence_files_unchanged": 17,
+  "notebooks": {
+    "book/text/text_preprocessing.ipynb": {
+      "code_cells": 66,
+      "pending_cell_ids": [
+        "normalization-controlled-ablation",
+        "c_e71faead756e4ffcaaa59380eda569b7"
+      ],
+      "pending_positions": [
+        151,
+        161
+      ],
+      "nbformat_valid": true,
+      "code_ast_valid": true,
+      "error_outputs": 0
+    },
+    "book/time_series/temporal.ipynb": {
+      "code_cells": 58,
+      "pending_cell_ids": [
+        "temporal-imputation-sensitivity",
+        "c_654e1e427d1b4a1a81e2b3e59b4bc857"
+      ],
+      "pending_positions": [
+        92,
+        176
+      ],
+      "nbformat_valid": true,
+      "code_ast_valid": true,
+      "error_outputs": 0
+    }
+  },
+  "tests": {
+    "count": 20,
+    "status": "passed",
+    "environment": "Isolated temporary environment synchronized offline from uv.lock; project .venv left unchanged."
+  },
+  "mcp": {
+    "session_id": "302bc0a5-85ea-4a2d-95b8-6db27f4e2dd5",
+    "connected": true,
+    "text_kernel_probe": {
+      "required_variables": {
+        "train": false,
+        "full_train": false,
+        "parsed_train": false,
+        "selected_config": false,
+        "nested_result": false
+      },
+      "numpy_loaded": false,
+      "python_executable": "[project root]/.venv/bin/python"
+    },
+    "scientific_cells_executed": false,
+    "temporary_probe_cells_deleted": true
+  },
+  "regressions": {
+    "audit_existing_evidence": "Reproduced overwrite, fixed by exclusive file creation; failed comparisons still create a new observation with exit status 1.",
+    "ablation_stale_rows": "Cell integration test starts with stale controls and all stale Without rows; current input/transform rows must replace all of them.",
+    "contiguous_missing_endpoint": "Both missing-first and missing-last cases retain 81 of 82 dates, skip Ljung-Box and leave Q/p undefined; complete 82-day case still runs."
+  },
+  "git_diff_check": "passed"
+}

@@ -1,0 +1,7 @@
+{
+  "status": "cancelled_by_agent",
+  "reason": "MPLBACKEND=Agg suppressed notebook figures; executed Temporal artifact had 58 code cells and zero image outputs.",
+  "scientific_source_modified": false,
+  "used_for_review": false,
+  "build_child_processes_targeted": 3
+}

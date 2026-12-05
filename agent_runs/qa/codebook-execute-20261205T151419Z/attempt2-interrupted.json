@@ -1,0 +1,13 @@
+{
+  "status": "terminated",
+  "exit_code": 143,
+  "reason_known": false,
+  "python_exception_in_log": false,
+  "temporal_cache_validated": {
+    "code_cells": 58,
+    "image_outputs": 16,
+    "error_outputs": 0
+  },
+  "text_complete": false,
+  "html_accepted": false
+}

@@ -1,0 +1,12 @@
+{
+  "command": "uv run --locked jupyter book build --html --execute --execute-parallel 1 --strict",
+  "environment": {
+    "PYTHONHASHSEED": "42",
+    "TEXT_THREADS": "2",
+    "MPLBACKEND": "module://matplotlib_inline.backend_inline",
+    "NLTK_DATA": "data/interim/nltk_data",
+    "HF_HOME": "data/interim/huggingface"
+  },
+  "inline_probe_expected_png": 1,
+  "fresh_execution_cache": true
+}

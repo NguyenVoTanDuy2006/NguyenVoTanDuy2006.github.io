@@ -1,0 +1,1732 @@
+{
+  "execution_id": "6c0ad409-34a4-45f1-b6a5-01034cd3f6f2",
+  "notebook_uri": "book/text/text_preprocessing.ipynb",
+  "cell_ids": [
+    "c_b11e5d6404b84c258ec13c16be7df8c8",
+    "text-eda-helpers",
+    "b545e9a7",
+    "text-load",
+    "eda-schema",
+    "eda-quality",
+    "eda-duplicates",
+    "eda-overlap",
+    "text-label-audit",
+    "eda-length-input",
+    "eda-length-summary",
+    "text-lengths",
+    "eda-mannwhitney-tests",
+    "eda-length-tests",
+    "eda-frequency-counts",
+    "text-word-frequency",
+    "eda-vocabulary-overlap",
+    "eda-wordcloud",
+    "eda-ttr",
+    "text-zipf",
+    "eda-zipf-slopes",
+    "eda-structure-features",
+    "c4-text-eda-structure",
+    "eda-character-ratios",
+    "3f4825d9",
+    "eda-structure-examples",
+    "eda-candidate-rates",
+    "eda-raw-code-examples",
+    "1c72788e",
+    "c4-text-audit-sample",
+    "c4-text-audit-labels",
+    "c_d0b188179b654051bc238d7c34c68f11",
+    "56ce34a6",
+    "eda-broad-marker-audit",
+    "2614d600",
+    "c_0cb92e4795864f5ea23402ca19826f63",
+    "c_8bedb368d4d64dd0bfe942445709ed30",
+    "c4-text-normalization-duplicates",
+    "c4-text-normalization-selection",
+    "e470f1c5",
+    "80149d79",
+    "09a97195",
+    "0791b596",
+    "0a10f5b4",
+    "punkt-punctuation-control",
+    "f4313ed7",
+    "3a214e6a",
+    "c_7cfe114054504b77b602b2f5232bd568",
+    "c_32fd031f2ded4b1681b3d5ce71d7ac25",
+    "d692f770",
+    "c_95a4015ce49247dcbcbd0199dda83e96",
+    "c_981a7b27732f4d3d8b6aa42136cb2e6e",
+    "text-silhouette-per-label",
+    "24a9aa8e",
+    "55e88ab5",
+    "c4-text-semantic-geometry",
+    "geometry-repeated-samples",
+    "5ea8b2be",
+    "5c67f9bf",
+    "text-nested-cv",
+    "normalization-controlled-ablation",
+    "c4-text-heldout-evaluation",
+    "text-heldout-f1-comparison",
+    "text-heldout-oov",
+    "a51c4a3e",
+    "c_e71faead756e4ffcaaa59380eda569b7"
+  ],
+  "status": "completed",
+  "submitted_at": "2026-12-05T13:53:17.292Z",
+  "message": "Execution completed.",
+  "started_at": "2026-12-05T13:53:17.292Z",
+  "completed_at": "2026-12-05T14:21:55.574Z",
+  "result": {
+    "notebook_uri": "book/text/text_preprocessing.ipynb",
+    "notebook_version": 690,
+    "kernel": {
+      "kernel_label": "IndividualProject (3.12.x)",
+      "kernel_id": "python3",
+      "language": "python",
+      "execution_supported": true,
+      "state": "busy",
+      "generation": 2,
+      "last_seen_at": "2026-12-05T14:04:42.767Z",
+      "pending_action": null,
+      "requires_user_interaction": false
+    },
+    "results": [
+      {
+        "cell_id": "c_b11e5d6404b84c258ec13c16be7df8c8",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 1,
+          "started_at": "2026-12-05T13:53:18.269Z",
+          "ended_at": "2026-12-05T13:53:27.123Z"
+        },
+        "output_kinds": []
+      },
+      {
+        "cell_id": "text-eda-helpers",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 2,
+          "started_at": "2026-12-05T13:53:27.137Z",
+          "ended_at": "2026-12-05T13:53:27.156Z"
+        },
+        "output_kinds": []
+      },
+      {
+        "cell_id": "b545e9a7",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 3,
+          "started_at": "2026-12-05T13:53:27.174Z",
+          "ended_at": "2026-12-05T13:53:27.218Z"
+        },
+        "output_kinds": []
+      },
+      {
+        "cell_id": "text-load",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 4,
+          "started_at": "2026-12-05T13:53:27.236Z",
+          "ended_at": "2026-12-05T13:53:28.111Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "eda-schema",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 5,
+          "started_at": "2026-12-05T13:53:28.139Z",
+          "ended_at": "2026-12-05T13:53:28.172Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "eda-quality",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 6,
+          "started_at": "2026-12-05T13:53:28.195Z",
+          "ended_at": "2026-12-05T13:53:29.102Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "eda-duplicates",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 7,
+          "started_at": "2026-12-05T13:53:29.119Z",
+          "ended_at": "2026-12-05T13:53:29.136Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "eda-overlap",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 8,
+          "started_at": "2026-12-05T13:53:29.167Z",
+          "ended_at": "2026-12-05T13:53:29.354Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "text-label-audit",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 9,
+          "started_at": "2026-12-05T13:53:29.369Z",
+          "ended_at": "2026-12-05T13:53:29.788Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          },
+          {
+            "kind": "image",
+            "mime": "image/png"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "eda-length-input",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 10,
+          "started_at": "2026-12-05T13:53:29.805Z",
+          "ended_at": "2026-12-05T13:53:42.795Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "eda-length-summary",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 11,
+          "started_at": "2026-12-05T13:53:42.824Z",
+          "ended_at": "2026-12-05T13:53:42.838Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "text-lengths",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 12,
+          "started_at": "2026-12-05T13:53:42.863Z",
+          "ended_at": "2026-12-05T13:53:43.459Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "image",
+            "mime": "image/png"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "eda-mannwhitney-tests",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 13,
+          "started_at": "2026-12-05T13:53:43.483Z",
+          "ended_at": "2026-12-05T13:53:43.746Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "eda-length-tests",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 14,
+          "started_at": "2026-12-05T13:53:43.761Z",
+          "ended_at": "2026-12-05T13:53:43.774Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "eda-frequency-counts",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 15,
+          "started_at": "2026-12-05T13:53:43.798Z",
+          "ended_at": "2026-12-05T13:53:49.330Z"
+        },
+        "output_kinds": []
+      },
+      {
+        "cell_id": "text-word-frequency",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 16,
+          "started_at": "2026-12-05T13:53:49.349Z",
+          "ended_at": "2026-12-05T13:53:50.186Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "image",
+            "mime": "image/png"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "eda-vocabulary-overlap",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 17,
+          "started_at": "2026-12-05T13:53:50.200Z",
+          "ended_at": "2026-12-05T13:53:50.204Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "eda-wordcloud",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 18,
+          "started_at": "2026-12-05T13:53:50.231Z",
+          "ended_at": "2026-12-05T13:53:51.286Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "image",
+            "mime": "image/png"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "eda-ttr",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 19,
+          "started_at": "2026-12-05T13:53:51.301Z",
+          "ended_at": "2026-12-05T13:53:51.312Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "text-zipf",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 20,
+          "started_at": "2026-12-05T13:53:51.365Z",
+          "ended_at": "2026-12-05T13:53:54.295Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "image",
+            "mime": "image/png"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "eda-zipf-slopes",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 21,
+          "started_at": "2026-12-05T13:53:54.318Z",
+          "ended_at": "2026-12-05T13:53:54.338Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "eda-structure-features",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 22,
+          "started_at": "2026-12-05T13:53:54.403Z",
+          "ended_at": "2026-12-05T13:54:11.246Z"
+        },
+        "output_kinds": []
+      },
+      {
+        "cell_id": "c4-text-eda-structure",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 23,
+          "started_at": "2026-12-05T13:54:11.265Z",
+          "ended_at": "2026-12-05T13:54:11.469Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "image",
+            "mime": "image/png"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "eda-character-ratios",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 24,
+          "started_at": "2026-12-05T13:54:11.484Z",
+          "ended_at": "2026-12-05T13:54:11.610Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "image",
+            "mime": "image/png"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "3f4825d9",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 25,
+          "started_at": "2026-12-05T13:54:11.641Z",
+          "ended_at": "2026-12-05T13:54:16.393Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "eda-structure-examples",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 26,
+          "started_at": "2026-12-05T13:54:16.404Z",
+          "ended_at": "2026-12-05T13:54:16.411Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          }
+        ]
+      },
+      {
+        "cell_id": "eda-candidate-rates",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 27,
+          "started_at": "2026-12-05T13:54:16.420Z",
+          "ended_at": "2026-12-05T13:54:16.532Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "eda-raw-code-examples",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 28,
+          "started_at": "2026-12-05T13:54:16.546Z",
+          "ended_at": "2026-12-05T13:54:16.588Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "1c72788e",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 29,
+          "started_at": "2026-12-05T13:54:16.618Z",
+          "ended_at": "2026-12-05T13:54:16.664Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          }
+        ]
+      },
+      {
+        "cell_id": "c4-text-audit-sample",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 30,
+          "started_at": "2026-12-05T13:54:16.683Z",
+          "ended_at": "2026-12-05T13:54:17.072Z"
+        },
+        "output_kinds": []
+      },
+      {
+        "cell_id": "c4-text-audit-labels",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 31,
+          "started_at": "2026-12-05T13:54:17.086Z",
+          "ended_at": "2026-12-05T13:54:17.098Z"
+        },
+        "output_kinds": []
+      },
+      {
+        "cell_id": "c_d0b188179b654051bc238d7c34c68f11",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 32,
+          "started_at": "2026-12-05T13:54:17.124Z",
+          "ended_at": "2026-12-05T13:54:17.458Z"
+        },
+        "output_kinds": []
+      },
+      {
+        "cell_id": "56ce34a6",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 33,
+          "started_at": "2026-12-05T13:54:17.464Z",
+          "ended_at": "2026-12-05T13:54:17.501Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "eda-broad-marker-audit",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 34,
+          "started_at": "2026-12-05T13:54:17.513Z",
+          "ended_at": "2026-12-05T13:54:17.528Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "2614d600",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 35,
+          "started_at": "2026-12-05T13:54:17.551Z",
+          "ended_at": "2026-12-05T13:56:46.120Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "c_0cb92e4795864f5ea23402ca19826f63",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 36,
+          "started_at": "2026-12-05T13:56:46.279Z",
+          "ended_at": "2026-12-05T13:56:46.809Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "image",
+            "mime": "image/png"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "c_8bedb368d4d64dd0bfe942445709ed30",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 37,
+          "started_at": "2026-12-05T13:56:46.820Z",
+          "ended_at": "2026-12-05T13:56:46.830Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          }
+        ]
+      },
+      {
+        "cell_id": "c4-text-normalization-duplicates",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 38,
+          "started_at": "2026-12-05T13:56:46.855Z",
+          "ended_at": "2026-12-05T13:59:51.871Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "c4-text-normalization-selection",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 39,
+          "started_at": "2026-12-05T13:59:51.885Z",
+          "ended_at": "2026-12-05T14:02:02.674Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          }
+        ]
+      },
+      {
+        "cell_id": "e470f1c5",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 40,
+          "started_at": "2026-12-05T14:02:02.694Z",
+          "ended_at": "2026-12-05T14:02:02.821Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "80149d79",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 41,
+          "started_at": "2026-12-05T14:02:02.867Z",
+          "ended_at": "2026-12-05T14:02:11.052Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "09a97195",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 42,
+          "started_at": "2026-12-05T14:02:11.068Z",
+          "ended_at": "2026-12-05T14:02:11.073Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "0791b596",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 43,
+          "started_at": "2026-12-05T14:02:11.092Z",
+          "ended_at": "2026-12-05T14:02:11.166Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "0a10f5b4",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 44,
+          "started_at": "2026-12-05T14:02:11.182Z",
+          "ended_at": "2026-12-05T14:02:58.361Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "image",
+            "mime": "image/png"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          }
+        ]
+      },
+      {
+        "cell_id": "punkt-punctuation-control",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 45,
+          "started_at": "2026-12-05T14:02:58.407Z",
+          "ended_at": "2026-12-05T14:03:57.656Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "f4313ed7",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 46,
+          "started_at": "2026-12-05T14:03:57.688Z",
+          "ended_at": "2026-12-05T14:04:09.666Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "image",
+            "mime": "image/png"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          }
+        ]
+      },
+      {
+        "cell_id": "3a214e6a",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 47,
+          "started_at": "2026-12-05T14:04:09.689Z",
+          "ended_at": "2026-12-05T14:04:25.626Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "c_7cfe114054504b77b602b2f5232bd568",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 48,
+          "started_at": "2026-12-05T14:04:25.637Z",
+          "ended_at": "2026-12-05T14:04:25.683Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          }
+        ]
+      },
+      {
+        "cell_id": "c_32fd031f2ded4b1681b3d5ce71d7ac25",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 49,
+          "started_at": "2026-12-05T14:04:25.710Z",
+          "ended_at": "2026-12-05T14:04:26.173Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          }
+        ]
+      },
+      {
+        "cell_id": "d692f770",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 50,
+          "started_at": "2026-12-05T14:04:26.179Z",
+          "ended_at": "2026-12-05T14:06:39.658Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "image",
+            "mime": "image/png"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "c_95a4015ce49247dcbcbd0199dda83e96",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 51,
+          "started_at": "2026-12-05T14:06:39.666Z",
+          "ended_at": "2026-12-05T14:06:49.486Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          }
+        ]
+      },
+      {
+        "cell_id": "c_981a7b27732f4d3d8b6aa42136cb2e6e",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 52,
+          "started_at": "2026-12-05T14:06:49.501Z",
+          "ended_at": "2026-12-05T14:07:07.275Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "image",
+            "mime": "image/png"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "image",
+            "mime": "image/png"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          }
+        ]
+      },
+      {
+        "cell_id": "text-silhouette-per-label",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 53,
+          "started_at": "2026-12-05T14:07:07.292Z",
+          "ended_at": "2026-12-05T14:07:07.346Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "24a9aa8e",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 54,
+          "started_at": "2026-12-05T14:07:07.354Z",
+          "ended_at": "2026-12-05T14:07:07.372Z"
+        },
+        "output_kinds": []
+      },
+      {
+        "cell_id": "55e88ab5",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 55,
+          "started_at": "2026-12-05T14:07:07.391Z",
+          "ended_at": "2026-12-05T14:07:48.945Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "stderr",
+            "mime": "application/vnd.code.notebook.stderr"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "c4-text-semantic-geometry",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 56,
+          "started_at": "2026-12-05T14:07:48.959Z",
+          "ended_at": "2026-12-05T14:08:08.500Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "image",
+            "mime": "image/png"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "geometry-repeated-samples",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 57,
+          "started_at": "2026-12-05T14:08:08.510Z",
+          "ended_at": "2026-12-05T14:08:22.092Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "5ea8b2be",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 58,
+          "started_at": "2026-12-05T14:08:22.133Z",
+          "ended_at": "2026-12-05T14:08:22.168Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          }
+        ]
+      },
+      {
+        "cell_id": "5c67f9bf",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 59,
+          "started_at": "2026-12-05T14:08:22.191Z",
+          "ended_at": "2026-12-05T14:08:45.185Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          }
+        ]
+      },
+      {
+        "cell_id": "text-nested-cv",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 60,
+          "started_at": "2026-12-05T14:08:45.191Z",
+          "ended_at": "2026-12-05T14:13:17.627Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "normalization-controlled-ablation",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 61,
+          "started_at": "2026-12-05T14:13:17.635Z",
+          "ended_at": "2026-12-05T14:20:19.677Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "c4-text-heldout-evaluation",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 62,
+          "started_at": "2026-12-05T14:20:19.694Z",
+          "ended_at": "2026-12-05T14:21:03.658Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          },
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "text-heldout-f1-comparison",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 63,
+          "started_at": "2026-12-05T14:21:03.669Z",
+          "ended_at": "2026-12-05T14:21:03.673Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "text-heldout-oov",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 64,
+          "started_at": "2026-12-05T14:21:03.689Z",
+          "ended_at": "2026-12-05T14:21:55.448Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "stdout",
+            "mime": "application/vnd.code.notebook.stdout"
+          },
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "a51c4a3e",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 65,
+          "started_at": "2026-12-05T14:21:55.461Z",
+          "ended_at": "2026-12-05T14:21:55.466Z"
+        },
+        "output_kinds": [
+          {
+            "kind": "html",
+            "mime": "text/html"
+          },
+          {
+            "kind": "text",
+            "mime": "text/plain"
+          }
+        ]
+      },
+      {
+        "cell_id": "c_e71faead756e4ffcaaa59380eda569b7",
+        "execution": {
+          "status": "succeeded",
+          "execution_order": 66,
+          "started_at": null,
+          "ended_at": null
+        },
+        "output_kinds": []
+      }
+    ]
+  },
+  "wait_timed_out": false,
+  "evidence_export": "Compact copy of actual MCP wait_for_execution result; output content retained in snapshots."
+}
