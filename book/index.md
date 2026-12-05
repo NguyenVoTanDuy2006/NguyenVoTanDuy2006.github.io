@@ -115,9 +115,3 @@ ghi CC BY-SA 3.0 cho đóng góp từ 2011-04-08 đến trước 2018-05-02 và 
 từ ngày đó trở đi. Vì dữ liệu bao gồm câu hỏi 2016–2020, nội dung có thể thuộc
 cả hai phiên bản; giấy phép của repository đóng gói không thay thế giấy phép
 áp dụng cho bài đăng.
-
-### Tái lập thí nghiệm
-
-Các bước chuẩn bị môi trường, khôi phục đúng snapshot và chạy cả hai notebook
-nằm trong [Tái lập hai notebook](reproducibility.md). Trang này cũng hướng dẫn
-quản lý tài nguyên NLTK, cache MiniLM và dựng Book từ output đã lưu.

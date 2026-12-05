@@ -9,7 +9,6 @@ project:
     - file: book/index.md
     - file: book/time_series/temporal.ipynb
     - file: book/text/text_preprocessing.ipynb
-    - file: book/reproducibility.md
     - file: book/report.md
 site:
   template: book-theme

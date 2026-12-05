@@ -17,8 +17,7 @@ và 0,7525 trên valid với E1. OOF chỉ đánh giá lựa chọn chuẩn hóa
 hình thái và n-gram; bước chọn giữa E0/E1/E2 không được lặp trong outer fold.
 Temporal chọn APC từ 60% ngày đầu.
 
-[Báo cáo](book/report.md) tổng hợp kết quả và giới hạn; [trang tái lập](book/reproducibility.md)
-hướng dẫn chuẩn bị môi trường, khôi phục dữ liệu và chạy hai notebook.
+[Báo cáo](book/report.md) tổng hợp kết quả và giới hạn của hai nhánh thí nghiệm.
 GitHub Actions dựng Book từ output đã lưu rồi deploy lên GitHub Pages.
 [Lịch sử workflow](https://github.com/NguyenVoTanDuy2006/NguyenVoTanDuy2006.github.io/actions/workflows/deploy.yml)
 ghi commit và trạng thái từng lần deploy. Book có tại
@@ -59,8 +58,8 @@ và kiểm tra schema cột cùng SHA-256 trước khi ghi file. Tập Stack Ove
 nên chỉ cần Kaggle CLI và xác thực theo
 [hướng dẫn xác thực Kaggle CLI](https://github.com/Kaggle/kaggle-cli/blob/main/docs/README.md#authentication) khi thiếu
 CSV Text. Ukraine được dựng từ commit GitHub đã ghim, không cần Kaggle. File có
-sẵn nhưng sai checksum sẽ không bị ghi đè. Chi tiết snapshot nằm trong
-[manifest dữ liệu](book/reproducibility.md#snapshot-du-lieu).
+sẵn nhưng sai checksum sẽ không bị ghi đè. Phiên bản và checksum được khai báo
+trong [module khôi phục dữ liệu](src/individualproject/data_restore.py).
 
 ```bash
 uv run --locked python scripts/restore_data.py --part all
@@ -69,8 +68,8 @@ sha256sum data/raw/ukraine_war/*.csv data/raw/stack_overflow_60k/*.csv
 
 Khi chia sẻ kết quả dùng dữ liệu Ukraine, ghi công nguồn và tuân thủ giấy phép CC
 BY-NC-SA 4.0.
-Đối chiếu [dấu vân tay dữ liệu](book/reproducibility.md#snapshot-du-lieu) để tái lập trên cùng
-bản CSV. Nguồn Ukraine có thể cập nhật cả các bản ghi lịch sử.
+Nguồn Ukraine có thể cập nhật cả các bản ghi lịch sử; module khôi phục kiểm tra
+checksum để giữ đúng bản CSV đã dùng.
 
 ## Cấu trúc repository
 
@@ -91,7 +90,6 @@ Cây dưới đây nêu các file và thư mục chính, không liệt kê từn
 │   │   └── temporal.ipynb
 │   ├── text/
 │   │   └── text_preprocessing.ipynb
-│   ├── reproducibility.md            # Tái lập cả hai notebook
 │   └── report.md                     # Tổng hợp và thảo luận kết quả
 ├── scripts/
 │   ├── restore_data.py                # CLI cho module khôi phục snapshot
@@ -122,7 +120,6 @@ Cây dưới đây nêu các file và thư mục chính, không liệt kê từn
 
 Mỗi notebook trong `book/` chứa phần giải thích, code và kết quả của một nhánh.
 Các hàm dùng lại có thể đặt trong package tương ứng ở `src/individualproject/`.
-Hướng dẫn chạy hai notebook nằm trong [Tái lập hai notebook](book/reproducibility.md).
 
 ## Cài đặt và build local
 
@@ -138,10 +135,8 @@ uv run --locked --only-group book jupyter book build --html --strict
 
 Build này đọc output đã lưu trong notebook và không thực thi cell. Nhóm `book` thay
 thế các package nghiên cứu trong `.venv`; hãy dừng kernel đang chạy trước khi sync.
-Hướng dẫn cài môi trường đầy đủ, khôi phục snapshot, chuẩn bị tài nguyên NLTK,
-quản lý cache MiniLM và chạy cả hai notebook nằm trong
-[Tái lập hai notebook](book/reproducibility.md). Chạy tuần tự các cell, lưu output,
-rồi dùng lệnh dựng Book ở trên.
+Khi cần chạy notebook, cài môi trường đầy đủ bằng `uv sync --locked`, chọn
+kernel của dự án rồi chạy tuần tự các cell. Lưu output trước khi dựng Book.
 
 Các file HTML được tạo trong `_build/html/`. Để mở preview local,
 chạy:
@@ -187,8 +182,8 @@ uv run --locked jupyter book build --html --execute --execute-parallel 1 --stric
 Lưu log, manifest nguồn trước chạy và biên nhận sau chạy vào file mới; đối chiếu
 thời điểm/duration trong cache và log để biết notebook nào thực sự được thực
 thi. Bộ đếm liên tục tự nó chưa xác nhận kernel mới. Việc cất execute cache giữ
-nguyên cache checkpoint và embedding của MiniLM; muốn đo mã hóa từ đầu cần xử
-lý embedding cache riêng theo trang tái lập. Lượt thực thi mới có thể mất nhiều
+nguyên cache checkpoint và embedding của MiniLM. Muốn đo mã hóa từ đầu, cần
+cất riêng embedding cache hiện có trước khi chạy. Lượt thực thi mới có thể mất nhiều
 thời gian. Khi đã có output được kiểm tra, dùng lệnh render-only ở trên.
 
 ### Nền tảng đã kiểm chứng và tài nguyên quan sát được
