@@ -487,13 +487,13 @@ xóa dữ liệu hoặc thêm biến chỉ dựa vào một p-value.
 
 ## Tài liệu tham khảo
 
-- Box, G. E. P., & Cox, D. R. (1964). *An Analysis of Transformations*. Journal of the Royal Statistical Society: Series B, 26(2), 211–243. [doi:10.1111/j.2517-6161.1964.tb00553.x](https://doi.org/10.1111/j.2517-6161.1964.tb00553.x).
+- Box, G. E. P., & Cox, D. R. (1964). *An Analysis of Transformations*. Journal of the Royal Statistical Society: Series B, 26(2), 211–243. DOI `10.1111/j.2517-6161.1964.tb00553.x`.
 - Cleveland, R. B., Cleveland, W. S., McRae, J. E., & Terpenning, I. (1990). *STL: A Seasonal-Trend Decomposition Procedure Based on Loess*. Journal of Official Statistics, 6(1), 3–73. [Bản lưu Statistics Sweden](https://www.scb.se/contentassets/ca21efb41fee47d293bbee5bf7be7fb3/stl-a-seasonal-trend-decomposition-procedure-based-on-loess.pdf).
-- Dickey, D. A., & Fuller, W. A. (1979). *Distribution of the Estimators for Autoregressive Time Series with a Unit Root*. Journal of the American Statistical Association, 74(366a), 427–431. [doi:10.1080/01621459.1979.10482531](https://doi.org/10.1080/01621459.1979.10482531).
-- Granger, C. W. J. (1969). *Investigating Causal Relations by Econometric Models and Cross-spectral Methods*. Econometrica, 37(3), 424–438. [doi:10.2307/1912791](https://doi.org/10.2307/1912791).
-- Kwiatkowski, D., Phillips, P. C. B., Schmidt, P., & Shin, Y. (1992). *Testing the Null Hypothesis of Stationarity Against the Alternative of a Unit Root: How Sure Are We That Economic Time Series Have a Unit Root?* Journal of Econometrics, 54(1–3), 159–178. [doi:10.1016/0304-4076(92)90104-Y](https://doi.org/10.1016/0304-4076(92)90104-Y).
+- Dickey, D. A., & Fuller, W. A. (1979). *Distribution of the Estimators for Autoregressive Time Series with a Unit Root*. Journal of the American Statistical Association, 74(366a), 427–431. DOI `10.1080/01621459.1979.10482531`.
+- Granger, C. W. J. (1969). *Investigating Causal Relations by Econometric Models and Cross-spectral Methods*. Econometrica, 37(3), 424–438. DOI `10.2307/1912791`.
+- Kwiatkowski, D., Phillips, P. C. B., Schmidt, P., & Shin, Y. (1992). *Testing the Null Hypothesis of Stationarity Against the Alternative of a Unit Root: How Sure Are We That Economic Time Series Have a Unit Root?* Journal of Econometrics, 54(1–3), 159–178. DOI `10.1016/0304-4076(92)90104-Y`.
 - Mikolov, T., Chen, K., Corrado, G., & Dean, J. (2013). *Efficient Estimation of Word Representations in Vector Space*. [arXiv:1301.3781](https://arxiv.org/abs/1301.3781).
-- Phillips, P. C. B., & Perron, P. (1988). *Testing for a Unit Root in Time Series Regression*. Biometrika, 75(2), 335–346. [doi:10.1093/biomet/75.2.335](https://doi.org/10.1093/biomet/75.2.335).
+- Phillips, P. C. B., & Perron, P. (1988). *Testing for a Unit Root in Time Series Regression*. Biometrika, 75(2), 335–346. DOI `10.1093/biomet/75.2.335`.
 - Reimers, N., & Gurevych, I. (2019). *Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks*. In Proceedings of EMNLP-IJCNLP 2019. [ACL Anthology](https://aclanthology.org/D19-1410/).
 - Bộ Quốc phòng Ukraine. (2026, 3 tháng 3). *Бойові втрати ворога на 3 березня 2026 року*. [Bản tin](https://mod.gov.ua/news/bojovi-vtrati-voroga-na-3-bereznya-2026-roku).
 - Bộ Quốc phòng Ukraine. (2026, 4 tháng 3). *Бойові втрати ворога на 4 березня 2026 року*. [Bản tin](https://mod.gov.ua/news/bojovi-vtrati-voroga-na-4-bereznya-2026-roku).
