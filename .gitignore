@@ -16,6 +16,9 @@ _build
 .jupyter-agent-bridge/
 .ipynb_checkpoints/
 
+# Local project notes and checklists
+/docs/
+
 # Local credentials
 /.aws/
 /.env
@@ -45,6 +48,6 @@ _build
 # Temporary browser profiles used for visual QA (contain local browser state)
 /agent_runs/qa/**/profile-*/
 
-# Local project notes and agent artifacts
-/docs/
+# Agent execution notes and review artifacts remain local
 /agent_runs/
+/ai_agent/

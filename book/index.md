@@ -115,19 +115,3 @@ ghi CC BY-SA 3.0 cho đóng góp từ 2011-04-08 đến trước 2018-05-02 và 
 từ ngày đó trở đi. Vì dữ liệu bao gồm câu hỏi 2016–2020, nội dung có thể thuộc
 cả hai phiên bản; giấy phép của repository đóng gói không thay thế giấy phép
 áp dụng cho bài đăng.
-
-### Tải lại dữ liệu
-
-Không commit dữ liệu thô vào repository. Từ thư mục gốc, khôi phục và kiểm tra
-snapshot đã ghi nhận bằng lệnh:
-
-```bash
-uv run --locked python scripts/restore_data.py --part all
-sha256sum data/raw/ukraine_war/*.csv data/raw/stack_overflow_60k/*.csv
-```
-
-Script dựng các CSV Ukraine từ JSON tại một GitHub commit cố định; Text được tải
-từ Kaggle phiên bản 13 nếu thiếu. Mỗi file được kiểm tra SHA-256 và file có sẵn
-nhưng sai snapshot sẽ không bị ghi đè. Kaggle CLI cùng thông tin xác thực chỉ cần
-thiết lập nếu phải tải lại dữ liệu Text; xem [hướng dẫn Kaggle API](https://github.com/Kaggle/kaggle-cli/blob/main/docs/README.md#authentication).
-Nguồn, phiên bản và checksum chi tiết nằm trong [manifest dữ liệu](../docs/dataset_snapshot.md).

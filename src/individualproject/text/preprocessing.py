@@ -417,3 +417,60 @@ def mean_word_vectors(documents, model):
         if known:
             result[idx] = model.wv.vectors[known].mean(axis=0)
     return result
+
+
+# Keep the legacy TECH/parser unchanged for the historical EDA audit.
+PROTECTED_TECH = re.compile(
+    r"(?<!\w)(?:@[\w.-]+(?:/[\w./-]+)*|\#[A-Za-z_][\w]*|ASP\.NET|\.NET|"
+    r"C\+\+(?:\d+)?|[CF]\#)(?!\w)|" + TECH.pattern,
+    re.IGNORECASE,
+)
+PROTECTED_STEPS = ('lowercase', 'html', 'url', 'mention', 'hashtag', 'special', 'number', 'space', 'protect_technical')
+
+
+def protected_transform(text, transform):
+    pieces, start = [], 0
+    for match in PROTECTED_TECH.finditer(text):
+        pieces.extend((transform(text[start:match.start()]), match.group()))
+        start = match.end()
+    return ''.join(pieces) + transform(text[start:])
+
+
+def protected_full_stages(title, body, parsed, *, skip_steps=(), keep_sentence_punctuation=False):
+    """Cumulative N1 policy; skip exactly named operations for controlled ablation."""
+    skip = set(skip_steps)
+    if skip - set(PROTECTED_STEPS):
+        raise ValueError('Unknown normalization step')
+    lower = (lambda x: x) if 'lowercase' in skip else str.lower
+    parts = [(lower(title) + ' ', False)]
+    parts += ([(lower(body), False)] if 'html' in skip else [(lower(x), code) for x, code in parsed.parts])
+    yield raw_text(title, body)
+    yield lower(raw_text(title, body))
+    yield ''.join(x for x, _ in parts)
+    patterns = [('url', URL), ('mention', MENTION), ('hashtag', HASHTAG),
+                ('special', SPECIAL), ('number', BARE_NUMBER)]
+    for name, pattern in patterns:
+        def operation(value):
+            if name == 'special' and keep_sentence_punctuation:
+                return re.sub(r"[^\w\s'’\-.?!]|_", ' ', value)
+            return pattern.sub(' ', value)
+        next_parts = []
+        for text, code in parts:
+            if name not in skip and not code:
+                # Remove URLs before protecting paths; otherwise the slash pattern
+                # could retain the tail of a URL.
+                text = operation(text) if name == 'url' or 'protect_technical' in skip else protected_transform(text, operation)
+            next_parts.append((text, code))
+        parts = next_parts
+        yield ''.join(x for x, _ in parts)
+    result = ''.join(x for x, _ in parts)
+    yield result if 'space' in skip else SPACE.sub(' ', result).strip()
+
+
+def protected_word_tokens(text):
+    tokens, start = [], 0
+    for match in PROTECTED_TECH.finditer(text):
+        tokens.extend(WORD_TOKENIZER.tokenize(text[start:match.start()]))
+        tokens.append(match.group()); start = match.end()
+    tokens.extend(WORD_TOKENIZER.tokenize(text[start:]))
+    return [x for x in tokens if any(c.isalnum() for c in x)]

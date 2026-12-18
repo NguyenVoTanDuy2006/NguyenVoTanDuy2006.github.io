@@ -11,28 +11,16 @@ của chúng trên hai loại dữ liệu: **chuỗi thời gian** và **văn b�
 
 ## Trạng thái
 
-Cấu hình tokenizer được chọn trên split nội bộ của `train.csv`; OOV trên
-`valid.csv` được đo sau khi khóa cấu hình. Báo cáo vẫn nêu giới hạn của giao thức
-cũ, vốn đã dùng `valid.csv` khi lựa chọn tokenizer. Notebook Text có 43 ô mã,
-39 ô lưu output; Temporal có 31 ô mã, 30 ô lưu output. Những ô còn lại chỉ thiết
-lập, gán biến hoặc kiểm tra điều kiện. Cả hai notebook không có output lỗi.
+Hai notebook đã lưu output: Temporal có 58 code cell, Text có 66, không có output
+loại lỗi. Text đạt Macro F1 ngoài fold 0,7526 cho quy trình chọn cấu hình TF-IDF
+và 0,7525 trên valid với E1. OOF chỉ đánh giá lựa chọn chuẩn hóa, stop words,
+hình thái và n-gram; bước chọn giữa E0/E1/E2 không được lặp trong outer fold.
+Temporal chọn APC từ 60% ngày đầu.
 
-QA đã hoàn tất C.1–C.6 trên ứng viên đã push: C.1 96/96, C.2 113/113, C.3
-87/87, C.4 103/103, C.5 277/277 và C.6 151/151 tiêu chí. Các output notebook
-được tạo trong kernel mới bằng lượt build `--execute`, sau đó kiểm tra trong
-build render-only và đối chiếu với báo cáo. Sau lượt đó, ô Text in đường dẫn cache
-được sửa để không hiện đường dẫn máy cá nhân. Source Text hiện tại chưa được chạy
-lại từ kernel sạch; xem [biên nhận lượt execute](agent_runs/qa/c6-execute-final-20261203/receipt.json).
-Kết quả nghiệm thu cùng các giới hạn đã ghi trong
-[Final QA Report](docs/agent_runs/quality_assurance/final_qa_report.md).
-Phần ôn tập và câu hỏi vấn đáp nằm trong [tài liệu chuẩn bị D.5](docs/oral_exam_prep.md).
-
-GitHub Actions build book từ output đã lưu bằng chế độ render-only rồi deploy lên
-GitHub Pages. Trang chủ và ba chương đã được mở, tải lại và kiểm tra trên browser
-desktop. [Lịch sử workflow](https://github.com/NguyenVoTanDuy2006/NguyenVoTanDuy2006.github.io/actions/workflows/deploy.yml)
-cho biết commit và trạng thái của từng lần deploy. Bằng chứng kiểm tra hiện tại
-gồm [biên nhận các route công khai](agent_runs/qa/d3-production-20261203/receipt.json)
-và ảnh chụp desktop trong cùng thư mục. Book có tại
+[Báo cáo](book/report.md) tổng hợp kết quả và giới hạn của hai nhánh thí nghiệm.
+GitHub Actions dựng Book từ output đã lưu rồi deploy lên GitHub Pages.
+[Lịch sử workflow](https://github.com/NguyenVoTanDuy2006/NguyenVoTanDuy2006.github.io/actions/workflows/deploy.yml)
+ghi commit và trạng thái từng lần deploy. Book có tại
 <https://nguyenvotanduy2006.github.io/>.
 
 ## Phạm vi thực hiện
@@ -70,8 +58,8 @@ và kiểm tra schema cột cùng SHA-256 trước khi ghi file. Tập Stack Ove
 nên chỉ cần Kaggle CLI và xác thực theo
 [hướng dẫn xác thực Kaggle CLI](https://github.com/Kaggle/kaggle-cli/blob/main/docs/README.md#authentication) khi thiếu
 CSV Text. Ukraine được dựng từ commit GitHub đã ghim, không cần Kaggle. File có
-sẵn nhưng sai checksum sẽ không bị ghi đè. Chi tiết snapshot nằm trong
-[manifest dữ liệu](docs/dataset_snapshot.md).
+sẵn nhưng sai checksum sẽ không bị ghi đè. Phiên bản và checksum được khai báo
+trong [module khôi phục dữ liệu](src/individualproject/data_restore.py).
 
 ```bash
 uv run --locked python scripts/restore_data.py --part all
@@ -80,8 +68,8 @@ sha256sum data/raw/ukraine_war/*.csv data/raw/stack_overflow_60k/*.csv
 
 Khi chia sẻ kết quả dùng dữ liệu Ukraine, ghi công nguồn và tuân thủ giấy phép CC
 BY-NC-SA 4.0.
-Đối chiếu [dấu vân tay dữ liệu](docs/dataset_snapshot.md) để tái lập trên cùng
-bản CSV. Nguồn Ukraine có thể cập nhật cả các bản ghi lịch sử.
+Nguồn Ukraine có thể cập nhật cả các bản ghi lịch sử; module khôi phục kiểm tra
+checksum để giữ đúng bản CSV đã dùng.
 
 ## Cấu trúc repository
 
@@ -97,45 +85,27 @@ Cây dưới đây nêu các file và thư mục chính, không liệt kê từn
 ├── pyproject.toml, uv.lock            # Cấu hình và khóa phụ thuộc Python
 ├── book/
 │   ├── index.md                      # Trang mở đầu
+│   ├── assets/                       # Hình lớn và kết quả rà ký hiệu dùng trong notebook
 │   ├── time_series/
 │   │   └── temporal.ipynb
 │   ├── text/
 │   │   └── text_preprocessing.ipynb
 │   └── report.md                     # Tổng hợp và thảo luận kết quả
-├── docs/
-│   ├── preprocessing.md             # Đề bài và tiêu chí chấm điểm
-│   ├── preprocessing_plan.md        # Kế hoạch thực hiện
-│   ├── instution.md                 # Hướng dẫn điều phối và nghiệm thu
-│   ├── progress_summary.md          # Tóm tắt tiến độ
-│   ├── dataset_snapshot.md          # Phiên bản và checksum dữ liệu
-│   ├── time_series_notes.md         # Ghi chú nguồn Time Series
-│   ├── time_series_dataset_columns.md # Mô tả cột dữ liệu
-│   ├── execution_state.md           # Checkpoint triển khai
-│   ├── master_checklist.md          # Checklist tổng thể
-│   ├── time_series_checklist.md     # Checklist Part A
-│   ├── text_checklist.md            # Checklist Part B
-│   ├── Quality&Book.md              # Checklist Part C
-│   ├── finalization_checklist.md    # Checklist Part D
-│   ├── oral_exam_prep.md            # Câu hỏi và đáp án gợi ý cho phần vấn đáp
-│   └── agent_runs/
-│       ├── quality_assurance/       # Báo cáo gate và Execution Requests
-│       ├── qa/
-│       ├── temporal/
-│       └── text/
-├── agent_runs/
-│   ├── text/                        # Bằng chứng chạy Text
-│   └── qa/                          # Báo cáo và hiện vật kiểm tra độc lập
 ├── scripts/
 │   ├── restore_data.py                # CLI cho module khôi phục snapshot
+│   ├── audit_notebooks.py             # Hash nguồn và đối chiếu sau chạy
+│   ├── verify_nltk_resources.py       # Kiểm tra snapshot tài nguyên NLTK
 │   └── preview.sh                    # Build và mở preview local
 ├── src/individualproject/
 │   ├── __init__.py
 │   ├── data_restore.py               # Khôi phục và xác minh snapshot dữ liệu
-│   ├── time_series/                  # Package hiện là placeholder
-│   │   └── __init__.py
+│   ├── time_series/
+│   │   ├── __init__.py
+│   │   └── evaluation.py             # Chọn prefix, độ nhạy, backtest và VAR
 │   └── text/
 │       ├── __init__.py
 │       ├── preprocessing.py          # Chính sách xử lý và đặc trưng văn bản
+│       ├── evaluation.py             # Chọn cấu hình, nested CV và đối chứng
 │       └── semantic.py               # Tiện ích biểu diễn ngữ nghĩa
 ├── data/
 │   ├── raw/                          # Dữ liệu gốc, không commit
@@ -150,8 +120,6 @@ Cây dưới đây nêu các file và thư mục chính, không liệt kê từn
 
 Mỗi notebook trong `book/` chứa phần giải thích, code và kết quả của một nhánh.
 Các hàm dùng lại có thể đặt trong package tương ứng ở `src/individualproject/`.
-Đọc [đề bài và tiêu chí chấm điểm](docs/preprocessing.md) để đối chiếu các mục
-cần triển khai.
 
 ## Cài đặt và build local
 
@@ -167,48 +135,10 @@ uv run --locked --only-group book jupyter book build --html --strict
 
 Build này đọc output đã lưu trong notebook và không thực thi cell. Nhóm `book` thay
 thế các package nghiên cứu trong `.venv`; hãy dừng kernel đang chạy trước khi sync.
-Khi quay lại notebook, cài đầy đủ môi trường, khôi phục dữ liệu và tài nguyên NLTK:
+Khi cần chạy notebook, cài môi trường đầy đủ bằng `uv sync --locked`, chọn
+kernel của dự án rồi chạy tuần tự các cell. Lưu output trước khi dựng Book.
 
-```bash
-uv sync --locked
-export PYTHONHASHSEED=42
-export TEXT_THREADS=2
-uv run --locked python scripts/restore_data.py --part all
-export NLTK_DATA="$PWD/data/interim/nltk_data"
-export HF_HOME="$PWD/data/interim/huggingface"
-uv run --locked python -m nltk.downloader -d "$NLTK_DATA" punkt_tab stopwords wordnet
-```
-
-Nếu thiếu CSV Text, cần Kaggle CLI đã xác thực để module tải Kaggle phiên bản 13.
-Notebook văn bản dùng
-[all-MiniLM-L6-v2 tại revision 1110a24](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41)
-và tải model từ Hugging Face khi chưa có cache. Seed trong notebook cố định mẫu
-và phép chia, nhưng không bảo đảm mọi phép tính dấu phẩy động giống từng bit trên
-các hệ điều hành, thư viện BLAS hoặc CPU khác nhau. Word2Vec dùng một worker;
-[Gensim ghi rõ](https://radimrehurek.com/gensim/models/word2vec.html)
-`PYTHONHASHSEED` cần được đặt trước khi khởi chạy Python để tái lập giữa các
-process. Nếu dùng VS Code, đặt biến môi trường trước khi mở VS Code hoặc kernel
-mới; đổi biến bên trong kernel đang chạy không đổi hash seed của process đó.
-`TEXT_THREADS` mặc định là 2. Thời gian
-thực thi và mốc sửa đổi CSV theo metadata file cục bộ là thông tin quan sát được,
-nên có thể khác giữa các lần chạy dù checksum dữ liệu không đổi.
-
-Embedding cache nằm ở `data/interim/text_embeddings`, riêng với cache checkpoint
-Hugging Face. Khóa gồm model ID/revision, `max_seq_length`, số chiều, chuẩn hóa,
-backend, precision, device, batch size, phiên bản torch/transformers/
-sentence-transformers và toàn bộ văn bản theo đúng thứ tự có phân tách độ dài.
-`TEXT_THREADS`, mẫu CPU, BLAS và `PYTHONHASHSEED` không nằm trong khóa. Vì vậy,
-cache hit chứng minh khớp nội dung và các trường cấu hình trên, nhưng không chứng
-minh embedding cold sẽ giống từng bit trên máy hoặc số luồng khác. Vector cache
-được kiểm tra shape, dtype, giá trị hữu hạn và chuẩn hóa trước khi dùng. Cache
-hit không có thời gian mã hóa mới; thời gian cold/warm thay đổi theo máy và cache.
-Khi so sánh môi trường hoặc đo mã hóa lần đầu, dùng thư mục cache rỗng riêng.
-Muốn giữ cache cũ, đổi tên `text_embeddings` sang thư mục dự phòng trước khi chạy;
-sau đó cất riêng cache mới được tạo rồi khôi phục thư mục dự phòng. Không cần xóa
-cache nào.
-
-Chạy các cell tuần tự trong notebook, lưu output, rồi dùng lệnh render-only ở trên
-để cập nhật Book. Các file HTML được tạo trong `_build/html/`. Để mở preview local,
+Các file HTML được tạo trong `_build/html/`. Để mở preview local,
 chạy:
 
 ```bash
@@ -218,16 +148,43 @@ chạy:
 Mở địa chỉ mà terminal in ra, thường là <http://localhost:3000/>. Có thể dừng server
 bằng **Ctrl + C**.
 
-Để MyST tự chạy toàn bộ notebook từ kernel sạch trong một lượt, sau khi chuẩn bị
-môi trường, dữ liệu và tài nguyên NLTK như trên, có thể dùng lệnh:
+Sau khi chuẩn bị môi trường đầy đủ, dữ liệu và tài nguyên NLTK như trên, có thể
+cho MyST thực thi các notebook chưa có execute cache hợp lệ bằng lệnh:
 
 ```bash
 uv run --locked jupyter book build --html --execute --execute-parallel 1 --strict
 ```
 
-Lệnh này thực thi lại mọi cell và có thể mất nhiều thời gian, nhất là khi model
-chưa có trong cache. Trong flow nghiệm thu hiện tại, hãy chạy riêng hai notebook
-từ kernel mới, lưu output để QA kiểm tra, rồi dựng Book bằng lệnh render-only ở trên.
+`--execute` có thể dùng lại cache trong `_build/execute`; riêng cờ này chưa bảo
+đảm mọi notebook được chạy mới. Để yêu cầu một lượt thực thi mới cho cả hai,
+cất execute cache hiện tại vào thư mục dự phòng chưa tồn tại trước khi build:
+
+```bash
+uv run --locked python - <<'PY'
+from datetime import datetime, timezone
+from pathlib import Path
+import shutil
+
+cache = Path("_build/execute")
+archive = Path("outputs/execute-cache-archives") / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+if cache.exists():
+    archive.parent.mkdir(parents=True, exist_ok=True)
+    if archive.exists():
+        raise FileExistsError(archive)
+    shutil.move(str(cache), str(archive))
+    print(f"Execute cache đã cất tại {archive}")
+else:
+    print("Chưa có execute cache.")
+PY
+uv run --locked jupyter book build --html --execute --execute-parallel 1 --strict
+```
+
+Lưu log, manifest nguồn trước chạy và biên nhận sau chạy vào file mới; đối chiếu
+thời điểm/duration trong cache và log để biết notebook nào thực sự được thực
+thi. Bộ đếm liên tục tự nó chưa xác nhận kernel mới. Việc cất execute cache giữ
+nguyên cache checkpoint và embedding của MiniLM. Muốn đo mã hóa từ đầu, cần
+cất riêng embedding cache hiện có trước khi chạy. Lượt thực thi mới có thể mất nhiều
+thời gian. Khi đã có output được kiểm tra, dùng lệnh render-only ở trên.
 
 ### Nền tảng đã kiểm chứng và tài nguyên quan sát được
 
